@@ -9,7 +9,7 @@
 | Serveur web | Apache (fichiers `.htaccess` fournis) ou nginx (voir plus bas) |
 | Tâches planifiées | un cron toutes les 10 minutes si l'hébergeur le permet ; sinon les visites du site s'en chargent |
 
-La plupart des offres mutualisées conviennent (OVH, o2switch, Infomaniak, IONOS, Gandi…).
+La plupart des offres d'hébergement web mutualisé conviennent.
 
 ## Trois façons d'installer
 
