@@ -1,23 +1,42 @@
 # Boussole
 
-Site et outil de gestion pour les associations : une partie publique, un espace membres et des espaces de travail (comités, commissions, projets, événements), avec rappels automatiques et connexion aux IA par MCP.
+Le site d'une association, et tout ce qui se passe derrière. Chez l'hébergeur qu'elle a déjà.
 
-> Projet en cours de développement.
+- **Le site public** : pages, actualités, agenda, adhésion, contact.
+- **L'espace membres** : s'inscrire aux sorties (vœux, liste d'attente), sa cotisation, son compte.
+- **Les espaces de travail** : comités, commissions, projets, événements ; une météo, des dates clés, des fichiers, des rappels par e-mail.
+- **Les IA, par MCP** : une clé personnelle, jamais plus de droits que son propriétaire.
 
-## Principes
+PHP et MySQL ou MariaDB, sans framework ni dépendance. Le site du projet : [docs/index.html](docs/index.html). Rien en dur : nom, couleurs, logo, textes et structure se règlent dans le site.
 
-- **Universel** : PHP et MySQL / MariaDB, sans framework ni composer. Fonctionne chez la plupart des hébergeurs.
-- **Rien en dur** : nom de l'association, couleurs, logo, textes et structure se règlent dans le site (ou par le MCP), jamais dans le code.
-- **Durable** : du code simple, des composants réutilisables, une page = un fichier.
+## Installer
 
-## Installation
+| Façon | Pour qui |
+|---|---|
+| `installer-boussole.php` (dernière version publiée) : le déposer chez l'hébergeur, l'ouvrir | une association sans technicien |
+| `./deploiement-ftp.sh` (FTPS) | à l'aise avec un terminal |
+| Une copie du dépôt (fork) et ses secrets FTP : GitHub déploie à chaque mise à jour | qui suit les nouvelles versions |
+| Un serveur simple-web-server : `install.sh` est lancé tout seul | un serveur à soi |
 
-1. Envoyer le contenu du dossier `app/` chez l'hébergeur : `./deploiement-ftp.sh` (FTPS) ou un logiciel FTP.
-2. Ouvrir le site : l'assistant d'installation demande la base de données, le nom de l'association et le premier administrateur.
+L'assistant d'installation demande ensuite la base, le nom de l'association et le premier administrateur.
+Le détail : [docs/installation.md](docs/installation.md).
 
-Détails, mises à jour, tâches planifiées et nginx : [docs/installation.md](docs/installation.md).
-Sur un serveur « simple-web-server », `install.sh` déploie et configure le site automatiquement.
+## Les tests
+
+    php tests/unit-migrations.php                          # tests unitaires (aussi unit-blocs, unit-webauthn)
+    bash tests/e2e-installateur.sh BASE UTILISATEUR MDP DOSSIER   # de bout en bout (aussi e2e-etapeN.sh)
+    bash tests/sur-mysql.sh PORT BASE UTILISATEUR MDP DOSSIER     # tout, sur MySQL comme en production
+
+La CI (`.github/workflows/validation.yml`) passe tout sur PHP 8.1 et 8.5, MariaDB 11, MySQL 8.0 et 8.4.
 
 ## Contribuer
 
-Les commits passent par les contrôles de `.githooks/` : `git config core.hooksPath .githooks`.
+Lire d'abord [docs/regles.md](docs/regles.md). Puis :
+
+    git config core.hooksPath .githooks
+
+Chaque changement passe par branche → dev → preprod → main. Ce qui se voit est relu par le [panel de personas](docs/personas.md).
+
+## Licence
+
+À choisir.

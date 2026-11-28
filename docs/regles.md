@@ -26,3 +26,9 @@ Règles :
 - Tout est réglable par chaque association : rien de propre à une installation n'est écrit en dur.
 - Testé sur la même base que la production (MySQL), avant toute fusion. La chaîne est : branche → dev → preprod → main.
 - Ce qui se voit est relu par les personas concernés.
+
+## Le site du projet (`docs/`)
+- Des fichiers simples, servis tels quels : pas de construction. Bleu pour ce que fait Boussole, terracotta pour les cas d'usage.
+- Un cas d'usage = un personnage du [panel](personas.md) et une page : Comment, Limites, Questions.
+- Une ligne par idée, sans explication. On écrit ce qui existe, pas ce qui viendra.
+- Les captures viennent de la démo inventée « Les Amis du Phare » : aucun vrai nom, aucune vraie association.
