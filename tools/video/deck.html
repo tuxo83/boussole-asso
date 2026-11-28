@@ -54,121 +54,171 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
 .mini .bar{padding:20px 24px;color:#fff;font-weight:700;font-size:28px}
 .mini .body{padding:20px 24px;font-size:24px;color:var(--mute)}
 .mini .body i{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;font-style:normal}
-.cmd{display:inline-flex;gap:24px;align-items:center;margin-top:44px;background:#141a22;color:#e8edf3;border-radius:16px;padding:26px 34px;font:32px var(--mono)}
+.cmd{display:flex;gap:24px;align-items:center;margin-top:44px;background:#141a22;color:#e8edf3;border-radius:16px;padding:26px 34px;font:32px var(--mono)}
 .cmd span{color:#9fb0c3;font-size:26px;font-family:var(--sans)}
+.cmd code{white-space:nowrap}
 .url{font:700 44px var(--mono);color:var(--f);margin-top:40px}
 .rule{width:90px;height:5px;background:var(--f);border-radius:3px;margin:30px 0}
+.scatter{position:absolute;right:150px;top:170px;width:900px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.scatter .card{border-top-color:var(--u);font-size:30px;font-weight:700;padding:26px 28px;min-height:150px;display:flex;align-items:center;line-height:1.25}
+.scatter .card:nth-child(1){transform:rotate(-3deg)}.scatter .card:nth-child(2){transform:rotate(2deg) translateY(30px)}
+.scatter .card:nth-child(3){transform:rotate(1.5deg)}.scatter .card:nth-child(4){transform:rotate(-2deg) translateY(30px)}.scatter .card:nth-child(5){transform:rotate(2deg)}.scatter .card:nth-child(6){transform:rotate(-1.5deg) translateY(30px)}
+.scatter .card.on:nth-child(1){transform:rotate(-3deg)}.scatter .card.on:nth-child(2){transform:rotate(2deg) translateY(30px)}
+.scatter .card.on:nth-child(3){transform:rotate(1.5deg)}.scatter .card.on:nth-child(4){transform:rotate(-2deg) translateY(30px)}.scatter .card.on:nth-child(5){transform:rotate(2deg)}.scatter .card.on:nth-child(6){transform:rotate(-1.5deg) translateY(30px)}
+.trio{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.trio .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.trio .card h3{padding:24px 28px 4px}.trio .card p{padding:0 28px 26px}
+.crop{position:relative;overflow:hidden;height:360px;border-bottom:2px solid var(--line);background:#fff}
+.crop img{position:absolute;left:0;width:170%}
+.crop.tel img{left:50%;width:300px;margin-left:-150px}
+.crop.tel img{width:300px}
+.phone{position:absolute;overflow:hidden;width:400px;height:560px;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff;right:0;top:0}
+#members .two{grid-template-columns:1fr 480px}
+
+.phone img{position:absolute;left:0;width:400px}
+.screen{position:absolute;left:150px;right:150px;top:300px;height:505px;overflow:hidden;border:2px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff}
+.screen img{position:absolute;left:0;top:0;width:100%}
+.screen.b2{z-index:2}
+.tag{position:absolute;left:150px;top:248px;margin:0;z-index:3;font:700 30px var(--sans);color:var(--f);background:var(--bg);width:1400px}
+.tag.t2{z-index:4}
+.tag.on{transform:none}
+.caption{margin-top:26px;font-size:28px;color:var(--mute)}
+.steps{display:flex;gap:28px;margin-top:60px}
+.step{flex:1;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--f);border-radius:18px;padding:32px 32px;font-size:38px;font-weight:700}
+.step i{display:block;font:700 26px var(--sans);color:var(--f);font-style:normal;margin-bottom:8px}
+.price{display:grid;grid-template-columns:auto 1fr;gap:18px 40px;margin-top:60px;align-items:baseline}
+.price b{font-size:110px;color:var(--f);text-align:left}
+.price span{font-size:40px}
+.cardshot{position:relative;width:604px;height:384px;overflow:hidden;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff;justify-self:end}
+.cardshot img{position:absolute;width:2000px;left:-1330px;top:-520px}
+.small{font-size:36px;color:var(--mute);margin-top:60px}
+.sub{font-size:30px;color:var(--mute);margin-top:18px}
+.rot{position:relative;height:52px;margin-top:40px}
+.rot p{position:absolute;left:0;top:0;margin:0;font:700 40px var(--sans);color:var(--u)}
+.screen2{position:absolute;top:0;right:0;width:760px;height:600px;overflow:hidden;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff}
+.screen2 img{position:absolute;left:0;top:0;width:960px}
 </style>
 </head>
 <body>
 
-<section class="slide" id="hero">
-  <p class="kicker u">Aujourd'hui</p>
-  <h1>Tout repose sur quelques bénévoles</h1>
-  <ul class="marks">
-    <li class="x" data-n="1">Le site, d'un côté</li>
-    <li class="x" data-n="2">Les inscriptions dans un tableur</li>
-    <li class="x" data-n="3">Les cotisations dans un cahier</li>
-    <li class="x" data-n="4">Des e-mails qui se perdent</li>
-  </ul>
-</section>
-
-<section class="slide" id="title">
+<section class="slide" id="open" style="padding-top:300px">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
   <div class="rule"></div>
+  <h1 class="big">Le site de votre association.<br>Et sa gestion.</h1>
+  <div class="rot">
+    <p data-n="1">Les inscriptions aux sorties, liste d'attente comprise</p>
+    <p data-n="2">Les cotisations, relancées toutes seules</p>
+    <p data-n="3">Les membres, connectés sans mot de passe</p>
+    <p data-n="4">Les projets du bureau, vus d'un coup d'œil</p>
+    <p data-n="5">Les comptes rendus, rangés par comité</p>
+    <p data-n="6">Les pages du site, à jour toutes seules</p>
+  </div>
+  <p class="lead" style="margin-top:8px">Un logiciel gratuit, sur votre hébergement.</p>
+  <p class="small" style="margin-top:34px">boussole-asso.org</p>
+</section>
+
+<section class="slide" id="hero" style="padding-top:310px">
+  <p class="kicker u">Dans une association, aujourd'hui</p>
+  <h1 style="max-width:700px">Tout est éparpillé</h1>
+  <p class="sub" style="max-width:600px;font-size:34px;margin-top:28px">Et quelques bénévoles font le lien, à la main.</p>
+  <div class="scatter">
+    <div class="card" data-n="1">Une sortie&nbsp;: qui est inscrit&nbsp;? qui attend une place&nbsp;?</div>
+    <div class="card" data-n="2">Les cotisations&nbsp;: un tableur, HelloAsso, un cahier… et les relances à la main</div>
+    <div class="card" data-n="3">Les membres&nbsp;: des mots de passe oubliés</div>
+    <div class="card" data-n="4">Les projets du bureau&nbsp;: qui avance, qui bloque&nbsp;?</div>
+    <div class="card" data-n="5">Les comptes rendus&nbsp;: perdus dans les e&#8209;mails</div>
+    <div class="card" data-n="6">Le site web&nbsp;: un outil de plus, à part</div>
+  </div>
+</section>
+
+<section class="slide" id="title" style="padding-top:340px">
+
   <h1 class="big">Tout au même endroit.</h1>
-  <p class="lead" data-n="1"><b>Le site de votre association,</b> et tout ce qui se passe derrière.</p>
+  <p class="lead" data-n="1"><b>Un logiciel pour associations :</b> site web, membres, cotisations, sorties.</p>
 </section>
 
 <section class="slide" id="idea">
   <p class="kicker">L'idée</p>
-  <h1>Un seul site, chez votre hébergeur</h1>
-  <div class="hub">
-    <div class="srv" data-n="1"><b>Votre hébergeur</b><span>PHP · MySQL</span></div>
-    <div class="stack">
-      <div class="card" data-n="2"><h3>Une partie publique</h3><p>pages, actualités, agenda</p></div>
-      <div class="card" data-n="3"><h3>Un espace membres</h3><p>s'inscrire, cotiser</p></div>
-      <div class="card" data-n="4"><h3>Des espaces de travail</h3><p>bureau, comités, projets</p></div>
+  <h1>Un seul site, quatre parties</h1>
+  <div class="trio">
+    <div class="card" data-n="2"><div class="crop"><img src="../../docs/captures/demo-accueil-1.png" style="top:-50px;width:170%" alt=""></div><h3>Une partie publique</h3><p>vos pages, les prochaines sorties</p></div>
+    <div class="card" data-n="3"><div class="crop tel"><img src="../../docs/captures/demo-sortie-telephone-1.png" style="top:-205px" alt=""></div><h3>Un espace membres</h3><p>s'inscrire aux sorties, sa cotisation</p></div>
+    <div class="card" data-n="4"><div class="crop"><img src="../../docs/captures/demo-espaces-1.png" style="top:-60px;width:200%" alt=""></div><h3>Des espaces de travail</h3><p>bureau, comités, projets</p></div>
+    <div class="card" data-n="5"><div class="crop"><img src="../../docs/captures/demo-cotisations-1.png" style="top:-130px;width:160%" alt=""></div><h3>La gestion</h3><p>qui est inscrit, qui a cotisé ; les relances partent seules</p></div>
+  </div>
+</section>
+
+<section class="slide" id="pages">
+  <p class="kicker">Le site public</p>
+  <h1>Vos pages, sans technique</h1>
+  <div class="two">
+    <div class="row">
+      <div class="card" data-n="1"><h3>Vous écrivez</h3><p>Des titres, du texte, des images.</p></div>
+      <div class="card" data-n="2"><h3>Des blocs à jour tout seuls</h3><p>Les prochaines sorties, le contact, le bouton Adhérer.</p></div>
     </div>
+    <div class="shot" style="height:700px"><div class="screen2" data-n="1" style="height:660px"><img src="../../docs/captures/demo-editeur-1.png" style="top:-90px" alt=""></div></div>
   </div>
 </section>
 
 <section class="slide" id="members">
-  <p class="kicker u">Pour les membres</p>
-  <h1>S'inscrire, sans effort</h1>
+  <p class="kicker u">Espace membres</p>
+  <h1>Se connecter, s'inscrire aux sorties</h1>
   <div class="two">
     <div class="row">
-      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Un lien par e-mail. Pas de mot de passe.</p></div>
-      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son empreinte, sur son téléphone.</p></div>
-      <div class="card u" data-n="3"><h3>Hugo, 31 ans</h3><p>Une place pour l'activité, puis son agenda.</p></div>
-      <div class="note" data-n="4">Les places sont attribuées à la clôture : pas au plus rapide.</div>
+      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Se connecter : un lien par e-mail, pas de mot de passe.</p></div>
+      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son e-mail, puis son empreinte, sans code.</p></div>
+      <div class="card u" data-n="3"><h3>Hugo, 31 ans</h3><p>S'inscrire à une sortie, puis l'ajouter à son agenda en un clic.</p></div>
+      <p class="caption" data-n="4" style="font-size:30px;color:var(--ink)">Sortie complète ? Pas de course : les places sont attribuées à la clôture des inscriptions.</p>
     </div>
     <div class="shot">
-      <img class="tel" data-n="2" src="../../docs/captures/cle-telephone.png" alt="">
-      <img class="tel" data-n="3" src="../../docs/captures/voeu-telephone.png" alt="">
+      <div class="phone" data-n="2"><img src="../../docs/captures/demo-connexion-telephone-1.png" style="top:0" alt=""></div>
+      <div class="phone" data-n="3"><img src="../../docs/captures/demo-sortie-telephone-1.png" style="top:-268px" alt=""></div>
     </div>
   </div>
 </section>
 
 <section class="slide" id="board">
   <p class="kicker">Pour le bureau</p>
-  <h1>Du temps gagné</h1>
-  <div class="two">
-    <div class="row">
-      <div class="card" data-n="1"><h3>Les cotisations</h3><p>Qui est à jour. Un bouton relance les autres.</p></div>
-      <div class="card" data-n="2"><h3>La météo des sujets</h3><div class="chips"><span class="chip c1">À jour</span><span class="chip c2">En cours</span><span class="chip c3">En retard</span><span class="chip c4">Bloqué</span></div></div>
-      <div class="card" data-n="4"><h3>Les rappels</h3><p>Par e-mail, avant chaque date clé.</p></div>
-    </div>
-    <div class="shot">
-      <img class="pc" data-n="1" src="../../docs/captures/cotisations.png" alt="">
-      <img class="pc pc2" data-n="3" src="../../docs/captures/espaces.png" alt="">
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="yours">
-  <p class="kicker">À vos couleurs</p>
-  <h1>Pour toutes les associations</h1>
-  <ul class="marks" data-n="1"><li>Le nom, le logo, les couleurs, les pages : tout se règle dans le site</li></ul>
-  <div class="minis" data-n="2">
-    <div class="mini"><div class="bar" style="background:#1f6f43">Tennis club du Moulin</div><div class="body">Prochains matchs<i></i><i style="width:70%"></i></div></div>
-    <div class="mini"><div class="bar" style="background:#7a2e6b">Troupe du Lavoir</div><div class="body">La saison<i></i><i style="width:60%"></i></div></div>
-    <div class="mini"><div class="bar" style="background:#1f4e79">Amicale des anciens</div><div class="body">Agenda<i></i><i style="width:80%"></i></div></div>
-  </div>
+  <h1>Tout voir d'un coup d'œil</h1>
+  <p class="tag" data-n="1">Cotisations : qui est à jour</p>
+  <p class="tag t2" data-n="2">Projets : où ça en est, rappels avant chaque date clé</p>
+  <div class="screen" data-n="1"><img src="../../docs/captures/demo-cotisations-1.png" style="top:-86px" alt=""></div>
+  <div class="screen b2" data-n="2"><img src="../../docs/captures/demo-espaces-1.png" style="top:-300px" alt=""></div>
 </section>
 
 <section class="slide" id="data">
-  <p class="kicker">Vos données</p>
-  <h1>Les données restent chez vous</h1>
-  <ul class="marks">
-    <li data-n="1">Aucune donnée bancaire</li>
-    <li data-n="2">Anciens membres effacés après deux ans, avec votre accord</li>
-    <li data-n="3">Pour gérer : une double vérification</li>
-  </ul>
-</section>
-
-<section class="slide" id="free">
-  <p class="kicker">Ce que c'est, ce que ce n'est pas</p>
-  <h1>Un logiciel gratuit, pas un service</h1>
-  <ul class="marks">
-    <li data-n="1">Gratuit, le code est public</li>
-    <li class="x" data-n="2">Pas un service, pas un abonnement</li>
-    <li data-n="3">Le code se lit librement, en ligne</li>
-  </ul>
+  <p class="kicker">Confidentialité</p>
+  <h1>Vos données restent chez vous, sur votre hébergement web</h1>
+  <div class="two" style="grid-template-columns:1fr 612px;margin-top:80px">
+    <ul class="marks" style="margin-top:10px;font-size:40px">
+      <li data-n="1">Chaque bénévole ne voit que ce qui le concerne</li>
+      <li data-n="2">Aucune donnée bancaire</li>
+      <li data-n="3">Anciens membres effacés après 2 ans (réglable), avec votre accord</li>
+      <li data-n="4">Une IA peut agir avec la clé d'un membre : jamais plus de droits que lui</li>
+    </ul>
+    <div class="cardshot" data-n="3"><img src="../../docs/captures/demo-cotisations-1.png" alt=""></div>
+  </div>
 </section>
 
 <section class="slide" id="install">
-  <p class="kicker">Installer</p>
-  <h1>Un fichier à déposer</h1>
-  <ul class="marks"><li>Un hébergement web ordinaire (PHP, MySQL), à quelques euros par mois</li></ul>
-  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>à déposer, à ouvrir : l'assistant vous guide</span></div>
+  <p class="kicker">Mise en route</p>
+  <h1>Installer : un fichier à déposer</h1>
+  <div class="steps" data-n="1">
+    <div class="step"><i>1</i>Déposer le fichier chez votre hébergeur</div>
+    <div class="step"><i>2</i>L'ouvrir dans le navigateur</div>
+    <div class="step"><i>3</i>Répondre à l'assistant</div>
+  </div>
+  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>il faut un hébergement PHP + MySQL ou MariaDB (l'offre la plus courante, quelques € par mois)</span></div>
+  <p class="small" data-n="2">Mises à jour : un script, ou par GitHub.</p>
 </section>
 
 <section class="slide" id="end">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
   <div class="rule"></div>
-  <h1 class="big">Le site de votre association.<br>Et tout ce qui se passe derrière.</h1>
+  <h1 class="big">Le site de votre association.<br>Et sa gestion.</h1>
   <p class="url" data-n="1">boussole-asso.org</p>
+  <p class="sub" data-n="1">Développé par un bénévole d'association, qui en avait besoin.</p>
+  <p class="sub" data-n="1">Gratuit, sans abonnement. Code public, sur GitHub.</p>
 </section>
 
 <script>
@@ -179,7 +229,10 @@ window.cue = function (c) {
         document.querySelectorAll('.slide.on').forEach(function (o) { o.classList.remove('on'); });
         s.classList.add('on');
     }
-    if (p[1]) s.querySelectorAll('[data-n="' + p[1] + '"]').forEach(function (e) { e.classList.add('on'); });
+    if (p[1]) s.querySelectorAll('[data-n="' + p[1] + '"]').forEach(function (e) {
+        if (e.parentNode.classList.contains('rot')) [].forEach.call(e.parentNode.children, function (o) { o.classList.remove('on'); });
+        e.classList.add('on');
+    });
 };
 </script>
 </body>
