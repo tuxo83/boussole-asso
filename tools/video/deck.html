@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boussole · explainer</title>
+<!-- THE SLIDES OF THE EXPLAINER, filmed at 1920x1080 by make.mjs. window.cue('id') opens a slide, window.cue('id/n')
+     reveals its n-th element ([data-n]). Same colours as the site (docs/style.css): blue = what Boussole does,
+     terracotta = the people. Screenshots: the invented demo association, from docs/captures. -->
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d8dde4;--f:#1f4e79;--f-bg:#e6eef6;--u:#a94e24;--u-bg:#f6e7dd;--ok:#1f7a5a;--no:#b3261e;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.slide{position:absolute;inset:0;padding:110px 150px;opacity:0;transition:opacity .45s ease}
+.slide.on{opacity:1}
+[data-n]{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
+[data-n].on{opacity:1;transform:none}
+.logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:40px}
+.logo svg{width:48px;height:48px}
+.kicker{font:700 22px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--f);margin:0 0 14px}
+.kicker.u{color:var(--u)}
+h1{margin:0;font-size:68px;line-height:1.1;letter-spacing:-.02em}
+h1.big{font-size:92px}
+.lead{font-size:34px;color:var(--mute);margin:28px 0 0}
+.lead b{color:var(--f)}
+.row{display:flex;gap:26px;margin-top:56px;align-items:stretch}
+.card{flex:1;background:var(--card);border:2px solid var(--line);border-top:5px solid var(--f);border-radius:18px;padding:26px 30px}
+.card.u{border-top-color:var(--u)}
+.card h3{margin:0 0 8px;font-size:34px}
+.card p{margin:0;font-size:27px;color:var(--mute);line-height:1.35}
+ul.marks{list-style:none;padding:0;margin:52px 0 0;font-size:36px;line-height:1.5}
+ul.marks li{display:flex;gap:18px;align-items:baseline;margin:10px 0}
+ul.marks li::before{content:"✓";color:var(--ok);font-weight:700}
+ul.marks li.x::before{content:"✗";color:var(--no)}
+.hub{display:flex;gap:46px;align-items:center;margin-top:60px}
+.srv{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:30px 40px;text-align:center;min-width:360px}
+.srv b{display:block;font-size:38px}
+.srv span{font-size:26px;color:var(--mute)}
+.stack{display:flex;flex-direction:column;gap:18px;flex:1}
+.stack .card{border-top:2px solid var(--line);border-left:6px solid var(--f)}
+.two{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start;margin-top:44px}
+.two .row{margin-top:0;flex-direction:column;gap:18px}
+.shot{position:relative;height:740px}
+.shot img{position:absolute;top:0;right:0;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);object-fit:cover;object-position:top}
+.shot img.tel{width:340px;height:640px}
+.shot img.pc{width:760px;height:475px}
+.shot img.pc2{top:250px}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:26px;font-weight:700;padding:6px 18px;border-radius:999px}
+.c1{background:#fdf3d6;color:#7a5600}.c2{background:#e3effa;color:#1f4e79}.c3{background:#eceff3;color:#3d4756}.c4{background:#fbe4e2;color:#9b1c13}
+.note{margin-top:30px;font-size:30px;background:var(--u-bg);border-radius:14px;padding:18px 24px;color:var(--ink)}
+.minis{display:flex;gap:26px;margin-top:50px}
+.mini{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.mini .bar{padding:20px 24px;color:#fff;font-weight:700;font-size:28px}
+.mini .body{padding:20px 24px;font-size:24px;color:var(--mute)}
+.mini .body i{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;font-style:normal}
+.cmd{display:inline-flex;gap:24px;align-items:center;margin-top:44px;background:#141a22;color:#e8edf3;border-radius:16px;padding:26px 34px;font:32px var(--mono)}
+.cmd span{color:#9fb0c3;font-size:26px;font-family:var(--sans)}
+.url{font:700 44px var(--mono);color:var(--f);margin-top:40px}
+.rule{width:90px;height:5px;background:var(--f);border-radius:3px;margin:30px 0}
+</style>
+</head>
+<body>
+
+<section class="slide" id="hero">
+  <p class="kicker u">Aujourd'hui</p>
+  <h1>Tout repose sur quelques bénévoles</h1>
+  <ul class="marks">
+    <li class="x" data-n="1">Le site, d'un côté</li>
+    <li class="x" data-n="2">Les inscriptions dans un tableur</li>
+    <li class="x" data-n="3">Les cotisations dans un cahier</li>
+    <li class="x" data-n="4">Des e-mails qui se perdent</li>
+  </ul>
+</section>
+
+<section class="slide" id="title">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
+  <div class="rule"></div>
+  <h1 class="big">Tout au même endroit.</h1>
+  <p class="lead" data-n="1"><b>Le site de votre association,</b> et tout ce qui se passe derrière.</p>
+</section>
+
+<section class="slide" id="idea">
+  <p class="kicker">L'idée</p>
+  <h1>Un seul site, chez votre hébergeur</h1>
+  <div class="hub">
+    <div class="srv" data-n="1"><b>Votre hébergeur</b><span>PHP · MySQL</span></div>
+    <div class="stack">
+      <div class="card" data-n="2"><h3>Une partie publique</h3><p>pages, actualités, agenda</p></div>
+      <div class="card" data-n="3"><h3>Un espace membres</h3><p>s'inscrire, cotiser</p></div>
+      <div class="card" data-n="4"><h3>Des espaces de travail</h3><p>bureau, comités, projets</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="members">
+  <p class="kicker u">Pour les membres</p>
+  <h1>S'inscrire, sans effort</h1>
+  <div class="two">
+    <div class="row">
+      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Un lien par e-mail. Pas de mot de passe.</p></div>
+      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son empreinte, sur son téléphone.</p></div>
+      <div class="card u" data-n="3"><h3>Hugo, 31 ans</h3><p>Une place pour l'activité, puis son agenda.</p></div>
+      <div class="note" data-n="4">Les places sont attribuées à la clôture : pas au plus rapide.</div>
+    </div>
+    <div class="shot">
+      <img class="tel" data-n="2" src="../../docs/captures/cle-telephone.png" alt="">
+      <img class="tel" data-n="3" src="../../docs/captures/voeu-telephone.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="board">
+  <p class="kicker">Pour le bureau</p>
+  <h1>Du temps gagné</h1>
+  <div class="two">
+    <div class="row">
+      <div class="card" data-n="1"><h3>Les cotisations</h3><p>Qui est à jour. Un bouton relance les autres.</p></div>
+      <div class="card" data-n="2"><h3>La météo des sujets</h3><div class="chips"><span class="chip c1">À jour</span><span class="chip c2">En cours</span><span class="chip c3">En retard</span><span class="chip c4">Bloqué</span></div></div>
+      <div class="card" data-n="4"><h3>Les rappels</h3><p>Par e-mail, avant chaque date clé.</p></div>
+    </div>
+    <div class="shot">
+      <img class="pc" data-n="1" src="../../docs/captures/cotisations.png" alt="">
+      <img class="pc pc2" data-n="3" src="../../docs/captures/espaces.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="yours">
+  <p class="kicker">À vos couleurs</p>
+  <h1>Pour toutes les associations</h1>
+  <ul class="marks" data-n="1"><li>Le nom, le logo, les couleurs, les pages : tout se règle dans le site</li></ul>
+  <div class="minis" data-n="2">
+    <div class="mini"><div class="bar" style="background:#1f6f43">Tennis club du Moulin</div><div class="body">Prochains matchs<i></i><i style="width:70%"></i></div></div>
+    <div class="mini"><div class="bar" style="background:#7a2e6b">Troupe du Lavoir</div><div class="body">La saison<i></i><i style="width:60%"></i></div></div>
+    <div class="mini"><div class="bar" style="background:#1f4e79">Amicale des anciens</div><div class="body">Agenda<i></i><i style="width:80%"></i></div></div>
+  </div>
+</section>
+
+<section class="slide" id="data">
+  <p class="kicker">Vos données</p>
+  <h1>Les données restent chez vous</h1>
+  <ul class="marks">
+    <li data-n="1">Aucune donnée bancaire</li>
+    <li data-n="2">Anciens membres effacés après deux ans, avec votre accord</li>
+    <li data-n="3">Pour gérer : une double vérification</li>
+  </ul>
+</section>
+
+<section class="slide" id="free">
+  <p class="kicker">Ce que c'est, ce que ce n'est pas</p>
+  <h1>Un logiciel gratuit, pas un service</h1>
+  <ul class="marks">
+    <li data-n="1">Gratuit, le code est public</li>
+    <li class="x" data-n="2">Pas un service, pas un abonnement</li>
+    <li data-n="3">Le code se lit librement, en ligne</li>
+  </ul>
+</section>
+
+<section class="slide" id="install">
+  <p class="kicker">Installer</p>
+  <h1>Un fichier à déposer</h1>
+  <ul class="marks"><li>Un hébergement web ordinaire (PHP, MySQL), à quelques euros par mois</li></ul>
+  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>à déposer, à ouvrir : l'assistant vous guide</span></div>
+</section>
+
+<section class="slide" id="end">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
+  <div class="rule"></div>
+  <h1 class="big">Le site de votre association.<br>Et tout ce qui se passe derrière.</h1>
+  <p class="url" data-n="1">boussole-asso.org</p>
+</section>
+
+<script>
+window.cue = function (c) {
+    var p = c.split('/'), s = document.getElementById(p[0]);
+    if (!s) throw new Error('no slide ' + p[0]);
+    if (!s.classList.contains('on')) {
+        document.querySelectorAll('.slide.on').forEach(function (o) { o.classList.remove('on'); });
+        s.classList.add('on');
+    }
+    if (p[1]) s.querySelectorAll('[data-n="' + p[1] + '"]').forEach(function (e) { e.classList.add('on'); });
+};
+</script>
+</body>
+</html>

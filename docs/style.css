@@ -113,3 +113,7 @@ footer{margin:40px 0 0;padding:24px 0 30px;border-top:1px solid var(--line)}
 .cmd span{color:#9fb0c3}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.85rem;color:var(--mute)}
 .meta a{color:var(--mute)}
+
+/* the explainer video, under the title */
+.explainer{padding:26px 0 6px;text-align:center}
+.explainer video{display:block;width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line);background:#000}
