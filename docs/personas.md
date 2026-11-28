@@ -39,6 +39,17 @@ Le panel s'appuie sur une association de référence : des membres de tous âges
 | **Hélène** | Juriste, droit du numérique et des associations | Mentions légales (LCEN), information des personnes (RGPD, art. 13 et 14), cookies (lignes directrices de la CNIL), conditions d'adhésion. Elle vise des textes sobres et incontestables, et respecte la discrétion voulue : on dit ce que la loi exige, pas où ni comment les données sont gardées. Pas de zèle : elle distingue l'obligation réelle et risquée de la simple recommandation, et laisse le bureau trancher les risques faibles. |
 | **Yann** | Intégration MCP et API (protocole Model Context Protocol, JSON-RPC 2.0) | Conformité à la spécification MCP en vigueur : négociation de version, `tools/list` (schémas d'entrée valides, `title`, annotations `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint` justes pour chaque outil), erreurs de protocole ou d'outil (`isError`), descriptions claires pour un modèle. Il vérifie qu'une lecture n'oblige pas à demander une autorisation et qu'aucune annotation ne minimise le risque d'un outil : dans le doute, la plus prudente. |
 
+## Public du site
+
+Ceux qui découvrent Boussole (site du projet, vidéo) et décident de l'adopter, ou non. Ils relisent ce qui leur est montré avant qu'ils l'adoptent : est-ce que je comprends, est-ce que j'ai envie, est-ce que je sais quoi faire ensuite.
+
+| Personnage | Profil | Ce qu'il cherche |
+|---|---|---|
+| **Martine**, 58 ans | Présidente d'un club de randonnée de 80 membres, aujourd'hui un tableur et des e-mails | Que ça règle *son* bazar : du concret, sans jargon |
+| **Pierre**, 35 ans | Le bénévole « qui s'y connaît », c'est lui qui installera | L'effort réel : hébergement, installation, mises à jour, sérieux du code |
+| **Odile**, 66 ans | Trésorière qui hésite avec une plateforme en ligne payante | Le coût, où vont les données, ce que Boussole a de plus ou de moins |
+| **Le bureau qui vote** | Décide en réunion, après avoir vu la vidéo | La confiance : qui est derrière, pérennité, gratuit vraiment |
+
 ## Règles du panel
 
 - Chaque personnage donne au plus trois retours par relecture, concrets et vérifiables.
@@ -47,4 +58,5 @@ Le panel s'appuie sur une association de référence : des membres de tous âges
 - Thomas et Sophie relisent toute modification qui touche à la connexion ou aux données personnelles.
 - Hélène relit les pages juridiques (mentions légales, confidentialité) et tout changement des données collectées.
 - Yann relit tout ajout ou changement d'outil MCP ou de point d'API.
+- Le public du site relit le site du projet et sa vidéo.
 - Julien relit toute nouvelle page publique ou tout changement de ce qui est visible sans connexion.
