@@ -1,6 +1,6 @@
 # Relecture du panel : étape 18 (petites retouches d'interface)
 
-Captures : `docs/revues/etape-18/`. Relecture de Léo (designer d'interface) sur 20 captures ordinateur et téléphone.
+Captures retirées du dépôt (contenu réel de l'association de référence). Relecture de Léo (designer d'interface) sur 20 captures ordinateur et téléphone.
 
 | Constat | Retouche |
 |---|---|
