@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boussole · explainer</title>
+<!-- THE SLIDES OF THE EXPLAINER, filmed at 1920x1080 by make.mjs. window.cue('id') opens a slide, window.cue('id/n')
+     reveals its n-th element ([data-n]). Same colours as the site (docs/style.css): blue = what Boussole does,
+     terracotta = the people. Screenshots: the invented demo association, from docs/captures. -->
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d8dde4;--f:#1f4e79;--f-bg:#e6eef6;--u:#a94e24;--u-bg:#f6e7dd;--ok:#1f7a5a;--no:#b3261e;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.slide{position:absolute;inset:0;padding:110px 150px;opacity:0;transition:opacity .45s ease}
+.slide.on{opacity:1}
+[data-n]{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
+[data-n].on{opacity:1;transform:none}
+.logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:40px}
+.logo svg{width:48px;height:48px}
+.kicker{font:700 22px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--f);margin:0 0 14px}
+.kicker.u{color:var(--u)}
+h1{margin:0;font-size:68px;line-height:1.1;letter-spacing:-.02em}
+h1.big{font-size:92px}
+.lead{font-size:34px;color:var(--mute);margin:28px 0 0}
+.lead b{color:var(--f)}
+.row{display:flex;gap:26px;margin-top:56px;align-items:stretch}
+.card{flex:1;background:var(--card);border:2px solid var(--line);border-top:5px solid var(--f);border-radius:18px;padding:26px 30px}
+.card.u{border-top-color:var(--u)}
+.card h3{margin:0 0 8px;font-size:34px}
+.card p{margin:0;font-size:27px;color:var(--mute);line-height:1.35}
+ul.marks{list-style:none;padding:0;margin:52px 0 0;font-size:36px;line-height:1.5}
+ul.marks li{display:flex;gap:18px;align-items:baseline;margin:10px 0}
+ul.marks li::before{content:"✓";color:var(--ok);font-weight:700}
+ul.marks li.x::before{content:"✗";color:var(--no)}
+.hub{display:flex;gap:46px;align-items:center;margin-top:60px}
+.srv{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:30px 40px;text-align:center;min-width:360px}
+.srv b{display:block;font-size:38px}
+.srv span{font-size:26px;color:var(--mute)}
+.stack{display:flex;flex-direction:column;gap:18px;flex:1}
+.stack .card{border-top:2px solid var(--line);border-left:6px solid var(--f)}
+.two{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start;margin-top:44px}
+.two .row{margin-top:0;flex-direction:column;gap:18px}
+.shot{position:relative;height:740px}
+.shot img{position:absolute;top:0;right:0;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);object-fit:cover;object-position:top}
+.shot img.tel{width:340px;height:640px}
+.shot img.pc{width:760px;height:475px}
+.shot img.pc2{top:250px}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:26px;font-weight:700;padding:6px 18px;border-radius:999px}
+.c1{background:#fdf3d6;color:#7a5600}.c2{background:#e3effa;color:#1f4e79}.c3{background:#eceff3;color:#3d4756}.c4{background:#fbe4e2;color:#9b1c13}
+.note{margin-top:30px;font-size:30px;background:var(--u-bg);border-radius:14px;padding:18px 24px;color:var(--ink)}
+.minis{display:flex;gap:26px;margin-top:50px}
+.mini{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.mini .bar{padding:20px 24px;color:#fff;font-weight:700;font-size:28px}
+.mini .body{padding:20px 24px;font-size:24px;color:var(--mute)}
+.mini .body i{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;font-style:normal}
+.cmd{display:flex;gap:24px;align-items:center;margin-top:44px;background:#141a22;color:#e8edf3;border-radius:16px;padding:26px 34px;font:32px var(--mono)}
+.cmd span{color:#9fb0c3;font-size:26px;font-family:var(--sans)}
+.cmd code{white-space:nowrap}
+.url{font:700 44px var(--mono);color:var(--f);margin-top:40px}
+.rule{width:90px;height:5px;background:var(--f);border-radius:3px;margin:30px 0}
+.scatter{position:absolute;right:150px;top:170px;width:900px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.scatter .card{border-top-color:var(--u);font-size:30px;font-weight:700;padding:26px 28px;min-height:150px;display:flex;align-items:center;line-height:1.25}
+.scatter .card:nth-child(1){transform:rotate(-3deg)}.scatter .card:nth-child(2){transform:rotate(2deg) translateY(30px)}
+.scatter .card:nth-child(3){transform:rotate(1.5deg)}.scatter .card:nth-child(4){transform:rotate(-2deg) translateY(30px)}.scatter .card:nth-child(5){transform:rotate(2deg)}.scatter .card:nth-child(6){transform:rotate(-1.5deg) translateY(30px)}
+.scatter .card.on:nth-child(1){transform:rotate(-3deg)}.scatter .card.on:nth-child(2){transform:rotate(2deg) translateY(30px)}
+.scatter .card.on:nth-child(3){transform:rotate(1.5deg)}.scatter .card.on:nth-child(4){transform:rotate(-2deg) translateY(30px)}.scatter .card.on:nth-child(5){transform:rotate(2deg)}.scatter .card.on:nth-child(6){transform:rotate(-1.5deg) translateY(30px)}
+.trio{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.trio .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.trio .card h3{padding:24px 28px 4px}.trio .card p{padding:0 28px 26px}
+.crop{position:relative;overflow:hidden;height:360px;border-bottom:2px solid var(--line);background:#fff}
+.crop img{position:absolute;left:0;width:170%}
+.crop.tel img{left:50%;width:300px;margin-left:-150px}
+.crop.tel img{width:300px}
+.phone{position:absolute;overflow:hidden;width:400px;height:560px;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff;right:0;top:0}
+#members .two{grid-template-columns:1fr 480px}
+
+.phone img{position:absolute;left:0;width:400px}
+.screen{position:absolute;left:150px;right:150px;top:300px;height:505px;overflow:hidden;border:2px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff}
+.screen img{position:absolute;left:0;top:0;width:100%}
+.screen.b2{z-index:2}
+.tag{position:absolute;left:150px;top:248px;margin:0;z-index:3;font:700 30px var(--sans);color:var(--f);background:var(--bg);width:1400px}
+.tag.t2{z-index:4}
+.tag.on{transform:none}
+.caption{margin-top:26px;font-size:28px;color:var(--mute)}
+.steps{display:flex;gap:28px;margin-top:60px}
+.step{flex:1;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--f);border-radius:18px;padding:32px 32px;font-size:38px;font-weight:700}
+.step i{display:block;font:700 26px var(--sans);color:var(--f);font-style:normal;margin-bottom:8px}
+.price{display:grid;grid-template-columns:auto 1fr;gap:18px 40px;margin-top:60px;align-items:baseline}
+.price b{font-size:110px;color:var(--f);text-align:left}
+.price span{font-size:40px}
+.cardshot{position:relative;width:604px;height:384px;overflow:hidden;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff;justify-self:end}
+.cardshot img{position:absolute;width:2000px;left:-1330px;top:-520px}
+.small{font-size:36px;color:var(--mute);margin-top:60px}
+.sub{font-size:30px;color:var(--mute);margin-top:18px}
+.rot{position:relative;height:52px;margin-top:40px}
+.rot p{position:absolute;left:0;top:0;margin:0;font:700 40px var(--sans);color:var(--u)}
+.screen2{position:absolute;top:0;right:0;width:760px;height:600px;overflow:hidden;border:2px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,45,.12);background:#fff}
+.screen2 img{position:absolute;left:0;top:0;width:960px}
+</style>
+</head>
+<body>
+
+<section class="slide" id="open" style="padding-top:300px">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
+  <div class="rule"></div>
+  <h1 class="big">Le site de votre association.<br>Et sa gestion.</h1>
+  <div class="rot">
+    <p data-n="1">Les inscriptions aux sorties, liste d'attente comprise</p>
+    <p data-n="2">Les cotisations, relancées toutes seules</p>
+    <p data-n="3">Les membres, connectés sans mot de passe</p>
+    <p data-n="4">Les projets du bureau, vus d'un coup d'œil</p>
+    <p data-n="5">Les comptes rendus, rangés par comité</p>
+    <p data-n="6">Les pages du site, à jour toutes seules</p>
+  </div>
+  <p class="lead" style="margin-top:8px">Un logiciel gratuit, sur votre hébergement.</p>
+  <p class="small" style="margin-top:34px">boussole-asso.org</p>
+</section>
+
+<section class="slide" id="hero" style="padding-top:310px">
+  <p class="kicker u">Dans une association, aujourd'hui</p>
+  <h1 style="max-width:700px">Tout est éparpillé</h1>
+  <p class="sub" style="max-width:600px;font-size:34px;margin-top:28px">Et quelques bénévoles font le lien, à la main.</p>
+  <div class="scatter">
+    <div class="card" data-n="1">Une sortie&nbsp;: qui est inscrit&nbsp;? qui attend une place&nbsp;?</div>
+    <div class="card" data-n="2">Les cotisations&nbsp;: un tableur, HelloAsso, un cahier… et les relances à la main</div>
+    <div class="card" data-n="3">Les membres&nbsp;: des mots de passe oubliés</div>
+    <div class="card" data-n="4">Les projets du bureau&nbsp;: qui avance, qui bloque&nbsp;?</div>
+    <div class="card" data-n="5">Les comptes rendus&nbsp;: perdus dans les e&#8209;mails</div>
+    <div class="card" data-n="6">Le site web&nbsp;: un outil de plus, à part</div>
+  </div>
+</section>
+
+<section class="slide" id="title" style="padding-top:340px">
+
+  <h1 class="big">Tout au même endroit.</h1>
+  <p class="lead" data-n="1"><b>Un logiciel pour associations :</b> site web, membres, cotisations, sorties.</p>
+</section>
+
+<section class="slide" id="idea">
+  <p class="kicker">L'idée</p>
+  <h1>Un seul site, quatre parties</h1>
+  <div class="trio">
+    <div class="card" data-n="2"><div class="crop"><img src="../../docs/captures/demo-accueil-1.png" style="top:-50px;width:170%" alt=""></div><h3>Une partie publique</h3><p>vos pages, les prochaines sorties</p></div>
+    <div class="card" data-n="3"><div class="crop tel"><img src="../../docs/captures/demo-sortie-telephone-1.png" style="top:-205px" alt=""></div><h3>Un espace membres</h3><p>s'inscrire aux sorties, sa cotisation</p></div>
+    <div class="card" data-n="4"><div class="crop"><img src="../../docs/captures/demo-espaces-1.png" style="top:-60px;width:200%" alt=""></div><h3>Des espaces de travail</h3><p>bureau, comités, projets</p></div>
+    <div class="card" data-n="5"><div class="crop"><img src="../../docs/captures/demo-cotisations-1.png" style="top:-130px;width:160%" alt=""></div><h3>La gestion</h3><p>qui est inscrit, qui a cotisé ; les relances partent seules</p></div>
+  </div>
+</section>
+
+<section class="slide" id="pages">
+  <p class="kicker">Le site public</p>
+  <h1>Vos pages, sans technique</h1>
+  <div class="two">
+    <div class="row">
+      <div class="card" data-n="1"><h3>Vous écrivez</h3><p>Des titres, du texte, des images.</p></div>
+      <div class="card" data-n="2"><h3>Des blocs à jour tout seuls</h3><p>Les prochaines sorties, le contact, le bouton Adhérer.</p></div>
+    </div>
+    <div class="shot" style="height:700px"><div class="screen2" data-n="1" style="height:660px"><img src="../../docs/captures/demo-editeur-1.png" style="top:-90px" alt=""></div></div>
+  </div>
+</section>
+
+<section class="slide" id="members">
+  <p class="kicker u">Espace membres</p>
+  <h1>Se connecter, s'inscrire aux sorties</h1>
+  <div class="two">
+    <div class="row">
+      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Se connecter : un lien par e-mail, pas de mot de passe.</p></div>
+      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son e-mail, puis son empreinte, sans code.</p></div>
+      <div class="card u" data-n="3"><h3>Hugo, 31 ans</h3><p>S'inscrire à une sortie, puis l'ajouter à son agenda en un clic.</p></div>
+      <p class="caption" data-n="4" style="font-size:30px;color:var(--ink)">Sortie complète ? Pas de course : les places sont attribuées à la clôture des inscriptions.</p>
+    </div>
+    <div class="shot">
+      <div class="phone" data-n="2"><img src="../../docs/captures/demo-connexion-telephone-1.png" style="top:0" alt=""></div>
+      <div class="phone" data-n="3"><img src="../../docs/captures/demo-sortie-telephone-1.png" style="top:-268px" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="board">
+  <p class="kicker">Pour le bureau</p>
+  <h1>Tout voir d'un coup d'œil</h1>
+  <p class="tag" data-n="1">Cotisations : qui est à jour</p>
+  <p class="tag t2" data-n="2">Projets : où ça en est, rappels avant chaque date clé</p>
+  <div class="screen" data-n="1"><img src="../../docs/captures/demo-cotisations-1.png" style="top:-86px" alt=""></div>
+  <div class="screen b2" data-n="2"><img src="../../docs/captures/demo-espaces-1.png" style="top:-300px" alt=""></div>
+</section>
+
+<section class="slide" id="data">
+  <p class="kicker">Confidentialité</p>
+  <h1>Vos données restent chez vous, sur votre hébergement web</h1>
+  <div class="two" style="grid-template-columns:1fr 612px;margin-top:80px">
+    <ul class="marks" style="margin-top:10px;font-size:40px">
+      <li data-n="1">Chaque bénévole ne voit que ce qui le concerne</li>
+      <li data-n="2">Aucune donnée bancaire</li>
+      <li data-n="3">Anciens membres effacés après 2 ans (réglable), avec votre accord</li>
+      <li data-n="4">Une IA peut agir avec la clé d'un membre : jamais plus de droits que lui</li>
+    </ul>
+    <div class="cardshot" data-n="3"><img src="../../docs/captures/demo-cotisations-1.png" alt=""></div>
+  </div>
+</section>
+
+<section class="slide" id="install">
+  <p class="kicker">Mise en route</p>
+  <h1>Installer : un fichier à déposer</h1>
+  <div class="steps" data-n="1">
+    <div class="step"><i>1</i>Déposer le fichier chez votre hébergeur</div>
+    <div class="step"><i>2</i>L'ouvrir dans le navigateur</div>
+    <div class="step"><i>3</i>Répondre à l'assistant</div>
+  </div>
+  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>il faut un hébergement PHP + MySQL ou MariaDB (l'offre la plus courante, quelques € par mois)</span></div>
+  <p class="small" data-n="2">Mises à jour : un script, ou par GitHub.</p>
+</section>
+
+<section class="slide" id="end">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</div>
+  <div class="rule"></div>
+  <h1 class="big">Le site de votre association.<br>Et sa gestion.</h1>
+  <p class="url" data-n="1">boussole-asso.org</p>
+  <p class="sub" data-n="1">Développé par un bénévole d'association, qui en avait besoin.</p>
+  <p class="sub" data-n="1">Gratuit, sans abonnement. Code public, sur GitHub.</p>
+</section>
+
+<script>
+window.cue = function (c) {
+    var p = c.split('/'), s = document.getElementById(p[0]);
+    if (!s) throw new Error('no slide ' + p[0]);
+    if (!s.classList.contains('on')) {
+        document.querySelectorAll('.slide.on').forEach(function (o) { o.classList.remove('on'); });
+        s.classList.add('on');
+    }
+    if (p[1]) s.querySelectorAll('[data-n="' + p[1] + '"]').forEach(function (e) {
+        if (e.parentNode.classList.contains('rot')) [].forEach.call(e.parentNode.children, function (o) { o.classList.remove('on'); });
+        e.classList.add('on');
+    });
+};
+</script>
+</body>
+</html>
