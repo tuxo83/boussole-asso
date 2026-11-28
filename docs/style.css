@@ -113,3 +113,13 @@ footer{margin:40px 0 0;padding:24px 0 30px;border-top:1px solid var(--line)}
 .cmd span{color:#9fb0c3}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.85rem;color:var(--mute)}
 .meta a{color:var(--mute)}
+
+/* The changing words of the home page (as on Clavarium's site) */
+.rot{display:inline-grid;justify-items:start;color:var(--f);font-weight:650;text-align:left;overflow-x:clip;vertical-align:bottom;transition:width .35s ease}
+.rot>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.28em);transition:opacity .35s ease,transform .35s ease}
+.rot>span.on{opacity:1;transform:none}
+.rot-pause{margin-left:.45em;padding:0 .45em;min-width:28px;min-height:28px;border:1px solid var(--line);border-radius:999px;background:var(--card,#fff);color:var(--mute);font:inherit;font-size:.62em;line-height:1.6;vertical-align:middle;cursor:pointer;opacity:0;transition:opacity .2s ease}
+.rot-pause:hover,.rot-pause:focus-visible{color:var(--f);border-color:var(--f)}
+.lead:hover .rot-pause,.rot-pause:focus-visible,.rot-stopped .rot-pause{opacity:1}
+@media (hover:none){.rot-pause{display:none}.rot{cursor:pointer}}
+@media (prefers-reduced-motion:reduce){.rot,.rot>span{transition:none}}
