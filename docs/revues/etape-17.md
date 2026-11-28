@@ -1,6 +1,6 @@
 # Relecture du panel : étape 17 (vitrine : bandeau photo, cartes, chiffres clés, bouton)
 
-Captures : `docs/revues/etape-17/` (contenu de l'association de référence reproduit en local).
+Captures retirées du dépôt (contenu réel de l'association de référence).
 
 | Personnage | Retour | Décision |
 |---|---|---|
