@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boussole : le site de votre association, chez votre hébergeur</title>
+<meta name="description" content="Site public, agenda, cotisations, espaces de travail et rappels pour les associations. PHP et MySQL, chez l'hébergeur que vous avez déjà.">
+<meta property="og:title" content="Boussole : le site de votre association, chez votre hébergeur">
+<meta property="og:description" content="Site public, agenda, cotisations, espaces de travail et rappels pour les associations. PHP et MySQL, chez l'hébergeur que vous avez déjà.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Le site de votre association.<br>Et tout ce qui se passe derrière.</h1>
+      <p class="lead"><b>L'agenda de Hugo, les cotisations du trésorier, les projets du bureau</b> : un seul site, chez l'hébergeur que vous avez déjà.</p>
+      <div class="btns">
+        <a class="btn p" href="installer.html">Installer</a>
+        <a class="btn" href="#voir">Voir</a>
+        <a class="btn" href="https://github.com/tuxo83/boussole-asso">GitHub</a>
+      </div>
+      <p class="small">Il faut un hébergement PHP et MySQL, comme ceux à quelques euros par mois.</p>
+    </div>
+
+    <div class="map" aria-label="Plan du site">
+      <div class="col f">
+        <div class="lbl">Ce qu'il fait</div>
+        <div class="it">Site public<small>pages, actualités</small></div>
+        <a href="cas-hugo.html">Agenda<small>vœux, liste d'attente</small></a>
+        <a href="cas-tresorier.html">Cotisations<small>qui est à jour</small></a>
+        <a href="cas-president.html">Espaces<small>comités, projets</small></a>
+        <div class="it">Rappels<small>par e-mail</small></div>
+        <a href="questions.html#mcp">IA par MCP<small>avec vos droits</small></a>
+      </div>
+      <div class="srv">
+        <b>Votre hébergeur</b>
+        <span>PHP · MySQL</span>
+        <div class="chips"><i>OVH</i><i>o2switch</i><i>Infomaniak</i><i>IONOS</i></div>
+      </div>
+      <div class="col u">
+        <div class="lbl">Pour qui</div>
+        <a href="cas-monique.html">Monique, 74 ans<small>sans mot de passe</small></a><a href="cas-lea.html">Léa, 26 ans<small>tout au téléphone</small></a><a href="cas-tresorier.html">Le trésorier<small>relance en un geste</small></a><a href="cas-president.html">Le président<small>la météo des sujets</small></a><a href="cas-hugo.html">Hugo, 31 ans<small>l'agenda en deux gestes</small></a><a href="cas-anne.html">Anne, un club de sport<small>rien en dur</small></a>
+      </div>
+    </div>
+
+    <section>
+      <div class="cards">
+        <a class="card" href="installer.html" style="text-decoration:none;color:inherit"><h3>Chez votre hébergeur</h3><p>Un fichier à déposer, et c'est installé.</p></a>
+        <a class="card" href="cas-anne.html" style="text-decoration:none;color:inherit"><h3>À vos couleurs</h3><p>Nom, logo, textes : tout se règle dans le site.</p></a>
+        <a class="card" href="securite.html" style="text-decoration:none;color:inherit"><h3>Le minimum de données</h3><p>Aucune donnée bancaire. Les anciens membres sont effacés.</p></a>
+      </div>
+    </section>
+
+    <section id="voir">
+      <h2>Voir</h2>
+      <div class="shots">
+        <figure class="shot pc"><img src="captures/espaces.png" alt="Les espaces de travail et leur météo"><figcaption>Les espaces et leur météo</figcaption></figure>
+        <figure class="shot tel"><img src="captures/voeu-telephone.png" alt="Un vœu déposé pour une sortie" loading="lazy"><figcaption>Un vœu pour une sortie</figcaption></figure>
+        <figure class="shot tel"><img src="captures/cle-telephone.png" alt="Connexion avec une clé de sécurité" loading="lazy"><figcaption>Une clé, pas de mot de passe</figcaption></figure>
+      </div>
+      <p class="small">Captures de « Les Amis du Phare », une association inventée pour la démonstration.</p>
+    </section>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code ouvert.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+</body>
+</html>
