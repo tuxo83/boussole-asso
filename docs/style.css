@@ -115,8 +115,9 @@ footer{margin:40px 0 0;padding:24px 0 30px;border-top:1px solid var(--line)}
 .meta a{color:var(--mute)}
 
 /* The changing words of the home page (as on Clavarium's site) */
-.rot{display:inline-grid;justify-items:start;color:var(--f);font-weight:650;text-align:left;overflow-x:clip;vertical-align:bottom;transition:width .35s ease}
-.rot>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.28em);transition:opacity .35s ease,transform .35s ease}
+.rot{display:grid;justify-items:center;color:var(--f);font-weight:600}
+.suite{display:block}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(.28em);transition:opacity .35s ease,transform .35s ease}
 .rot>span.on{opacity:1;transform:none}
 .rot-pause{margin-left:.45em;padding:0 .45em;min-width:28px;min-height:28px;border:1px solid var(--line);border-radius:999px;background:var(--card,#fff);color:var(--mute);font:inherit;font-size:.62em;line-height:1.6;vertical-align:middle;cursor:pointer;opacity:0;transition:opacity .2s ease}
 .rot-pause:hover,.rot-pause:focus-visible{color:var(--f);border-color:var(--f)}
