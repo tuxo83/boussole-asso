@@ -1,13 +1,10 @@
-/* THE CHANGING WORDS OF THE HOME PAGE ([data-rotate], same as Clavarium's site): one example at a time, every 2.2 s.
+/* THE CHANGING WORDS OF THE HOME PAGE ([data-rotate], same as Clavarium's site): one example at a time, every 2.2 s,
+   on their own line, stacked in one grid cell so the line keeps the height of the longest one (nothing jumps).
    They stop while the pointer or the focus is on them; a small button, shown on hover or focus, pauses them for good;
    on a phone a tap on the words does it. Nothing moves for people who ask for less motion. Without script, the last one stays. */
 document.querySelectorAll('[data-rotate]').forEach(function (box) {
   var words = box.children, last = words.length - 1, at = last, timer = null, held = false, stopped = false;
-  var fit = function () { box.style.width = words[at].getBoundingClientRect().width + 'px'; };
-  var show = function (i) { words[at].classList.remove('on'); at = i; words[at].classList.add('on'); fit(); };
-  fit();
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var show = function (i) { words[at].classList.remove('on'); at = i; words[at].classList.add('on'); };
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var line = box.parentNode;
   var pause = document.createElement('button');
