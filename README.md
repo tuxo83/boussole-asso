@@ -1,6 +1,6 @@
 # Boussole
 
-Le site d'une association, et tout ce qui se passe derrière. Chez l'hébergeur qu'elle a déjà.
+Le site d'une association, et sa gestion. Un logiciel gratuit, chez l'hébergeur qu'elle a déjà.
 
 - **Le site public** : pages, actualités, agenda, adhésion, contact.
 - **L'espace membres** : s'inscrire aux sorties (vœux, liste d'attente), sa cotisation, son compte.
