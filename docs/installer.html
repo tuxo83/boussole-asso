@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Boussole</title>
+<meta name="description" content="Installer Boussole chez un hébergeur PHP et MySQL : un fichier à déposer, un script FTPS ou un déploiement GitHub.">
+<meta property="og:title" content="Installer Boussole">
+<meta property="og:description" content="Installer Boussole chez un hébergeur PHP et MySQL : un fichier à déposer, un script FTPS ou un déploiement GitHub.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html" aria-current="page">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Installer</span>
+      <h1>Installer Boussole</h1>
+      <p class="lead">Un hébergement PHP et MySQL suffit. Choisissez la façon qui vous ressemble.</p>
+    </div>
+    <section>
+      <h2>Ce qu'il faut</h2>
+      <table>
+        <tr><th>Élément</th><th>Minimum</th></tr>
+        <tr><td>PHP</td><td>8.1 ou plus (8.3 conseillé)</td></tr>
+        <tr><td>Base de données</td><td>MySQL 5.7+ ou MariaDB 10.3+</td></tr>
+        <tr><td>Serveur web</td><td>Apache, ou nginx</td></tr>
+        <tr><td>Tâches planifiées</td><td>un cron toutes les 10 minutes ; sinon les visites s'en chargent</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Trois façons</h2>
+      <div class="cards">
+        <div class="card"><h3>Un fichier</h3><p>Téléchargez <code>installer-boussole.php</code> depuis la <a href="https://github.com/tuxo83/boussole-asso/releases/latest">dernière version</a>, déposez-le chez l'hébergeur, ouvrez-le. Il installe tout, puis s'efface.</p></div>
+        <div class="card"><h3>Un script</h3><p>À l'aise avec un terminal : <code>./deploiement-ftp.sh</code> envoie le site par FTPS, et le met à jour.</p></div>
+        <div class="card"><h3>GitHub</h3><p>Copiez le dépôt et donnez-lui vos accès FTP : chaque mise à jour part toute seule.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Ensuite</h2>
+      <ol>
+        <li>Ouvrez l'adresse du site.</li>
+        <li>Donnez la base de données, le nom de l'association et le premier administrateur.</li>
+        <li>Réglez le logo, les couleurs et les pages, dans le site.</li>
+      </ol>
+      <p class="small">Le détail (mises à jour, cron, nginx) : <a href="https://github.com/tuxo83/boussole-asso/blob/main/docs/installation.md">docs/installation.md</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code ouvert.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+</body>
+</html>
