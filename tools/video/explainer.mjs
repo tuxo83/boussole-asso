@@ -1,58 +1,55 @@
 /* THE EXPLAINER OF THE HOME PAGE, in French: what is said, line by line, and on which slide.
  * Each line is one take of the voice. `cue` is what the deck shows when the line starts (deck.html, window.cue):
  * 'slide-id' opens a slide, 'slide-id/n' reveals its n-th element. `gap`: the silence before the line, in seconds.
- * Only what Boussole does today is said: every sentence was checked against the code. */
+ * The voice tells the story; it does not read the slides. Only what Boussole does today is said. */
 export const lines = [
-    { cue: 'hero', gap: 0.6, text: "Dans une association, tout repose sur quelques bénévoles." },
-    { cue: 'hero/1', gap: 0.2, text: "Le site, d'un côté." },
-    { cue: 'hero/2', gap: 0.1, text: "Les inscriptions dans un tableur." },
-    { cue: 'hero/3', gap: 0.1, text: "Les cotisations dans un cahier." },
-    { cue: 'hero/4', gap: 0.1, text: "Et des e-mails qui se perdent." },
-    { cue: 'title', gap: 0.4, text: "Avec Boussole, tout est au même endroit." },
-    { cue: 'title/1', gap: 0.1, text: "Le site de votre association, et tout ce qui se passe derrière." },
-
-    { cue: 'idea', gap: 1.0, text: "L'idée est simple." },
-    { cue: 'idea/1', gap: 0.1, text: "Un seul site, chez l'hébergeur que vous avez déjà." },
-    { cue: 'idea/2', gap: 0.1, text: "Une partie publique, pour vous faire connaître." },
-    { cue: 'idea/3', gap: 0.1, text: "Un espace membres, pour s'inscrire et cotiser." },
-    { cue: 'idea/4', gap: 0.1, text: "Et des espaces de travail, pour le bureau et les commissions." },
-
-    { cue: 'members', gap: 1.0, text: "Pour les membres, tout est simple." },
-    { cue: 'members/1', gap: 0.1, text: "Monique, soixante-quatorze ans, reçoit un lien par e-mail. Un clic, et elle est connectée." },
-    { cue: 'members/2', gap: 0.1, text: "Léa se connecte avec son empreinte, depuis son téléphone." },
-    { cue: 'members/3', gap: 0.1, text: "Hugo demande une place pour une activité, puis l'ajoute à son agenda." },
-    { cue: 'members/4', gap: 0.1, text: "Et ce n'est pas le plus rapide qui gagne : les places sont attribuées à la clôture." },
-
-    { cue: 'board', gap: 1.0, text: "Pour le bureau, c'est du temps gagné." },
-    { cue: 'board/1', gap: 0.1, text: "Le trésorier voit qui est à jour. Un bouton relance les autres." },
-    { cue: 'board/2', gap: 0.1, text: "Chaque comité, chaque projet a sa météo : à jour, en cours, en retard, ou bloqué." },
-    { cue: 'board/3', gap: 0.1, text: "Le président voit d'un coup d'œil ce qui avance, et ce qui bloque." },
-    { cue: 'board/4', gap: 0.1, text: "Les rappels partent tout seuls, avant chaque date clé." },
-
-    { cue: 'yours', gap: 1.0, text: "Boussole n'est écrit pour aucune association en particulier." },
-    { cue: 'yours/1', gap: 0.1, text: "Le nom, le logo, les couleurs, les pages : tout se règle dans le site." },
-    { cue: 'yours/2', gap: 0.1, text: "Un club de sport, une troupe de théâtre, une amicale : chacun y trouve sa place." },
-
-    { cue: 'data', gap: 1.0, text: "Les données de l'association restent chez vous." },
-    { cue: 'data/1', gap: 0.1, text: "Aucune donnée bancaire." },
-    { cue: 'data/2', gap: 0.1, text: "Deux ans après sa dernière cotisation, un ancien membre est effacé, avec votre accord." },
-    { cue: 'data/3', gap: 0.1, text: "Et pour gérer l'association, il faut toujours une double vérification." },
-
-    { cue: 'free', gap: 1.0, text: "Une précision importante." },
-    { cue: 'free/1', gap: 0.1, text: "Boussole est gratuit, et son code est public." },
-    { cue: 'free/2', gap: 0.1, text: "Ce n'est pas un service, ni un abonnement." },
-    { cue: 'free/3', gap: 0.1, text: "Son code se lit librement, en ligne." },
-
-    { cue: 'install', gap: 1.0, text: "Il vous faut seulement un hébergement web ordinaire, comme ceux à quelques euros par mois." },
-    { cue: 'install/1', gap: 0.1, text: "Vous déposez un fichier, vous l'ouvrez, et l'assistant vous guide." },
-
-    { cue: 'end', gap: 1.0, text: "Boussole. Le site de votre association, et tout ce qui se passe derrière." },
-    { cue: 'end/1', gap: 0.2, text: "Rendez-vous sur boussole tiret asso point org." },
+    { cue: 'open', gap: 0.6, text: "Voici Boussole : le site de votre association, et sa gestion." },
+    { cue: 'open/1', gap: 0.2, text: "Les sorties." },
+    { cue: 'open/2', gap: 0.1, text: "Les cotisations." },
+    { cue: 'open/3', gap: 0.1, text: "Les membres." },
+    { cue: 'open/4', gap: 0.1, text: "Les projets." },
+    { cue: 'open/5', gap: 0.1, text: "Les comptes rendus." },
+    { cue: 'open/6', gap: 0.1, text: "Et le site." },
+    { cue: 'hero', gap: 0.7, text: "Aujourd'hui, tout est éparpillé." },
+    { cue: 'hero/1', gap: 0.1, text: "Qui vient à la sortie ? On ne sait plus." },
+    { cue: 'hero/2', gap: 0.1, text: "Les cotisations, on les relance à la main." },
+    { cue: 'hero/3', gap: 0.1, text: "Les mots de passe, on les oublie." },
+    { cue: 'hero/4', gap: 0.1, text: "Le bureau ne voit pas ce qui bloque." },
+    { cue: 'hero/5', gap: 0.1, text: "Les comptes rendus se perdent." },
+    { cue: 'hero/6', gap: 0.1, text: "Et le site, c'est encore un autre outil." },
+    { cue: 'title', gap: 0.7, text: "Avec Boussole, tout est au même endroit." },
+    { cue: 'title/1', gap: 0.1, text: "Un seul logiciel, pour le site et pour la gestion." },
+    { cue: 'idea', gap: 0.7, text: "Il tient en quatre parties." },
+    { cue: 'idea/2', gap: 0.1, text: "Une vitrine, pour vous faire connaître." },
+    { cue: 'idea/3', gap: 0.1, text: "Un espace membres, pour les sorties." },
+    { cue: 'idea/4', gap: 0.1, text: "Des espaces de travail : chaque comité y range ses projets et ses comptes rendus." },
+    { cue: 'idea/5', gap: 0.1, text: "Et la gestion, pour savoir à tout moment qui vient et qui a payé." },
+    { cue: 'pages', gap: 0.7, text: "Le site, vous l'écrivez vous-même." },
+    { cue: 'pages/1', gap: 0.1, text: "Des titres, du texte, des images." },
+    { cue: 'pages/2', gap: 0.1, text: "Créez une sortie : elle apparaît aussitôt sur l'accueil." },
+    { cue: 'members', gap: 0.7, text: "Côté membres, rien à apprendre." },
+    { cue: 'members/1', gap: 0.1, text: "Monique, soixante-quatorze ans, reçoit un lien par e-mail. Pas de mot de passe." },
+    { cue: 'members/2', gap: 0.1, text: "Léa, sur son téléphone, donne son e-mail, puis son empreinte." },
+    { cue: 'members/3', gap: 0.1, text: "Hugo s'inscrit à une sortie, et l'ajoute à son agenda." },
+    { cue: 'members/4', gap: 0.1, text: "Et quand les places manquent, pas de course : à la clôture, priorité à ceux qui sont venus le moins souvent." },
+    { cue: 'board', gap: 0.7, text: "Côté bureau, tout se voit d'un coup d'œil." },
+    { cue: 'board/1', gap: 0.1, text: "Le trésorier n'écrit plus de relances : elles partent toutes seules." },
+    { cue: 'board/2', gap: 0.1, text: "Chaque projet montre où il en est, et un rappel part avant chaque date clé." },
+    { cue: 'data', gap: 0.7, text: "Les informations des membres restent chez vous, sur votre hébergement." },
+    { cue: 'data/1', gap: 0.1, text: "Chaque bénévole n'en voit que sa part." },
+    { cue: 'data/2', gap: 0.1, text: "Aucun numéro de carte ne passe par Boussole." },
+    { cue: 'data/3', gap: 0.1, text: "Après deux ans sans cotisation, un ancien membre est effacé, avec votre accord." },
+    { cue: 'data/4', gap: 0.1, text: "Une IA, avec la clé d'un membre, n'a jamais plus de droits que lui." },
+    { cue: 'install', gap: 0.7, text: "Pour installer, un seul fichier." },
+    { cue: 'install/1', gap: 0.1, text: "Vous le déposez chez votre hébergeur, vous l'ouvrez, et il installe tout." },
+    { cue: 'install/2', gap: 0.1, text: "Un hébergement courant suffit, à quelques euros par mois. Les mises à jour se font par un script, ou par GitHub." },
+    { cue: 'end', gap: 0.7, text: "Boussole. Le site de votre association, et sa gestion." },
+    { cue: 'end/1', gap: 0.2, text: "Gratuit, fait par un bénévole. Rendez-vous sur boussole tiret asso point org." },
 ];
 
 /* What the subtitles show where the voice spells something out. */
 export const captions = {
-    "Monique, soixante-quatorze ans, reçoit un lien par e-mail. Un clic, et elle est connectée.":
-        "Monique, 74 ans, reçoit un lien par e-mail. Un clic, et elle est connectée.",
-    "Rendez-vous sur boussole tiret asso point org.": "Rendez-vous sur boussole-asso.org",
+    "Monique, soixante-quatorze ans, reçoit un lien par e-mail. Pas de mot de passe.":
+        "Monique, 74 ans, reçoit un lien par e-mail. Pas de mot de passe.",
+    "Gratuit, fait par un bénévole. Rendez-vous sur boussole tiret asso point org.": "Gratuit, fait par un bénévole. Rendez-vous sur boussole-asso.org",
 };
