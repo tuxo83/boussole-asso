@@ -34,6 +34,7 @@ require __DIR__ . '/taches.php';
 require __DIR__ . '/construction.php';
 require __DIR__ . '/referencement.php';
 require __DIR__ . '/api.php';
+require __DIR__ . '/mises_a_jour.php';
 
 // Configuration écrite par install.sh ou par l'assistant d'installation ; null tant qu'elle n'existe pas
 function config(): ?array
@@ -172,5 +173,7 @@ function boussole_version(): array
 {
     $fichier = BOUSSOLE_ROOT . '/config/VERSION.txt';
     $lignes = is_file($fichier) ? array_map('trim', file($fichier)) : [];
+    // Without a git server: the version installed by the installer or by an update
+    $lignes[0] ??= maj_version_installee() !== null ? maj_libelle(maj_version_installee()) : null;
     return ['version' => $lignes[0] ?? 'développement', 'commit' => $lignes[1] ?? '', 'commit_le' => $lignes[2] ?? '', 'deploye_le' => $lignes[3] ?? ''];
 }

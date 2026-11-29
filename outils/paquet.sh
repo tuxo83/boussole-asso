@@ -23,10 +23,15 @@ command -v zip >/dev/null || { echo "ERREUR : zip est nécessaire"; exit 1; }
 
 ######################### Paquet
 ZIP="boussole-$VERSION.zip"
-mkdir -p "$SORTIE"
+mkdir -p "$SORTIE" && SORTIE="$(cd "$SORTIE" && pwd)"
 rm -f "${SORTIE:?}/$ZIP"
 # Jamais dans le paquet : une configuration, des images ou des fichiers déposés
 ( cd "$RACINE/app" && zip -q -r -X "$SORTIE/$ZIP" . -x 'config/config.php' 'config/code-installation.php' 'uploads/[!.]*' 'stockage/[!.]*' ) || exit 1
+# The version inside the package: the site knows it, and its updates start from it
+TMP=$(mktemp -d)
+mkdir -p "$TMP/core" && echo "$VERSION" > "$TMP/core/version-publiee.txt"
+( cd "$TMP" && zip -q -X "$SORTIE/$ZIP" core/version-publiee.txt ) || exit 1
+rm -rf "${TMP:?}"
 SHA=$(sha256sum "$SORTIE/$ZIP" | cut -d' ' -f1)
 echo "$SHA  $ZIP" > "$SORTIE/$ZIP.sha256"
 

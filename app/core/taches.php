@@ -23,6 +23,8 @@ function taches_planifiees(): array
             espaces_meteo_auto_actualiser() . ' météo(s) automatique(s) changée(s)',
             evenements_publier_passes() . ' événement(s) passé(s) devenu(s) public(s)',
             appareils_nettoyer() . ' appareil(s) expiré(s) oublié(s)',
+            // Last: it may replace the code of the site
+            maj_taches() . ' mise(s) à jour de Boussole installée(s)',
         ];
     } finally {
         db_value("SELECT RELEASE_LOCK('boussole_taches')");
