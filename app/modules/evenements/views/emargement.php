@@ -9,5 +9,5 @@
       <?php for ($k = 0; $k < 5; $k++): ?><tr><td>&nbsp;</td><td class="case-vide"></td><td></td></tr><?php endfor ?>
     </tbody>
   </table>
-  <p class="petit"><?= count($inscrits) ?> inscrit(s). Document à détruire après l'événement.</p>
+  <p class="petit"><?= pluriel(count($inscrits), 'inscrit') ?>. Document à détruire après l'événement.</p>
 </div>

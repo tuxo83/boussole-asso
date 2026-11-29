@@ -63,7 +63,7 @@ echo nouveau > "$T/src/app/core/nouveau.txt"
 publier v9.9.10
 sql "UPDATE parametre SET valeur = '0' WHERE cle = 'maj_verifiee_le'"
 php "$T/site/bin/cli.php" cron > "$T/cron.log" 2>&1
-check "automatique : installée par les tâches" "$(version) $(cat "$T/site/core/nouveau.txt") $(grep -c '1 mise(s) à jour de Boussole' "$T/cron.log")" "v9.9.10 nouveau 1"
+check "automatique : installée par les tâches" "$(version) $(cat "$T/site/core/nouveau.txt") $(grep -c '1 mise à jour de Boussole' "$T/cron.log")" "v9.9.10 nouveau 1"
 check "automatique : e-mail aux administrateurs" "$(grep -c 'Subject: Boussole mise à jour' "$MAIL")" "1"
 
 # Manual mode: one e-mail per new version, nothing installed

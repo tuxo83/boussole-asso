@@ -136,7 +136,7 @@ return [
             foreach ($liste as $member) {
                 membre_inviter($member, $gestionnaire);
             }
-            flash('succes', count($liste) . ' invitation(s) envoyée(s).');
+            flash('succes', pluriel(count($liste), 'invitation envoyée', 'invitations envoyées') . '.');
             redirect('/admin/membres');
         }],
         ['POST', '/admin/types-membre', function () {

@@ -78,7 +78,7 @@ function evenement_annoncer_places(array $ev): void
     }
     $action = $ev['reglement'] === 'paiement' ? 'payez' . ($ev['lien_paiement'] ? ' (' . $ev['lien_paiement'] . ')' : '') : 'cliquez sur « Je prends la place » sur la page de l\'événement';
     foreach (db_all('SELECT m.email FROM inscription i JOIN membre m ON m.id = i.membre_id WHERE i.evenement_id = ? AND i.statut = "attente" AND m.actif = 1', [$ev['espace_id']]) as $m) {
-        mail_send($m['email'], "Dernières places : " . evenement_titre($ev), "Il reste $libres place(s). Elles vont maintenant aux premières personnes de la liste d'attente qui se manifestent : $action.\n\n" . evenement_lien($ev));
+        mail_send($m['email'], "Dernières places : " . evenement_titre($ev), "Il reste " . pluriel($libres, 'place') . ". " . ($libres > 1 ? 'Elles vont' : 'Elle va') . " maintenant aux premières personnes de la liste d'attente qui se manifestent : $action.\n\n" . evenement_lien($ev));
     }
     db_query('UPDATE evenement SET dernieres_annoncees = 1 WHERE espace_id = ?', [$ev['espace_id']]);
     journal($ev['espace_id'], null, "Dernières places annoncées à la liste d'attente ($libres)", 'web');

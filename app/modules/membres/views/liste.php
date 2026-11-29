@@ -29,8 +29,8 @@
 <?php if ($jamais > 0): ?>
 <form method="post" action="<?= e(url('/admin/membres/inviter')) ?>" class="en-ligne">
   <?= csrf_field() ?>
-  <span><?= $jamais ?> membre(s) ne se sont encore jamais connectés.</span>
-  <button type="submit" class="bouton bouton-principal" data-confirmer="Envoyer l'invitation de bienvenue aux <?= $jamais ?> membre(s) qui ne se sont jamais connectés ?">Envoyer l'invitation de bienvenue</button>
+  <span><?= pluriel((int) $jamais, 'membre') ?> <?= $jamais > 1 ? 'ne se sont' : 'ne s\'est' ?> encore jamais <?= $jamais > 1 ? 'connectés' : 'connecté' ?>.</span>
+  <button type="submit" class="bouton bouton-principal" data-confirmer="Envoyer l'invitation de bienvenue <?= $jamais > 1 ? 'aux ' . pluriel((int) $jamais, 'membre') . ' qui ne se sont jamais connectés' : 'au membre qui ne s\'est jamais connecté' ?> ?">Envoyer l'invitation de bienvenue</button>
 </form>
 <?php endif ?>
 <?php foreach ($membres as $m): $droits = member_rights($m['id']); ?>

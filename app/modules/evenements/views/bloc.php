@@ -65,7 +65,7 @@ $bouton_payer = $paiement && $ev['lien_paiement'] ? '<a class="bouton bouton-pri
     <?php if (!$commence): ?><div class="en-ligne"><?= $bouton('voeu', 'Me remettre sur la liste d\'attente', 'secondaire') ?></div><?php endif ?></div>
   <?php elseif ($statut === 'attente'): ?>
   <div class="statut-inscription"><p><strong>Vous êtes n°<?= (int) $mien['rang'] ?> sur la liste d'attente.</strong></p>
-    <p class="petit">Si une place se libère, vous êtes prévenu par e-mail<?= $exige ? ' et vous aurez ' . (int) $ev['delai_jours'] . ' jour(s) pour ' . $verbe : ', et inscrit automatiquement' ?>.</p>
+    <p class="petit">Si une place se libère, vous êtes prévenu par e-mail<?= $exige ? ' et vous aurez ' . pluriel((int) $ev['delai_jours'], 'jour') . ' pour ' . $verbe : ', et inscrit automatiquement' ?>.</p>
     <div class="en-ligne"><?= $bouton('desister', 'Je ne suis plus intéressé', 'secondaire') ?></div></div>
   <?php elseif ($commence): ?>
   <p>Cet événement a eu lieu.</p>
@@ -89,7 +89,7 @@ $bouton_payer = $paiement && $ev['lien_paiement'] ? '<a class="bouton bouton-pri
     <p role="status" class="compteur" data-places="<?= (int) $ev['places'] ?>"><span id="compte-retenus"><?= $proposes ?></span> retenus pour <?= (int) $ev['places'] ?> places<span id="depassement" class="alerte-texte"<?= $proposes > (int) $ev['places'] ? '' : ' hidden' ?>> : capacité dépassée</span></p>
     <?php foreach ($liste as $l): if ($l['statut'] !== 'voeu') { continue; } ?>
     <label class="case candidat"><span class="qui"><input type="checkbox" name="retenus[]" value="<?= (int) $l['membre_id'] ?>"<?= $l['propose'] ? ' checked' : '' ?>> <?= e(membre_nom($l)) ?></span>
-      <span class="discret"><?= $l['groupe'] !== null ? $groupe((int) $l['groupe']) . ' ' . (int) $l['participations'] . ' venue(s) sur 12 mois' : 'vœu arrivé après la clôture' ?></span></label>
+      <span class="discret"><?= $l['groupe'] !== null ? $groupe((int) $l['groupe']) . ' ' . pluriel((int) $l['participations'], 'venue') . ' sur 12 mois' : 'vœu arrivé après la clôture' ?></span></label>
     <?php endforeach ?>
     <p><button type="submit" class="bouton bouton-principal">Valider la liste</button></p>
   </form>
