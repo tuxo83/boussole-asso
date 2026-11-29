@@ -49,8 +49,7 @@ export const lines = [
     { cue: 'install/1', gap: 0.5, text: "Vous le déposez chez votre hébergeur, vous l'ouvrez : c'est prêt." },
     { cue: 'install/2', gap: 0.5, text: "Un hébergement web courant suffit." },
     { cue: 'install/2', gap: 0.6, text: "Les mises à jour ? Un bouton, ou automatiques." },
-    { cue: 'end', gap: 1.2, text: "Boussole." },
-    { cue: 'end', gap: 0.5, text: "Le site de votre association, et sa gestion." },
+    { cue: 'end', gap: 1.2, text: "Boussole : le site de votre association, et sa gestion." },
     { cue: 'end/1', gap: 0.5, text: "Gratuit, fait par un bénévole." },
     { cue: 'end/1', gap: 0.7, text: "Rendez-vous sur boussole tiret asso point org." },
 ];
