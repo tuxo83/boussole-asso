@@ -196,6 +196,7 @@ function api_membre_modifier(array $args): array
     if ($champs) {
         db_query('UPDATE membre SET ' . implode(', ', array_map(fn($c) => "$c = ?", array_keys($champs))) . ' WHERE id = ?', [...array_values($champs), $cible['id']]);
         if (($champs['actif'] ?? 1) === 0) {
+            db_query('DELETE FROM droit_plateforme WHERE membre_id = ?', [$cible['id']]); // as on the site: a deactivated account keeps no right
             membre_deconnecter_partout((int) $cible['id']);
         }
         if (isset($champs['compte_demo']) && $champs['compte_demo'] !== (int) $cible['compte_demo']) {

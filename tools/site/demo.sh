@@ -60,6 +60,8 @@ mcp ajouter_equipe '{"slug":"commission-patrimoine","email":"amina@example.org",
 mcp ajouter_equipe '{"slug":"restauration-de-la-lanterne","email":"marc@example.org","niveau":"n1","libelle":"chef de chantier"}'
 mcp ajouter_equipe '{"slug":"nouveau-site-internet","email":"claire@example.org","niveau":"n1","libelle":"rédactrice"}'
 mcp ajouter_date_cle "{\"slug\":\"comite-directeur\",\"date\":\"$(jour '+20 days')\",\"libelle\":\"Assemblée générale\"}"
+# Automatic weather on the lantern project: the site shows its reason
+mcp modifier_espace '{"slug":"restauration-de-la-lanterne","meteo_auto":true}'
 mcp ajouter_date_cle "{\"slug\":\"restauration-de-la-lanterne\",\"date\":\"$(jour '+12 days')\",\"libelle\":\"Dépôt du dossier de subvention\"}"
 
 mcp creer_espace '{"type":"evenement","titre":"Visite du phare de Kerbrume","visibilite":"public","parent":"commission-patrimoine","description":"Visite commentée de la lanterne et de la salle des machines, suivie d\u2019un pot au pied du phare."}'

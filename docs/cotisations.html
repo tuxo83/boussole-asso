@@ -32,35 +32,35 @@
       <div class="ga">
         <h2>Qui est à jour</h2>
         <ul>
-          <li>En haut, une jauge : 6 à jour sur 11 membres actifs, par exemple. Les retardataires sont en tête de liste.</li>
-          <li><strong>Chèque, virement, espèces</strong> : le trésorier choisit le moyen et la date (aujourd'hui par défaut), puis touche «&nbsp;Payé&nbsp;». «&nbsp;Noté par&nbsp;» et son nom restent à côté.</li>
-          <li><strong>HelloAsso</strong> : la connexion facultative lit les paiements toutes les 10 minutes (réglable). Sans elle, on importe le fichier CSV exporté de HelloAsso.</li>
+          <li>En haut, une jauge des membres actifs à jour ; les retardataires en tête de liste.</li>
+          <li><strong>Chèque, virement, espèces</strong> : le trésorier choisit le moyen et la date (aujourd'hui par défaut), puis touche «&nbsp;Payé&nbsp;». Son nom reste à côté.</li>
+          <li><strong>HelloAsso</strong> : la connexion facultative lit les paiements toutes les 10 minutes (réglable). Sans elle, on importe le fichier CSV de HelloAsso.</li>
           <li>Une période par an, de janvier à décembre (réglable : commencée en septembre, elle s'appelle «&nbsp;2026-2027&nbsp;»).</li>
-          <li>Le membre voit sa cotisation dans «&nbsp;Mon compte&nbsp;». Tant qu'elle manque, un bandeau le lui rappelle ; il peut le masquer jusqu'à sa prochaine connexion.</li>
+          <li>Le membre voit sa cotisation dans «&nbsp;Mon compte&nbsp;». Tant qu'elle manque, un bandeau la lui rappelle.</li>
         </ul>
         <h2>Relancer, exporter</h2>
         <ul>
-          <li>Un bouton envoie un e-mail à chaque membre actif pas encore à jour.</li>
-          <li>Ou tout seul : 30 jours après le début de la période (réglable, 0 = jamais), une fois, à ceux qui n'ont pas déjà été relancés.</li>
-          <li>Qui a cotisé, en CSV, à ouvrir dans un tableur.</li>
+          <li>Un bouton relance par e-mail ceux qui ne sont pas à jour.</li>
+          <li>Ou tout seul, une fois : 30 jours après le début de la période (réglable, 0 = jamais).</li>
+          <li>Qui a cotisé, en CSV, pour un tableur.</li>
         </ul>
       </div>
       <div class="gb">
         <h2 id="ensuite">Ce que le site met de côté</h2>
         <ul>
           <li><strong>Paiement en double</strong> : rien n'est écrasé. Il attend «&nbsp;à vérifier&nbsp;» ; on rembourse sur HelloAsso si besoin, puis on le marque «&nbsp;Traité&nbsp;».</li>
-          <li><strong>Paiement d'un inconnu</strong> : un compte «&nbsp;en attente de validation&nbsp;» est créé, sans accès au site. Les responsables des membres reçoivent un e-mail.</li>
-          <li><strong>Anciens membres</strong> : sans cotisation depuis 2 ans (réglable), ils sont proposés à l'effacement. Rien ne part sans validation, et un export CSV est possible avant. Un compte qui gère n'est jamais proposé.</li>
+          <li><strong>Paiement d'un inconnu</strong> : un compte «&nbsp;en attente de validation&nbsp;» est créé, sans accès. Les responsables des membres reçoivent un e-mail, puis le valident dans <a href="membres.html">Membres</a>.</li>
+          <li><strong>Anciens membres</strong> : sans cotisation depuis 2 ans (réglable), proposés à l'effacement, avec un export CSV possible ; rien ne part sans validation. Un compte qui gère n'est jamais proposé.</li>
         </ul>
-        <p>Boussole garde seulement : payé, pour quelle période, quand, comment. Ni montant, ni donnée bancaire. Le secret de la connexion HelloAsso est gardé chiffré.</p>
+        <p>Boussole garde seulement : payé, pour quelle période, quand, comment. Le secret de la connexion HelloAsso est gardé chiffré.</p>
       </div>
       <figure class="shot tel libre gf"><img src="captures/demo-cotisations-haut-telephone-4.png" alt="Les cotisations 2026 sur téléphone : 6 à jour sur 11 membres actifs, l'import HelloAsso, la relance par e-mail et l'export" loading="lazy"><figcaption>6 à jour sur 11, d'un coup d'œil. Dessous : importer HelloAsso, relancer les 5 autres, exporter.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Boussole n'encaisse rien et ne tient pas la comptabilité : ni montant, ni tarif. «&nbsp;Payé&nbsp;» vaut quel que soit le tarif.</li><li>Une cotisation par membre et par période : pas de paiement au mois.</li><li>HelloAsso est rapproché par l'adresse e-mail. Payée avec une autre adresse, l'adhésion arrive «&nbsp;en attente&nbsp;» au lieu de cocher le bon membre.</li><li>Sans tâche planifiée chez l'hébergeur, la relance automatique et la lecture d'HelloAsso attendent la première visite du site.</li></ul></section>
+    <section><h2>Limites</h2><ul><li>Boussole n'encaisse rien et ne tient pas la comptabilité : ni montant, ni tarif.</li><li>Une cotisation par membre et par période : pas de paiement au mois.</li><li>HelloAsso est rapproché par l'adresse e-mail : payée avec une autre, l'adhésion arrive «&nbsp;en attente&nbsp;».</li><li>Sans tâche planifiée chez l'hébergeur, la relance automatique et la lecture d'HelloAsso attendent la première visite du site.</li></ul></section>
     <section><h2>Questions</h2>
-      <details><summary>Le trésorier change : on perd l'historique ?</summary><p>Non. L'administrateur retire le droit «&nbsp;Cotisations&nbsp;» à l'ancien et le donne au nouveau. Les cotisations passées restent, avec le nom de qui les a notées.</p></details>
-      <details><summary>Qui voit les cotisations ?</summary><p>Ceux à qui l'administrateur donne le droit «&nbsp;Cotisations&nbsp;», après deux preuves d'identité (voir <a href="connexion.html">Connexion</a>). Un membre ne voit que la sienne. Une erreur de saisie s'annule («&nbsp;annuler&nbsp;») et chaque saisie reste au journal.</p></details>
-      <details><summary>Qui reçoit la relance ?</summary><p>Les membres actifs pas encore à jour pour la période. Un compte désactivé, ou en attente de validation, n'en reçoit pas.</p></details>
+      <details><summary>Le trésorier change : on perd l'historique ?</summary><p>Non. L'administrateur passe le droit «&nbsp;Cotisations&nbsp;» de l'ancien au nouveau. Les cotisations passées restent, avec le nom de qui les a notées.</p></details>
+      <details><summary>Qui voit les cotisations ?</summary><p>Qui a reçu de l'administrateur le droit «&nbsp;Cotisations&nbsp;», avec la <a href="connexion.html">double authentification</a>. Un membre ne voit que la sienne. Une erreur de saisie s'annule, et chaque saisie reste au journal.</p></details>
+      <details><summary>Qui reçoit la relance ?</summary><p>Les membres actifs pas encore à jour. Ni un compte désactivé, ni un compte en attente.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-tresorier.html">Le trésorier relance les retardataires →</a></div>
   </main>

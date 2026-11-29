@@ -66,11 +66,11 @@ await shot(phone, true, '/admin/parametres', 'reglages-apparence-telephone', { c
 await shot(phone, false, '/', 'accueil-couleurs-telephone');
 await shot(phone, true, '/compte/parametres', 'appareils-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils'] });
 // The install tile: its button shows only when the browser offers the install, so it is shown here as the phone would
-await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), clip: ['Application', 'Installer'] });
+await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), clip: ['Appareils connectés', 'Installer'] });
 // Login by e-mail: the « type the code » screen, after asking for a link
-await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, full: false });
+await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
-await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
+await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(desk, true, '/?edition=0', 'fin-edition');
 await browser.close();
