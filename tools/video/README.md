@@ -12,7 +12,7 @@ La vidéo de présentation du site (`docs/video/explainer-fr.mp4`) n'est jamais 
 
 ## Comment elle a été faite
 
-1. **Le texte.** Une idée par phrase, des phrases courtes, et seulement ce que Boussole fait aujourd'hui. Le texte est relu par le [panel](../../docs/personas.md) : Claire (textes), Monique (compréhension), Bernard (ton), Paul (simplicité), Anne (universalité), Hélène (droit), Sophie (données).
+1. **Le texte.** Une idée par phrase, des phrases courtes, et seulement ce que Boussole fait aujourd'hui. Le texte est relu par le [panel](../../personas/README.md) : Claire (textes), Monique (compréhension), Bernard (ton), Paul (simplicité), Anne (universalité), Hélène (droit), Sophie (données), le public du site, et Mathilde (voix et son).
 2. **La voix.** Plusieurs prises par phrase, puis on garde celle qu'une transcription comprend le mieux. Une phrase mal comprise dans toutes ses prises est réécrite, pas forcée.
 3. **L'image.** Les diapositives sont vérifiées par Élise et Inès sur une planche de captures, avant le tournage.
 4. **Le contrôle.** Une image par phrase, pour voir que la diapositive suit bien la voix.
