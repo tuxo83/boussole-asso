@@ -38,7 +38,7 @@ async function shot(ctxOpts, admin, path, name, { full = false, orga = false, cl
         // boxes are relative to the viewport: add the scroll (a click may have scrolled the page)
         const a = await (clip[2] === 'dernier' ? page.getByText(clip[0]).last() : page.getByText(clip[0]).first()).boundingBox(), z = await page.getByText(clip[1]).last().boundingBox();
         const sy = await page.evaluate(() => window.scrollY);
-        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y + sy - 16), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 } });
+        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y + sy - 16), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 + (clip[3] || 0) } });
     } else await page.screenshot({ path: file, fullPage: full });
     await ctx.close();
     console.log(file);
@@ -71,6 +71,6 @@ await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
-await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'Prochains événements'] });
+await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });
 await shot(desk, true, '/?edition=0', 'fin-edition');
 await browser.close();
