@@ -30,12 +30,13 @@ def heard(path):
 
 for n, line in enumerate(lines):
     best = None
-    for take in sorted(glob.glob(f'{WORK}/takes/{n}-*.wav')):
+    tid = hashlib.sha1((VOICE + chr(10) + line['text']).encode()).hexdigest()[:12]
+    for take in sorted(glob.glob(f'{WORK}/takes/{tid}-*.wav')):
         h = heard(take)
         score = difflib.SequenceMatcher(None, words(line['text']), words(h)).ratio()
         if best is None or score > best[0]:
             best = (score, take, h)
     if best is None:
         raise SystemExit(f'no take for line {n}: run make.mjs --takes 3 first')
-    shutil.copy(best[1], f"{WORK}/{hashlib.sha1((VOICE + chr(10) + line['text']).encode()).hexdigest()[:12]}.wav")
+    shutil.copy(best[1], f"{WORK}/{tid}.wav")
     print(f"{best[0]:.2f} {os.path.basename(best[1])} | {line['text']}\n     heard: {best[2]}", flush=True)
