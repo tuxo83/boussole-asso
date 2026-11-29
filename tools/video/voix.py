@@ -1,6 +1,7 @@
 # THE VOICE SERVER of make.mjs: Pocket TTS with the settings chosen by ear (more lively than `pocket-tts serve`,
-# which cannot change them): 5 decode steps, temperature 0.5. Same API as `pocket-tts serve` (POST /tts, form text
-# and voice_url), so make.mjs does not change. Run it alone (about 1.6 GB of RAM), in the Pocket TTS environment:
+# which cannot change them): 5 decode steps, temperature 0.6. Same API as `pocket-tts serve` (POST /tts, form text
+# and voice_url), so make.mjs does not change. Run it alone (about 2.1 GB of RAM), in the Pocket TTS environment; cloning a voice
+# from a recording needs Kyutai's model with voice cloning: accept its terms on huggingface.co/kyutai/pocket-tts, then HF_TOKEN=...
 #     python tools/video/voix.py            # serves on 127.0.0.1:8765 (POCKET_URL of make.mjs)
 import io, os
 import uvicorn
@@ -10,7 +11,7 @@ from pocket_tts.data.audio import stream_audio_chunks
 from pocket_tts.models.tts_model import TTSModel
 
 STEPS = int(os.environ.get('STEPS', 5))
-TEMP = float(os.environ.get('TEMP', 0.5))
+TEMP = float(os.environ.get('TEMP', 0.6))
 model = TTSModel.load_model(language=os.environ.get('LANGUAGE_MODEL', 'french_24l'), temp=TEMP, sampler_decode_steps=STEPS)
 voices = {}
 

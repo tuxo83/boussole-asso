@@ -7,7 +7,7 @@ La vidéo de présentation du site (`docs/video/explainer-fr.mp4`) n'est jamais 
 | `explainer.mjs` | Ce qui est dit, phrase par phrase, et ce que montre la diapositive à ce moment-là |
 | `deck.html` | Les diapositives, aux couleurs du site, avec les captures de la démo (`docs/captures`) |
 | `make.mjs` | La voix (Pocket TTS), le tournage (Playwright), le montage (ffmpeg) |
-| `voix.py` | Le serveur de la voix : Pocket TTS avec le réglage choisi à l'oreille (5 pas, température 0,5 : plus vivant) |
+| `voix.py` | Le serveur de la voix : Pocket TTS avec le réglage choisi à l'oreille (5 pas, température 0,6). Il faut un jeton Hugging Face (`HF_TOKEN`) après avoir accepté les conditions de `kyutai/pocket-tts` |
 | `pick.py` | Pour chaque phrase, la prise la mieux comprise par une transcription automatique (Whisper) |
 
 ## Comment elle a été faite
@@ -29,4 +29,4 @@ La vidéo de présentation du site (`docs/video/explainer-fr.mp4`) n'est jamais 
 
 En sortie, dans `docs/video` : `explainer-fr.mp4` (1920x1080, sous-titres français intégrés), `explainer-fr.vtt` (pour la page) et `explainer-fr-poster.png`.
 
-Il faut ffmpeg avec libx264. La voix est Pocket TTS de Kyutai (MIT), voix « Estelle » (jeu de données CML-TTS, CC BY 4.0).
+Il faut ffmpeg avec libx264. La voix est Pocket TTS de Kyutai (MIT), voix du lecteur 12080 du corpus CML-TTS (CC BY 4.0), choisie parmi 36 voix natives pour sa mélodie et sa netteté. Pas de ralentissement : il endormait la voix.

@@ -10,7 +10,7 @@
  *   PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROMIUM=/path/to/chrome node tools/video/make.mjs [--voice-only]
  * --takes N: N takes of each line instead, then pick.py keeps the one a transcription understands best.
  * --voice-only: step 1 alone (then stop Pocket TTS before filming on a small machine: both need memory).
- * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default estelle), WPM (default 145: faster lines slowed to it, by a fifth at most), TEMPO (one speed for all, instead), FFMPEG, WORK (default /tmp/boussole-video),
+ * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default: CML-TTS reader 12080), WPM (when given: faster lines slowed to it, by a fifth at most), TEMPO (one speed for all; default 1: this voice is calm enough, and slowing it made it sleepy), FFMPEG, WORK (default /tmp/boussole-video),
  *      OUT (default docs/video). */
 import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -22,7 +22,7 @@ import { lines, captions } from './explainer.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const POCKET = process.env.POCKET_URL || 'http://127.0.0.1:8765';
-const VOICE = process.env.VOICE || 'estelle';
+const VOICE = process.env.VOICE || 'hf://kyutai/tts-voices/cml-tts/fr/12080_11650_000047-0001_enhanced.wav';  // a native French reader of CML-TTS (needs HF_TOKEN, see voix.py)
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const WORK = process.env.WORK || '/tmp/boussole-video';
 const OUT = process.env.OUT || join(ROOT, 'docs', 'video');
@@ -63,7 +63,7 @@ function trimmed(pcm, rate, floor = 300) {
 /* Pace (as Clavarium's films, 29-11): a line said faster than WPM words a minute is slowed to it, its pitch kept,
  * never by more than a fifth (it would blur). TEMPO, when given, forces one speed for every line instead. */
 const WPM = Number(process.env.WPM || 145);
-const TEMPO = process.env.TEMPO ? Number(process.env.TEMPO) : null;
+const TEMPO = process.env.TEMPO ? Number(process.env.TEMPO) : process.env.WPM ? null : 1;
 const tempoFor = (text, seconds) => TEMPO ?? Math.min(1, Math.max(0.8, WPM / ((text.match(/[\p{L}\p{N}']+/gu) ?? []).length / seconds * 60)));
 const textId = (text) => createHash('sha1').update(VOICE + '\n' + text).digest('hex').slice(0, 12);
 async function voice() {

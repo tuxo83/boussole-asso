@@ -6,7 +6,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 WORK = os.environ.get('WORK', '/tmp/boussole-video')
-VOICE = os.environ.get('VOICE', 'estelle')
+VOICE = os.environ.get('VOICE', 'hf://kyutai/tts-voices/cml-tts/fr/12080_11650_000047-0001_enhanced.wav')
 HERE = os.path.dirname(os.path.abspath(__file__))
 lines = json.loads(subprocess.check_output(
     ['node', '-e', "import('" + HERE + "/explainer.mjs').then(m => console.log(JSON.stringify(m.lines)))"]))
