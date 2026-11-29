@@ -20,7 +20,12 @@
     ['Le trésorier', 'cas-tresorier.html', 'relance en un geste'],
     ['Le président', 'cas-president.html', 'la météo des sujets'],
     ['Hugo, 31 ans', 'cas-hugo.html', "l'agenda en deux gestes"],
-    ['Anne, un club de sport', 'cas-anne.html', "tout se règle à l'écran"]
+    ['Anne, un club de sport', 'cas-anne.html', 'saisons, types de membres'],
+    ['La secrétaire', 'cas-secretaire.html', "l'AG, les comptes rendus"],
+    ['Un club de randonnée', 'cas-randonnee.html', 'des places pour chacun'],
+    ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant'],
+    ['Une amicale', 'cas-amicale.html', 'un site simple, à jour'],
+    ['Un nouveau bénévole', 'cas-nouveau-benevole.html', 'reprend un projet']
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   function el(tag, cls, text) {
