@@ -284,6 +284,8 @@ function administration_tuiles(array $member): array
         $tuiles[] = ['enveloppe', 'Messages reçus', 'Formulaire de contact', '/admin/messages', $nouveaux ? $nouveaux . ($nouveaux > 1 ? ' nouveaux' : ' nouveau') : ''];
         $tuiles[] = ['reglages', 'Réglages du site', 'Nom, apparence, e-mails', '/admin/parametres', ''];
         $tuiles[] = ['cle', 'Toutes les clés', "Clés d'API des membres", '/admin/cles', ''];
+        $maj = maj_disponible();
+        $tuiles[] = ['archive', 'Mises à jour', 'Version de Boussole', '/admin/mises-a-jour', $maj !== null ? maj_libelle($maj) . ' disponible' : ''];
     }
     // L'aide sur les droits accompagne les autres tuiles : sans droit de gestion, aucune tuile (ni section Administration)
     if ($tuiles) {
@@ -300,7 +302,7 @@ function administration_en_attente(array $member): int
         $n += count(cotisation_a_effacer());
     }
     if (is_admin($member)) {
-        $n += (int) db_value('SELECT COUNT(*) FROM message_contact WHERE lu = 0');
+        $n += (int) db_value('SELECT COUNT(*) FROM message_contact WHERE lu = 0') + (maj_disponible() !== null ? 1 : 0);
     }
     return $n;
 }

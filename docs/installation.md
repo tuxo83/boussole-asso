@@ -4,7 +4,7 @@
 
 | Élément | Minimum |
 |---|---|
-| PHP | 8.1 ou plus récent (8.3 ou plus conseillé : 8.1 ne reçoit plus de correctifs de sécurité, 8.2 jusqu'à fin 2026), avec les extensions `pdo_mysql`, `openssl`, `mbstring`, `gd` (images), `dom` (mise en forme des pages, facultative) |
+| PHP | 8.1 ou plus récent (8.3 ou plus conseillé : 8.1 ne reçoit plus de correctifs de sécurité, 8.2 jusqu'à fin 2026), avec les extensions `pdo_mysql`, `openssl`, `mbstring`, `gd` (images), `dom` (mise en forme des pages, facultative), `zip` (installateur et mises à jour depuis le site) |
 | Base de données | MySQL 5.7+ ou MariaDB 10.3+ |
 | Serveur web | Apache (fichiers `.htaccess` fournis) ou nginx (voir plus bas) |
 | Tâches planifiées | un cron toutes les 10 minutes si l'hébergeur le permet ; sinon les visites du site s'en chargent |
@@ -44,6 +44,27 @@ Seule la branche `main` est déployée : ce qui y arrive a été validé.
 3. Ouvrir l'adresse du site : l'assistant demande la base de données, le nom de l'association et le premier administrateur (qui choisit son mot de passe).
 
 ## Mettre à jour
+
+### Depuis le site (sans FTP)
+
+*Administration › Mises à jour* (administrateurs, double authentification) :
+
+| | |
+|---|---|
+| Vérification | une fois par jour, par les tâches planifiées ou à l'ouverture de la page ; bouton « Vérifier maintenant » |
+| Manuelle (par défaut) | un e-mail aux administrateurs à chaque nouvelle version, puis le bouton « Mettre à jour » |
+| Automatique | installée dans la journée par les tâches planifiées ; un e-mail dit le résultat ; un échec n'est pas réessayé |
+| Canal stable (par défaut) | les versions publiées sur GitHub (`boussole-vX.Y.Z.zip`), empreinte SHA-256 vérifiée comme par l'installateur |
+| Canaux pré-version, développement | l'archive des branches `preprod`, `dev` par HTTPS, sans empreinte publiée : pour les essais |
+
+- Jamais touchés : `config/` (configuration), `uploads/`, `stockage/` (sauf leurs `.htaccess`).
+- L'ancien code est gardé dans `stockage/mises-a-jour/` (les deux dernières sauvegardes) ; si le remplacement échoue, il est remis en place.
+- La base de données suit aussitôt ; chaque mise à jour est inscrite au journal.
+- Changer de canal se fait toujours avec le bouton. Un site envoyé par FTP ou par git (version inconnue) se met à jour avec le bouton, jamais automatiquement.
+- Il faut l'extension `zip` de PHP et des fichiers modifiables par PHP (sinon la page le dit : passer par FTP).
+- Sur un serveur simple-web-server, le serveur s'en charge : la page ne propose rien.
+
+### Par FTP
 
 1. Récupérer la nouvelle version, puis `./deploiement-ftp.sh --essai` pour voir ce qui changera, et `./deploiement-ftp.sh` pour l'envoyer.
 2. C'est tout : la base de données se met à jour à la première visite. La configuration (`config/config.php`), les images et les fichiers déposés ne sont jamais touchés.

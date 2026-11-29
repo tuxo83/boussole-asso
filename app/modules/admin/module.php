@@ -1,5 +1,5 @@
 <?php
-// Administration : nom et apparence de l'association, adresse du site, envoi des e-mails
+// Administration : nom et apparence de l'association, adresse du site, envoi des e-mails, mises à jour de Boussole
 declare(strict_types=1);
 
 const LOGO_TAILLE_MAX = 1048576;
@@ -49,6 +49,42 @@ return [
                 : ['erreur', "Échec de l'envoi par $voie : " . (mail_erreur() ?? 'raison inconnue') . '.'];
             journal(null, $admin, 'Test d\'envoi d\'e-mail : ' . ($ok ? 'réussi' : 'échec'));
             render('admin/parametres', ['titre' => 'Réglages', 'v' => $values + settings_all(), 'erreurs' => [], 'test_mail' => $test, 'test_destinataire' => $dest]);
+        }],
+        // Updates: the page checks once a day; the buttons check now, install, or change the mode and channel
+        ['GET', '/admin/mises-a-jour', function () {
+            require_right('admin');
+            if (maj_empechement() === null) {
+                maj_derniere();
+            }
+            render('admin/mises-a-jour', ['titre' => 'Mises à jour']);
+        }],
+        ['POST', '/admin/mises-a-jour', function () {
+            $admin = require_right('admin');
+            $action = (string) ($_POST['action'] ?? '');
+            if ($action === 'reglages') {
+                $mode = ($_POST['maj_mode'] ?? '') === 'auto' ? 'auto' : 'manuel';
+                $canal = isset(MAJ_CANAUX[$_POST['maj_canal'] ?? '']) ? (string) $_POST['maj_canal'] : 'main';
+                if ($canal !== maj_canal()) {
+                    setting_set('maj_verifiee_le', '0');
+                }
+                setting_set('maj_mode', $mode);
+                setting_set('maj_canal', $canal);
+                journal(null, $admin, "Mises à jour : mode $mode, canal $canal");
+                flash('succes', 'Réglages des mises à jour enregistrés.');
+            } elseif ($action === 'verifier' && maj_empechement() === null) {
+                maj_derniere(true);
+            } elseif ($action === 'installer') {
+                // Only the version the site itself found: never a version sent by the form
+                $version = maj_proposee();
+                if ($version === null) {
+                    flash('erreur', 'Aucune nouvelle version à installer.');
+                } else {
+                    @set_time_limit(300);
+                    [$ok, $message] = maj_executer($version, $admin);
+                    flash($ok ? 'succes' : 'erreur', $message);
+                }
+            }
+            redirect('/admin/mises-a-jour');
         }],
     ],
 ];

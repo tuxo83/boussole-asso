@@ -10,7 +10,7 @@
  *   PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROMIUM=/path/to/chrome node tools/video/make.mjs [--voice-only]
  * --takes N: N takes of each line instead, then pick.py keeps the one a transcription understands best.
  * --voice-only: step 1 alone (then stop Pocket TTS before filming on a small machine: both need memory).
- * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default estelle), TEMPO (default 0.92: the French voice is quick), FFMPEG, WORK (default /tmp/boussole-video),
+ * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default: CML-TTS reader 12080), WPM (when given: faster lines slowed to it, by a fifth at most), TEMPO (one speed for all; default 1: this voice is calm enough, and slowing it made it sleepy), FFMPEG, WORK (default /tmp/boussole-video),
  *      OUT (default docs/video). */
 import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -22,7 +22,7 @@ import { lines, captions } from './explainer.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const POCKET = process.env.POCKET_URL || 'http://127.0.0.1:8765';
-const VOICE = process.env.VOICE || 'estelle';
+const VOICE = process.env.VOICE || 'hf://kyutai/tts-voices/cml-tts/fr/12080_11650_000047-0001_enhanced.wav';  // a native French reader of CML-TTS (needs HF_TOKEN, see voix.py)
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const WORK = process.env.WORK || '/tmp/boussole-video';
 const OUT = process.env.OUT || join(ROOT, 'docs', 'video');
@@ -59,13 +59,18 @@ function trimmed(pcm, rate, floor = 300) {
 }
 
 /* 1. Every line said once; its file named after its text and voice, so a changed line is said again. Kept as
- *    Pocket TTS gave it (another take can be dropped in its place); trimmed and slowed down (TEMPO) when read. */
-const TEMPO = Number(process.env.TEMPO || 0.92);
+ *    Pocket TTS gave it (another take can be dropped in its place); trimmed, and slowed to WPM when said too fast. */
+/* Pace (as Clavarium's films, 29-11): a line said faster than WPM words a minute is slowed to it, its pitch kept,
+ * never by more than a fifth (it would blur). TEMPO, when given, forces one speed for every line instead. */
+const WPM = Number(process.env.WPM || 145);
+const TEMPO = process.env.TEMPO ? Number(process.env.TEMPO) : process.env.WPM ? null : 1;
+const tempoFor = (text, seconds) => TEMPO ?? Math.min(1, Math.max(0.8, WPM / ((text.match(/[\p{L}\p{N}']+/gu) ?? []).length / seconds * 60)));
+const textId = (text) => createHash('sha1').update(VOICE + '\n' + text).digest('hex').slice(0, 12);
 async function voice() {
     mkdirSync(WORK, { recursive: true });
     const said = [];
     for (const l of lines) {
-        const base = join(WORK, createHash('sha1').update(VOICE + '\n' + l.text).digest('hex').slice(0, 12));
+        const base = join(WORK, textId(l.text));
         if (!existsSync(`${base}.wav`)) {
             const form = new FormData(); form.append('text', l.text); form.append('voice_url', VOICE);
             const r = await fetch(`${POCKET}/tts`, { method: 'POST', body: form, signal: AbortSignal.timeout(600_000) });
@@ -73,9 +78,10 @@ async function voice() {
             writeFileSync(`${base}.wav`, Buffer.from(await r.arrayBuffer()));
         }
         const raw = readFileSync(`${base}.wav`); const rate = raw.readUInt32LE(24);
-        writeFileSync(`${base}.cut.wav`, wav(trimmed(raw.subarray(44, 44 + ((raw.length - 44) & ~1)), rate), rate));
+        const cut = trimmed(raw.subarray(44, 44 + ((raw.length - 44) & ~1)), rate);
+        writeFileSync(`${base}.cut.wav`, wav(cut, rate));
         const file = `${base}.say.wav`;
-        ffmpeg(['-i', `${base}.cut.wav`, '-af', `atempo=${TEMPO}`, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file]);
+        ffmpeg(['-i', `${base}.cut.wav`, '-af', `atempo=${tempoFor(l.text, cut.length / 2 / rate).toFixed(3)}`, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file]);
         const b = readFileSync(file);
         said.push({ ...l, file, seconds: (b.length - 44) / 2 / b.readUInt32LE(24) });
     }
@@ -140,12 +146,13 @@ function assemble(timed, total, { webm, cut }) {
     return out;
 }
 
-/* --takes N: N takes of every line into WORK/takes/<line>-<take>.wav, for pick.py to keep the best of each. */
+/* --takes N: N takes of every line into WORK/takes/<text id>-<take>.wav (named after the text, like the lines: adding or
+ * splitting a line records only what is new), for pick.py to keep the best of each. */
 const ti = process.argv.indexOf('--takes');
 if (ti > 0) {
     const n = Number(process.argv[ti + 1] || 3); mkdirSync(join(WORK, 'takes'), { recursive: true });
-    for (const [i, l] of lines.entries()) for (let k = 1; k <= n; k++) {
-        const f = join(WORK, 'takes', `${i}-${k}.wav`); if (existsSync(f)) continue;
+    for (const l of lines) for (let k = 1; k <= n; k++) {
+        const f = join(WORK, 'takes', `${textId(l.text)}-${k}.wav`); if (existsSync(f)) continue;
         const form = new FormData(); form.append('text', l.text); form.append('voice_url', VOICE);
         const r = await fetch(`${POCKET}/tts`, { method: 'POST', body: form, signal: AbortSignal.timeout(600_000) });
         if (!r.ok) throw new Error(`Pocket TTS answered ${r.status}`);
