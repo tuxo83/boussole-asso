@@ -3,16 +3,18 @@
 # À sourcer : source tests/commun.sh <base> <utilisateur> <mot de passe> <dossier de travail>
 DB=$1 DBU=$2 DBP=$3 W=$4
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# APP: site under test (default: app/ of the repository); CONFIG_EXTRA: more keys for its config.php
+APP="${APP:-$ROOT/app}"
 PORT=8097 U="http://127.0.0.1:8097"
 mkdir -p "$W"; B="$W/body.html"; MAIL="$W/mails.txt"; rm -f "$W"/cookies-* "$MAIL"
 J="$W/cookies-admin"
 mysql -u "$DBU" -p"$DBP" -e "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" 2>/dev/null
-cat > "$ROOT/app/config/config.php" <<PHP
+cat > "$APP/config/config.php" <<PHP
 <?php
-return ['db' => ['host' => '${MYSQL_HOST:-127.0.0.1}', 'port' => ${MYSQL_TCP_PORT:-3306}, 'name' => '$DB', 'user' => '$DBU', 'password' => '$DBP'], 'secret' => 'test-secret', 'mail_fichier' => '$MAIL', 'taches_par_les_visites' => false];
+return ['db' => ['host' => '${MYSQL_HOST:-127.0.0.1}', 'port' => ${MYSQL_TCP_PORT:-3306}, 'name' => '$DB', 'user' => '$DBU', 'password' => '$DBP'], 'secret' => 'test-secret', 'mail_fichier' => '$MAIL', 'taches_par_les_visites' => false${CONFIG_EXTRA:-}];
 PHP
-php -S 127.0.0.1:$PORT -t "$ROOT/app" "$ROOT/tests/router-serveur-php.php" > "$W/serveur.log" 2>&1 &
-SERVER=$!; trap 'kill $SERVER; rm -f "$ROOT/app/config/config.php"' EXIT; sleep 1
+php -S 127.0.0.1:$PORT -t "$APP" "$ROOT/tests/router-serveur-php.php" > "$W/serveur.log" 2>&1 &
+SERVER=$!; trap 'kill $SERVER; rm -f "$APP/config/config.php"' EXIT; sleep 1
 
 sql() { mysql -u "$DBU" -p"$DBP" "$DB" -N -e "$1" 2>/dev/null; }
 # Les tests voient les pages d'espace en « vue organisateur » (le site, lui, s'ouvre en vue membre) ; un fichier de cookies vide

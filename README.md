@@ -18,13 +18,15 @@ PHP et MySQL ou MariaDB, sans framework ni dépendance. Le site du projet : [doc
 | Une copie du dépôt (fork) et ses secrets FTP : GitHub déploie à chaque mise à jour | qui suit les nouvelles versions |
 | Un serveur simple-web-server : `install.sh` est lancé tout seul | un serveur à soi |
 
+Mises à jour : *Administration › Mises à jour*, un bouton « Mettre à jour » ou l'installation automatique ; canal stable (versions publiées, empreinte vérifiée), pré-version ou développement.
+
 L'assistant d'installation demande ensuite la base, le nom de l'association et le premier administrateur.
 Le détail : [docs/installation.md](docs/installation.md).
 
 ## Les tests
 
-    php tests/unit-migrations.php                          # tests unitaires (aussi unit-blocs, unit-webauthn)
-    bash tests/e2e-installateur.sh BASE UTILISATEUR MDP DOSSIER   # de bout en bout (aussi e2e-etapeN.sh)
+    php tests/unit-migrations.php                          # tests unitaires (aussi unit-blocs, unit-webauthn, unit-mises-a-jour)
+    bash tests/e2e-installateur.sh BASE UTILISATEUR MDP DOSSIER   # de bout en bout (aussi e2e-etapeN.sh, e2e-mises-a-jour.sh)
     bash tests/sur-mysql.sh PORT BASE UTILISATEUR MDP DOSSIER     # tout, sur MySQL comme en production
 
 La CI (`.github/workflows/validation.yml`) passe tout sur PHP 8.1 et 8.5, MariaDB 11, MySQL 8.0 et 8.4.
