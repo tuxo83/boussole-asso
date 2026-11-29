@@ -71,5 +71,34 @@ mcp creer_page '{"titre":"L\u2019association","publiee":true,"dans_menu":true,"o
   {"type":"frise","data":{"items":[{"date":"1987","texte":"Création de l\u2019association"},{"date":"2004","texte":"Le phare ouvre au public"},{"date":"2026","texte":"Restauration de la lanterne"}]}},
   {"type":"boussole","data":{"bloc":"contact"}}]}}'
 
+# A season of outings for the fair allocation: two past outings with limited places (who came counts),
+# then wishes on the lighthouse visit, ranked by the site (fewest outings first). Past dates are set in the base:
+# the API only takes outings to come.
+mcp ajouter_equipe '{"slug":"visite-du-phare-de-kerbrume","email":"amina@example.org","niveau":"n1","libelle":"organisatrice"}'
+mcp ajouter_equipe '{"slug":"visite-du-phare-de-kerbrume","email":"hugo@example.org","niveau":"n2","libelle":"accueil"}'
+for t in "Sortie en mer vers les Roches Noires|sortie-en-mer-vers-les-roches-noires|-70 days" "Visite des archives du port|visite-des-archives-du-port|-35 days"; do
+    titre=${t%%|*}; slug=${t#*|}; slug=${slug%%|*}
+    mcp creer_espace "{\"type\":\"evenement\",\"titre\":\"$titre\",\"visibilite\":\"adherents\",\"parent\":\"commission-patrimoine\"}"
+    mcp regler_evenement "{\"slug\":\"$slug\",\"debut\":\"$(jour '+40 days') 10:00\",\"lieu\":\"Port du Moulin\",\"mode\":\"auto\",\"places\":4,\"cloture\":\"$(jour '+30 days') 20:00\"}"
+    sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.debut = '$(jour "${t##*|}") 10:00', e.cloture = NULL, e.etat = 'attribuee' WHERE s.slug = '$slug'"
+done
+venus() { sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'retenu' FROM espace s, membre m WHERE s.slug = '$1' AND m.email = '$2'"; }
+for e in paul jeanne louis claire; do venus sortie-en-mer-vers-les-roches-noires "$e@example.org"; done
+for e in paul jeanne marc; do venus visite-des-archives-du-port "$e@example.org"; done
+for e in paul jeanne louis claire marc lea hugo monique amina; do
+    sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'voeu' FROM espace s, membre m WHERE s.slug = 'visite-du-phare-de-kerbrume' AND m.email = '$e@example.org'"
+done
+
+# An outing whose wishes are closed: the site proposes the list (fewest outings first), the organiser validates it
+mcp creer_espace '{"type":"evenement","titre":"Balade guidée aux Sept Îles","visibilite":"adherents","parent":"commission-patrimoine","description":"Traversée en vedette et tour des îles avec un guide."}'
+mcp regler_evenement "{\"slug\":\"balade-guidee-aux-sept-iles\",\"debut\":\"$(jour '+15 days') 09:30\",\"lieu\":\"Cale du Moulin\",\"mode\":\"valide\",\"places\":5,\"cloture\":\"$(jour '+5 days') 20:00\"}"
+mcp ajouter_equipe '{"slug":"balade-guidee-aux-sept-iles","email":"amina@example.org","niveau":"n1","libelle":"organisatrice"}'
+mcp ajouter_equipe '{"slug":"balade-guidee-aux-sept-iles","email":"marc@example.org","niveau":"n2","libelle":"accueil"}'
+for e in paul jeanne louis claire marc lea hugo monique amina; do
+    sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'voeu' FROM espace s, membre m WHERE s.slug = 'balade-guidee-aux-sept-iles' AND m.email = '$e@example.org'"
+done
+sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.cloture = NOW() - INTERVAL 1 HOUR WHERE s.slug = 'balade-guidee-aux-sept-iles'"
+php "$ROOT/app/bin/cli.php" cron >/dev/null
+
 echo "demo: ready on $U (admin cookies in $W/cookies-admin)"
 wait "$SERVER"

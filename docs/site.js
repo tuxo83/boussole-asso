@@ -3,13 +3,13 @@
    A feature without its own page yet points to the page that shows it best. */
 (function () {
   var F = [
-    ['Site public', null, 'pages, prochaines sorties'],
+    ['Site public', null, 'pages, prochaines sorties · page à venir'],
     ['Agenda', 'agenda.html', "vœux, liste d'attente"],
     ['Cotisations', 'cas-tresorier.html', 'qui est à jour'],
     ['Espaces', 'cas-president.html', 'comités, projets, comptes rendus'],
     ['Connexion', 'cas-monique.html', 'lien, code, empreinte'],
-    ['Rappels', null, 'par e-mail'],
-    ['IA par MCP', 'questions.html#mcp', 'avec vos droits'],
+    ['Rappels', 'agenda.html#ensuite', 'par e-mail, avant chaque date'],
+    ['Votre assistant IA', 'questions.html#mcp', 'par MCP, avec vos droits'],
     ['À vos couleurs', 'cas-anne.html', 'nom, logo, textes']
   ];
   var U = [
@@ -18,7 +18,7 @@
     ['Le trésorier', 'cas-tresorier.html', 'relance en un geste'],
     ['Le président', 'cas-president.html', 'la météo des sujets'],
     ['Hugo, 31 ans', 'cas-hugo.html', "l'agenda en deux gestes"],
-    ['Anne, un club de sport', 'cas-anne.html', 'rien en dur']
+    ['Anne, un club de sport', 'cas-anne.html', "tout se règle à l'écran"]
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   function el(tag, cls, text) {

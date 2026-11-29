@@ -24,14 +24,17 @@ const cookies = readFileSync(COOKIES, 'utf8').split('\n')
 
 const desk = { viewport: { width: 1280, height: 800 }, locale: 'fr-FR' };
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' };
-async function shot(ctxOpts, admin, path, name, { full = false, orga = false } = {}) {
+async function shot(ctxOpts, admin, path, name, { full = false, orga = false, clip = null } = {}) {
     const ctx = await browser.newContext(ctxOpts);
     if (admin) await ctx.addCookies(cookies.filter((c) => orga || c.name !== 'vue_orga'));
     const page = await ctx.newPage();
     await page.goto(SITE + path, { waitUntil: 'networkidle' });
     await page.waitForTimeout(500);
     const file = join(OUT, `demo-${name}-${N}.png`);
-    await page.screenshot({ path: file, fullPage: full });
+    if (clip) {  // from the text clip[0] down to the text clip[1]
+        const a = await page.getByText(clip[0]).first().boundingBox(), z = await page.getByText(clip[1]).last().boundingBox();
+        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y - 16), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 } });
+    } else await page.screenshot({ path: file, fullPage: full });
     await ctx.close();
     console.log(file);
 }
@@ -43,4 +46,6 @@ await shot(desk, true, '/cotisations', 'cotisations', { full: true });
 await shot(desk, true, '/espaces', 'espaces', { orga: true });
 await shot(phone, true, '/espace/visite-du-phare-de-kerbrume', 'sortie-telephone', { full: true });
 await shot(phone, false, '/connexion', 'connexion-telephone');
+await shot(phone, true, '/espace/balade-guidee-aux-sept-iles', 'liste-proposee-telephone', { orga: true, clip: ['Liste proposée', 'Valider la liste'] });
+await shot(desk, true, '/espace/balade-guidee-aux-sept-iles', 'liste-proposee', { orga: true, clip: ['Liste proposée', 'Valider la liste'] });
 await browser.close();
