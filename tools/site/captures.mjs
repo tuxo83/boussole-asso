@@ -71,6 +71,6 @@ await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
-await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
+await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'Prochains événements'] });
 await shot(desk, true, '/?edition=0', 'fin-edition');
 await browser.close();
