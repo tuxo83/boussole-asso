@@ -179,6 +179,9 @@ function api_membre_modifier(array $args): array
         }
     }
     if (array_key_exists('actif', $args) && (int) $cible['id'] !== (int) $member['id']) {
+        if (!$args['actif'] && ($refus = desactivation_refusee($member, $cible)) !== null) {
+            throw new ApiErreur($refus, 403);
+        }
         $champs['actif'] = $args['actif'] ? 1 : 0;
     }
     if (array_key_exists('compte_demo', $args)) {
