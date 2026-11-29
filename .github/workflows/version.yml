@@ -1,13 +1,13 @@
-# Publication d'une version, toute seule : à chaque arrivée sur main, la version suivante est numérotée
-# (dernière « vX.Y.Z » + 1 au dernier chiffre ; v0.1.0 la toute première), puis le paquet et l'installateur
-# sont joints à la version GitHub (boussole-vX.Y.Z.zip, son empreinte, installer-boussole.php).
-# Pour un saut marqué (v0.2.0, v1.0.0), pousser soi-même l'étiquette : elle est publiée, et le compte repart d'elle.
+# Publication d'une version, toute seule, à chaque arrivée sur main. Numéro calculé comme install.sh
+# (versioning de la documentation d'infra) : MAJOR.MINOR dans le fichier VERSION, PATCH = commits (hors fusions)
+# depuis son dernier changement. Même numéro sur un serveur install.sh, sur GitHub et dans le MCP.
+# Pour un saut de version : changer VERSION (ex. 0.2), le compte repart à 0.2.0.
+# Le paquet et l'installateur sont joints à la version GitHub (boussole-vX.Y.Z.zip, son empreinte, installer-boussole.php).
 name: Version
 
 on:
   push:
     branches: [main]
-    tags: ["v*.*.*"]
 
 permissions:
   contents: write
@@ -28,14 +28,14 @@ jobs:
       - name: Numéro de la version
         id: num
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then echo "version=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # A commit already tagged by hand is published by its tag's own run
-          if git tag --points-at HEAD | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then echo "version=" >> "$GITHUB_OUTPUT"; exit 0; fi
-          derniere=$(git tag --list 'v*.*.*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
-          if [ -z "$derniere" ]; then suivante=v0.1.0
-          else IFS=. read -r maj min cor <<< "${derniere#v}"; suivante="v$maj.$min.$((cor + 1))"; fi
-          git tag "$suivante" && git push origin "$suivante"
-          echo "version=$suivante" >> "$GITHUB_OUTPUT"
+          base=$(cat VERSION 2>/dev/null || echo 0.1)
+          derniere=$(git log --format=%h -1 -- VERSION)
+          patch=$( [ -n "$derniere" ] && git rev-list --count --no-merges "$derniere..HEAD" || echo 0)
+          version="v${base%%.*}.${base##*.}.$patch"
+          # Merges alone (no new commit) give the same number: nothing new to publish
+          if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then echo "version=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git tag "$version" && git push origin "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Paquet et installateur
         if: ${{ steps.num.outputs.version != '' }}
         env:
