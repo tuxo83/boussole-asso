@@ -11,7 +11,7 @@ document.querySelectorAll('[data-rotate]').forEach(function (box) {
   pause.type = 'button'; pause.className = 'rot-pause'; pause.setAttribute('aria-pressed', 'false');
   pause.setAttribute('aria-label', 'Mettre en pause les mots qui changent'); pause.title = 'Pause';
   pause.textContent = '\u275a\u275a';
-  line.appendChild(pause);
+  (line.querySelector('.suite') || line).appendChild(pause);  // inline, at the end of the last line: no extra line
   var tick = function () { if (!held && !stopped) show(at === last ? 0 : at + 1); };
   var toggle = function () {
     stopped = !stopped;
@@ -31,4 +31,15 @@ document.querySelectorAll('[data-rotate]').forEach(function (box) {
   line.addEventListener('focusout', function () { held = false; });
   show(0);
   timer = setInterval(tick, 2200);
+});
+
+/* THE EXPLAINER VIDEO: a big « Lecture » button until it plays; paused or ended, the button comes back.
+   Without script the video keeps its own controls (they are added back here only once it plays). */
+document.querySelectorAll('.play').forEach(function (box) {
+  var v = box.querySelector('video'), b = box.querySelector('.playbtn');
+  if (!v || !b) return;
+  v.controls = false;
+  b.addEventListener('click', function () { box.classList.add('on'); v.controls = true; v.play(); });
+  v.addEventListener('play', function () { box.classList.add('on'); });
+  v.addEventListener('pause', function () { box.classList.remove('on'); });
 });

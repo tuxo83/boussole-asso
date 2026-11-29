@@ -108,8 +108,8 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
   <div class="rot">
     <p data-n="1">Les inscriptions aux sorties, liste d'attente comprise</p>
     <p data-n="2">Les cotisations, relancées toutes seules</p>
-    <p data-n="3">Les membres, connectés sans mot de passe</p>
-    <p data-n="4">Les projets du bureau, vus d'un coup d'œil</p>
+    <p data-n="3">Les membres, connectés par un simple lien</p>
+    <p data-n="4">Les projets, vus d'un coup d'œil</p>
     <p data-n="5">Les comptes rendus, rangés par comité</p>
     <p data-n="6">Les pages du site, à jour toutes seules</p>
   </div>
@@ -125,7 +125,7 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
     <div class="card" data-n="1">Une sortie&nbsp;: qui est inscrit&nbsp;? qui attend une place&nbsp;?</div>
     <div class="card" data-n="2">Les cotisations&nbsp;: un tableur, HelloAsso, un cahier… et les relances à la main</div>
     <div class="card" data-n="3">Les membres&nbsp;: des mots de passe oubliés</div>
-    <div class="card" data-n="4">Les projets du bureau&nbsp;: qui avance, qui bloque&nbsp;?</div>
+    <div class="card" data-n="4">Les projets&nbsp;: qui avance, qui bloque&nbsp;?</div>
     <div class="card" data-n="5">Les comptes rendus&nbsp;: perdus dans les e&#8209;mails</div>
     <div class="card" data-n="6">Le site web&nbsp;: un outil de plus, à part</div>
   </div>
@@ -143,7 +143,7 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
   <div class="trio">
     <div class="card" data-n="2"><div class="crop"><img src="../../docs/captures/demo-accueil-1.png" style="top:-50px;width:170%" alt=""></div><h3>Une partie publique</h3><p>vos pages, les prochaines sorties</p></div>
     <div class="card" data-n="3"><div class="crop tel"><img src="../../docs/captures/demo-sortie-telephone-1.png" style="top:-205px" alt=""></div><h3>Un espace membres</h3><p>s'inscrire aux sorties, sa cotisation</p></div>
-    <div class="card" data-n="4"><div class="crop"><img src="../../docs/captures/demo-espaces-1.png" style="top:-60px;width:200%" alt=""></div><h3>Des espaces de travail</h3><p>bureau, comités, projets</p></div>
+    <div class="card" data-n="4"><div class="crop"><img src="../../docs/captures/demo-espaces-1.png" style="top:-60px;width:200%" alt=""></div><h3>Des espaces de travail</h3><p>responsables, comités, projets</p></div>
     <div class="card" data-n="5"><div class="crop"><img src="../../docs/captures/demo-cotisations-1.png" style="top:-130px;width:160%" alt=""></div><h3>La gestion</h3><p>qui est inscrit, qui a cotisé ; les relances partent seules</p></div>
   </div>
 </section>
@@ -165,8 +165,8 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
   <h1>Se connecter, s'inscrire aux sorties</h1>
   <div class="two">
     <div class="row">
-      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Se connecter : un lien par e-mail, pas de mot de passe.</p></div>
-      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son e-mail, puis son empreinte, sans code.</p></div>
+      <div class="card u" data-n="1"><h3>Monique, 74 ans</h3><p>Un lien par e-mail ; le mot de passe est facultatif.</p></div>
+      <div class="card u" data-n="2"><h3>Léa, 26 ans</h3><p>Son empreinte, si elle le veut, pour plus de sécurité.</p></div>
       <div class="card u" data-n="3"><h3>Hugo, 31 ans</h3><p>S'inscrire à une sortie, puis l'ajouter à son agenda en un clic.</p></div>
       <p class="caption" data-n="4" style="font-size:30px;color:var(--ink)">Sortie complète ? Pas de course : les places sont attribuées à la clôture des inscriptions.</p>
     </div>
@@ -178,7 +178,7 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
 </section>
 
 <section class="slide" id="board">
-  <p class="kicker">Pour le bureau</p>
+  <p class="kicker">Pour les responsables</p>
   <h1>Tout voir d'un coup d'œil</h1>
   <p class="tag" data-n="1">Cotisations : qui est à jour</p>
   <p class="tag t2" data-n="2">Projets : où ça en est, rappels avant chaque date clé</p>
@@ -194,7 +194,7 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
       <li data-n="1">Chaque bénévole ne voit que ce qui le concerne</li>
       <li data-n="2">Aucune donnée bancaire</li>
       <li data-n="3">Anciens membres effacés après 2 ans (réglable), avec votre accord</li>
-      <li data-n="4">Une IA peut agir avec la clé d'un membre : jamais plus de droits que lui</li>
+      <li data-n="4">Votre IA peut aussi gérer Boussole pour vous</li>
     </ul>
     <div class="cardshot" data-n="3"><img src="../../docs/captures/demo-cotisations-1.png" alt=""></div>
   </div>
@@ -206,10 +206,10 @@ ul.marks li.x::before{content:"✗";color:var(--no)}
   <div class="steps" data-n="1">
     <div class="step"><i>1</i>Déposer le fichier chez votre hébergeur</div>
     <div class="step"><i>2</i>L'ouvrir dans le navigateur</div>
-    <div class="step"><i>3</i>Répondre à l'assistant</div>
+    <div class="step"><i>3</i>Répondre à quelques questions</div>
   </div>
-  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>il faut un hébergement PHP + MySQL ou MariaDB (l'offre la plus courante, quelques € par mois)</span></div>
-  <p class="small" data-n="2">Mises à jour : un script, ou par GitHub.</p>
+  <div class="cmd" data-n="1"><code>installer-boussole.php</code><span>il faut un hébergement PHP + MySQL ou MariaDB (l'offre la plus courante des hébergeurs)</span></div>
+  <p class="small" data-n="2">Mises à jour : un bouton dans l'administration, ou automatiques.</p>
 </section>
 
 <section class="slide" id="end">
