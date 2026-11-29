@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sur le téléphone : une application sans magasin · Boussole</title>
+<meta name="description" content="Le site s'installe sur le téléphone comme une application, depuis le navigateur. Une icône sur l'écran d'accueil, et le membre reste connecté : fini le mot de passe retapé.">
+<link rel="canonical" href="https://boussole-asso.org/telephone.html">
+<meta property="og:url" content="https://boussole-asso.org/telephone.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-telephone-1.png">
+<meta property="og:title" content="Sur le téléphone : une application sans magasin · Boussole">
+<meta property="og:description" content="Une icône sur l'écran d'accueil, et le membre reste connecté : fini le mot de passe retapé.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Sur le téléphone, comme une application</h1>
+      <p class="lead">Le site s'installe sur le téléphone comme une application, depuis le navigateur. Une icône sur l'écran d'accueil, et le membre reste connecté : fini le mot de passe retapé.</p>
+    </div>
+    <p class="etapes">Le site → « Installer » → une icône → connecté</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>Installer</h2>
+        <ul>
+          <li><strong>Android</strong> : un bouton « Installer », dans Paramètres › Application, quand le navigateur le permet.</li>
+          <li><strong>iPhone</strong> : le site montre le geste, « Partager » puis « Sur l'écran d'accueil ».</li>
+          <li>L'icône, c'est le logo de l'association, ou ses initiales sur sa couleur. Le nom sous l'icône se change dans les réglages.</li>
+          <li>L'application s'ouvre sur la page choisie par l'association pour ses membres.</li>
+          <li>L'association peut la proposer par un bandeau aux membres connectés sur téléphone (désactivé par défaut). « Plus tard » le masque 30 jours.</li>
+        </ul>
+        <h2>Rester connecté</h2>
+        <ul>
+          <li>Dans l'application, la case « Rester connecté » est cochée d'office. Dans le navigateur, on la coche.</li>
+          <li>90 jours (réglable), et le délai repart à chaque utilisation.</li>
+          <li>Seule la connexion simple reste ouverte. Gérer l'association redemande la double authentification après 12 heures (réglable).</li>
+        </ul>
+      </div>
+      <div class="gb">
+        <h2>Les appareils connectés</h2>
+        <ul>
+          <li>Dans ses paramètres, chacun voit ses appareils : « Application · Android », « Windows · Firefox »… depuis quand, et leur dernière utilisation.</li>
+          <li>Un téléphone perdu : « Déconnecter », et il est déconnecté dès la page suivante.</li>
+          <li>Changer son mot de passe déconnecte tous les autres appareils.</li>
+          <li>Sans réseau, une page « Pas de connexion » et un bouton « Réessayer ». Aucune autre page n'est gardée sur le téléphone.</li>
+        </ul>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-appareils-telephone-1.png" alt="Paramètres : la liste des appareils connectés, chacun avec « Déconnecter », puis l'installation de l'application" loading="lazy"><figcaption>Deux appareils restent connectés. « Déconnecter » en coupe un ; plus bas, l'installation de l'application.</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>Hors ligne, rien à lire : ni l'agenda, ni les documents.</li><li>Pas de notification sur le téléphone : les rappels arrivent par e-mail.</li><li>Qui a choisi la double authentification à chaque connexion ne reste pas connecté.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Un téléphone volé ouvre-t-il la gestion de l'association ?</summary><p>Non. Il rouvre seulement l'espace du membre : les membres, les cotisations et les réglages redemandent la double authentification. Le membre le déconnecte depuis un autre appareil ; un membre désactivé par l'association est déconnecté partout.</p></details>
+      <details><summary>Et sur un ordinateur partagé ?</summary><p>On ne coche pas « Rester connecté » ; la case le rappelle. Se déconnecter fait oublier l'appareil.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-lea.html">Léa, tout au téléphone →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

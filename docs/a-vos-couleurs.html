@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À vos couleurs : nom, logo, couleurs et textes · Boussole</title>
+<meta name="description" content="Nom, logo, couleurs, textes : ils se changent à l'écran, rien n'est écrit dans le code. Le jour où le bénévole qui tenait le site s'en va, le suivant reprend sans lui.">
+<link rel="canonical" href="https://boussole-asso.org/a-vos-couleurs.html">
+<meta property="og:url" content="https://boussole-asso.org/a-vos-couleurs.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-a-vos-couleurs-1.png">
+<meta property="og:title" content="À vos couleurs : nom, logo, couleurs et textes · Boussole">
+<meta property="og:description" content="Nom, logo, couleurs, textes : ils se changent à l'écran, rien n'est écrit dans le code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>À vos couleurs</h1>
+      <p class="lead">Nom, logo, couleurs, textes : ils se changent à l'écran, rien n'est écrit dans le code. Le jour où le bénévole qui tenait le site s'en va, le suivant reprend sans lui.</p>
+    </div>
+    <p class="etapes">Réglages du site → Enregistrer → le site et l'application suivent</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>L'allure du site</h2>
+        <ul>
+          <li><strong>Le nom et le slogan</strong> : en haut de l'accueil, dans le titre des pages et dans les résultats de recherche.</li>
+          <li><strong>Le logo</strong> : PNG, JPEG ou WebP, 1 Mo au plus. Il donne aussi l'icône de l'application du téléphone.</li>
+          <li><strong>Trois couleurs</strong> : principale, accent, et celle des événements réservés aux membres dans l'agenda.</li>
+          <li><strong>Le pied de page</strong> : une ligne, « Association loi 1901 » par exemple.</li>
+          <li>La légende de la photo d'accueil, au clic sur le « i ».</li>
+          <li>Pour aller plus loin, une feuille de style CSS, facultative.</li>
+        </ul>
+      </div>
+      <div class="gb">
+        <h2>Les liens, les textes, les délais</h2>
+        <ul>
+          <li><strong>Le lien d'adhésion HelloAsso</strong>, dans les cotisations : il donne le bouton « Adhérer » de l'accueil, le bloc « Adhérer » des pages et le lien de « Mon compte ».</li>
+          <li><strong>Le formulaire de contact</strong> : les motifs proposés (« Pourquoi nous écrivez-vous ? »), un PDF joint de 5 Mo au plus (réglable), l'adresse qui reçoit les messages.</li>
+          <li><strong>Les rappels par e-mail</strong> : 14 et 3 jours avant une date clé, 7 jours et 1 jour avant une sortie (réglables).</li>
+          <li><strong>L'arrivée</strong> : la page qu'ouvre un membre après sa connexion, selon qu'il est à jour de cotisation ou non.</li>
+          <li><strong>La conservation</strong> : messages de contact 12 mois, journal des actions 3 ans, membres sans cotisation 2 ans (réglables).</li>
+        </ul>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-reglages-apparence-telephone-1.png" alt="L'écran Réglages : la légende de la photo d'accueil, le logo et les trois couleurs" loading="lazy"><figcaption>L'écran « Réglages » : la légende de la photo d'accueil, le logo et les trois couleurs.</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>L'image du bandeau d'accueil ne se choisit pas encore dans les réglages : il faut une clé d'API d'administration, par exemple pour un outil ou une IA reliés au site.</li><li>Ni thème tout fait, ni choix de police : trois couleurs et un logo. Au-delà, du CSS.</li><li>Pas de logo en SVG.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Qui peut changer le nom, le logo, les couleurs ?</summary><p>Les administrateurs seulement. L'écran des réglages leur redemande la double authentification.</p></details>
+      <details><summary>Les anciens membres sont-ils effacés sans prévenir ?</summary><p>Non. Après 2 ans sans cotisation, ils apparaissent dans « Données à effacer » des cotisations. On peut exporter la liste, puis on valide. Un membre qui a un droit de gestion n'y figure jamais.</p></details>
+      <details><summary>Et sans logo ?</summary><p>L'icône de l'application montre les initiales de l'association sur sa couleur principale.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-anne.html">Anne, un club de sport →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

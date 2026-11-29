@@ -15,9 +15,11 @@ newkey() { post "$U/compte/cles" "$U/compte/cles" -d "libelle=$1&portee=$2&duree
 jour() { date -d "$1" +%F; }
 
 install_admin
-KEY=$(newkey 'Démo' admin)
+KEY=$(newkey 'Mon+IA' admin)
 [ -n "$KEY" ] || { echo "demo: no API key" >&2; exit 1; }
 
+# The contact form's reasons, the association's own (no MCP tool for this setting)
+sql "INSERT INTO parametre (cle, valeur) VALUES ('contact_motifs', 'Devenir membre : Vous aimez le phare et voulez nous rejoindre.\nProposer une visite de groupe : École, club, comité d''entreprise.\nNous confier des archives : Photos, plans, carnets de gardien.\nAutre question : Tout le reste.') ON DUPLICATE KEY UPDATE valeur = VALUES(valeur)"
 mcp regler_site '{"nom_association":"Les Amis du Phare","slogan":"Éclairer, rassembler, transmettre","pied_de_page":"Les Amis du Phare · Association loi 1901","lien_adhesion":"https://www.helloasso.com/associations/exemple"}'
 
 # The admin is a person too, up to date; and an old member, gone for more than two years (data to erase, with approval)
@@ -98,6 +100,24 @@ for e in paul jeanne louis claire marc lea hugo monique amina; do
     sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'voeu' FROM espace s, membre m WHERE s.slug = 'balade-guidee-aux-sept-iles' AND m.email = '$e@example.org'"
 done
 sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.cloture = NOW() - INTERVAL 1 HOUR WHERE s.slug = 'balade-guidee-aux-sept-iles'"
+# A HelloAsso payment received twice (the member was already up to date): set aside, nothing overwritten
+sql "INSERT INTO cotisation_doublon (membre_id, periode, paye_le, moyen) SELECT c.membre_id, c.periode, '$(jour '-2 days')', 'helloasso' FROM cotisation c JOIN membre m ON m.id = c.membre_id WHERE m.email = 'amina@example.org'"
+# Two memberships paid on HelloAsso by people without an account: waiting for validation, no access
+for p in "yann@example.org Yann Morvan -3 days" "sophie@example.org Sophie Riou -1 day"; do
+    # shellcheck disable=SC2086  # split on purpose
+    set -- $p
+    sql "INSERT INTO membre (email, prenom, nom, actif, en_attente) VALUES ('$1', '$2', '$3', 0, 1)"
+    sql "INSERT INTO cotisation (membre_id, periode, paye_le, moyen) SELECT id, YEAR(CURDATE()), '$(jour "$4 $5")', 'helloasso' FROM membre WHERE email = '$1'"
+done
+# The admin's security key and two remembered devices, for the pictures only (invented: they open nothing)
+sql "INSERT INTO cle_securite (membre_id, libelle, identifiant, cle_publique) SELECT id, 'Empreinte du téléphone', 'demo-cle-affichage', 'demo' FROM membre WHERE email = 'admin@example.org'"
+for d in "1|email|Application · Android|40|1" "2|mdp|Windows · Firefox|120|6"; do
+    IFS='|' read -r n facteur libelle depuis utilise <<<"$d"
+    sql "INSERT INTO connexion_appareil (membre_id, selecteur, empreinte, facteur, libelle, cree_le, derniere_utilisation, expire_le)
+         SELECT id, LEFT(SHA2('demo-appareil-$n', 256), 24), SHA2('demo-secret-$n', 256), '$facteur', '$libelle',
+                NOW() - INTERVAL $depuis DAY, NOW() - INTERVAL $utilise DAY, NOW() + INTERVAL 89 DAY
+         FROM membre WHERE email = 'admin@example.org'"
+done
 php "$ROOT/app/bin/cli.php" cron >/dev/null
 
 echo "demo: ready on $U (admin cookies in $W/cookies-admin)"

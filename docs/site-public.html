@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site public : des pages qui se tiennent à jour · Boussole</title>
+<meta name="description" content="Les pages s'écrivent par blocs, sans code. Les prochaines sorties s'y affichent toutes seules : fini l'agenda du site resté à l'an dernier.">
+<link rel="canonical" href="https://boussole-asso.org/site-public.html">
+<meta property="og:url" content="https://boussole-asso.org/site-public.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-site-public-1.png">
+<meta property="og:title" content="Site public : des pages qui se tiennent à jour · Boussole">
+<meta property="og:description" content="Les pages s'écrivent par blocs, sans code. Les prochaines sorties s'y affichent toutes seules.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Un site public qui se tient à jour</h1>
+      <p class="lead">Les pages s'écrivent par blocs, sans code. Les prochaines sorties s'y affichent toutes seules : fini l'agenda du site resté à l'an dernier.</p>
+    </div>
+    <p class="etapes">Blocs → page publiée → menu → moteurs de recherche</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>Des blocs à poser</h2>
+        <ul>
+          <li><strong>Texte</strong> : paragraphe, titre, liste, citation, séparation. Gras, italique et liens.</li>
+          <li><strong>Image</strong>, avec une légende et une description pour qui ne la voit pas.</li>
+          <li><strong>Mise en valeur</strong> : cartes, chiffres clés, frise chronologique, bouton.</li>
+          <li><strong>Équipe d'un espace</strong> : le nom et le rôle de chacun, lus dans l'espace. Jamais l'adresse e-mail.</li>
+        </ul>
+        <h2>Des blocs qui se tiennent à jour</h2>
+        <ul>
+          <li>Les 3 prochains événements, ou l'agenda complet.</li>
+          <li>Le bouton « Adhérer », vers le formulaire HelloAsso de l'association.</li>
+          <li>Le formulaire de contact : les messages arrivent dans le site, l'adresse de l'association n'est pas publiée.</li>
+          <li>La liste des espaces publics, et le bouton « Espace membres ».</li>
+        </ul>
+        <p>Sur la page publiée, un crayon en bas à droite, puis « Cliquer sur un bloc pour le modifier » : le bloc choisi s'ouvre dans l'éditeur. Le crayon n'apparaît qu'à l'administrateur et aux membres qui ont le droit « Publications ».</p>
+      </div>
+      <div class="gb">
+        <h2>Publier et être trouvé</h2>
+        <ul>
+          <li>Une page est publique, ou réservée aux membres connectés. Au menu, un visiteur la voit avec un cadenas.</li>
+          <li>Le menu : les pages cochées « Dans le menu », dans l'ordre choisi. Les autres pages publiques vont en pied de page ; les sous-pages, en bas de leur page parente.</li>
+          <li>Une description pour les moteurs de recherche et les partages (160 caractères conseillés). Vide : le début du premier paragraphe.</li>
+          <li>Le plan du site pour les moteurs se tient seul. Les pages réservées n'y sont jamais.</li>
+          <li><strong>En construction</strong> : un bandeau sur chaque page, et un code de 6 chiffres pour les invités. Les membres connectés entrent sans code ; les moteurs ne voient rien.</li>
+        </ul>
+      </div>
+      <figure class="shot pc gf"><img src="captures/demo-accueil-modifier-1.png" alt="La page d'accueil en mode modification : le bloc des chiffres clés entouré, avec son bouton « Modifier »" loading="lazy"><figcaption>Le pointeur sur les chiffres clés : « Modifier » ouvre l'éditeur à ce bloc. Dessous, les prochains événements se tiennent à jour.</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>Pas d'historique des versions : le journal dit qui a modifié une page, et quand, pas ce qu'elle disait avant.</li><li>Pas de mise en page libre ni de code HTML : les blocs se suivent de haut en bas. Une vidéo se met en lien, pas dans la page.</li><li>Un site en une seule langue.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Et si quelqu'un abîme la page d'accueil ?</summary><p>Seuls l'administrateur et les membres qui ont reçu le droit « Publications » peuvent modifier une page. Le journal dit qui l'a fait, et quand.</p></details>
+      <details><summary>Une sortie réservée aux membres apparaît-elle sur le site ?</summary><p>Un visiteur voit seulement qu'un « Événement des membres » a lieu à telle date : ni titre, ni lieu. Il se connecte pour en savoir plus.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-anne.html">Anne écrit les pages de son club →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

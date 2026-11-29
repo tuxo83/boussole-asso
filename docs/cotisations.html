@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotisations : qui est à jour, relances · Boussole</title>
+<meta name="description" content="Un chèque se note en deux touches, les paiements HelloAsso se cochent tout seuls. Les retardataires reçoivent un rappel par e-mail, sans tableur à tenir.">
+<link rel="canonical" href="https://boussole-asso.org/cotisations.html">
+<meta property="og:url" content="https://boussole-asso.org/cotisations.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-cotisations-1.png">
+<meta property="og:title" content="Cotisations : qui est à jour, relances · Boussole">
+<meta property="og:description" content="Chèques notés en deux touches, HelloAsso coché tout seul, retardataires relancés par e-mail.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Cotisations : qui est à jour</h1>
+      <p class="lead">Un chèque se note en deux touches, les paiements HelloAsso se cochent tout seuls. Les retardataires reçoivent un rappel par e-mail, sans tableur à tenir.</p>
+    </div>
+    <p class="etapes">Paiement → « Payé » → relance des autres → effacement des anciens</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>Qui est à jour</h2>
+        <ul>
+          <li>Une liste par période. Elle commence en janvier (réglable : en septembre, elle s'appelle « 2026-2027 »).</li>
+          <li><strong>Chèque, virement, espèces</strong> : le trésorier choisit le moyen et la date, puis touche « Payé ». Son nom reste à côté.</li>
+          <li><strong>HelloAsso</strong> : la connexion facultative lit les paiements toutes les 10 minutes (réglable). Sans elle, on importe le fichier CSV exporté de HelloAsso.</li>
+          <li>Le membre voit sa cotisation dans « Mon compte ». Tant qu'elle manque, un bandeau discret le lui rappelle sur le site.</li>
+        </ul>
+        <h2>Relancer</h2>
+        <ul>
+          <li>Un bouton envoie un e-mail à chaque membre actif pas encore à jour.</li>
+          <li>Ou tout seul : 30 jours après le début de la période (réglable, 0 = jamais), une fois, à ceux qui n'ont pas déjà été relancés.</li>
+        </ul>
+      </div>
+      <div class="gb">
+        <h2 id="ensuite">Ce que le site met de côté</h2>
+        <ul>
+          <li><strong>Paiement en double</strong> : rien n'est écrasé. Il attend « à vérifier » ; on rembourse sur HelloAsso si besoin, puis on le marque « Traité ».</li>
+          <li><strong>Paiement d'un inconnu</strong> : un compte « en attente de validation » est créé, sans accès au site. Les responsables des membres reçoivent un e-mail.</li>
+          <li><strong>Anciens membres</strong> : sans cotisation depuis 2 ans (réglable), ils sont proposés à l'effacement. Rien ne part sans validation, et un export CSV est possible avant. Un compte qui gère n'est jamais proposé.</li>
+          <li><strong>Export</strong> : qui a cotisé pour une période, en CSV, à ouvrir dans un tableur.</li>
+        </ul>
+        <p>Boussole garde seulement : payé, pour quelle période, quand, comment. Ni montant, ni donnée bancaire.</p>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-cotisations-telephone-1.png" alt="Les cotisations sur téléphone : un paiement HelloAsso en double à vérifier, puis un membre relancé avec le moyen, la date et le bouton « Payé »" loading="lazy"><figcaption>Le paiement en double attend, rien n'est écrasé. Dessous, Marc a été relancé : moyen, date, « Payé ».</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>Boussole n'encaisse rien et ne tient pas la comptabilité : aucun montant n'est noté.</li><li>Une cotisation par membre et par période : ni tarifs différents, ni paiement au mois.</li><li>HelloAsso est rapproché par l'adresse e-mail. Payée avec une autre adresse, l'adhésion arrive « en attente » au lieu de cocher le bon membre.</li><li>Sans tâche planifiée chez l'hébergeur, la relance automatique et la lecture d'HelloAsso attendent la première visite du site.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Le trésorier change : on perd l'historique ?</summary><p>Non. L'administrateur retire le droit « Cotisations » à l'ancien et le donne au nouveau. Les cotisations passées restent, avec le nom de qui les a notées.</p></details>
+      <details><summary>Et une erreur de saisie ?</summary><p>« annuler », à côté de la date. Chaque saisie, annulation, relance et export reste au journal.</p></details>
+      <details><summary>Qui reçoit la relance ?</summary><p>Les membres actifs pas encore à jour pour la période. Un compte désactivé, ou en attente de validation, n'en reçoit pas.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-tresorier.html">Le trésorier relance les retardataires →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

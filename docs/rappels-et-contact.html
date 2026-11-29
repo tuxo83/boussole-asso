@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rappels par e-mail et formulaire de contact · Boussole</title>
+<meta name="description" content="Avant chaque date clé, l'équipe reçoit un rappel par e-mail, sans que personne n'y pense. Les visiteurs vous écrivent par le site, et l'adresse de l'association ne s'affiche nulle part.">
+<link rel="canonical" href="https://boussole-asso.org/rappels-et-contact.html">
+<meta property="og:url" content="https://boussole-asso.org/rappels-et-contact.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-rappels-et-contact-1.png">
+<meta property="og:title" content="Rappels par e-mail et formulaire de contact · Boussole">
+<meta property="og:description" content="Avant chaque date clé, l'équipe reçoit un rappel par e-mail. Les visiteurs vous écrivent par le site, sans voir l'adresse de l'association.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Rappels par e-mail et formulaire de contact</h1>
+      <p class="lead">Avant chaque date clé, l'équipe reçoit un rappel par e-mail, sans que personne n'y pense. Les visiteurs vous écrivent par le site, et l'adresse de l'association ne s'affiche nulle part.</p>
+    </div>
+    <p class="etapes">Date clé → rappels par e-mail → cochée « faite » → plus de rappel</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>Les rappels</h2>
+        <ul>
+          <li><strong>Dates clés</strong> d'un comité, d'une commission, d'un projet : 14 et 3 jours avant (réglable).</li>
+          <li><strong>Dates clés pour préparer un événement</strong> : 60, 14 et 3 jours avant (réglable). Deux mois, le temps de réserver une salle.</li>
+          <li><strong>Inscrits à un événement</strong> : 7 jours avant et la veille (réglable), seulement ceux qui ont une place.</li>
+          <li><strong>Paiement ou confirmation à faire</strong> : un rappel dans les 24 heures avant la fin du délai.</li>
+        </ul>
+        <p>Pour chaque date clé, on choisit qui reçoit : le n°1 et le n°2, ou toute l'équipe. Chaque rappel part une seule fois ; si un passage a été manqué, seul le plus proche part. Une date cochée « faite » ou un espace archivé : plus de rappel.</p>
+      </div>
+      <div class="gb">
+        <h2>Le formulaire de contact</h2>
+        <ul>
+          <li>Un bloc « Formulaire de contact », à poser sur n'importe quelle page du site.</li>
+          <li>Le visiteur choisit d'abord son motif, sur une carte. Les motifs se changent dans les réglages ; sans motif, un simple champ « Objet ».</li>
+          <li>Il peut joindre un PDF (un CV, une présentation), 5 Mo au plus (réglable, désactivable).</li>
+          <li>Le message part par e-mail à l'adresse choisie, sinon aux administrateurs. On répond depuis sa messagerie, directement à l'expéditeur.</li>
+          <li>Il reste aussi dans « Messages reçus », même si l'e-mail n'est pas parti. Seuls les administrateurs y ont accès.</li>
+          <li>Effacé tout seul après 12 mois, PDF compris (réglable, de 1 à 60 mois).</li>
+          <li>Contre les robots, un contrôle invisible, sans image à déchiffrer, et 5 messages par heure au plus depuis une même connexion.</li>
+        </ul>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-contact-telephone-1.png" alt="Le formulaire de contact sur téléphone : quatre cartes de motif, nom, e-mail, message, un PDF à joindre, puis Envoyer" loading="lazy"><figcaption>Le visiteur choisit son motif, écrit, joint un PDF s'il veut. L'adresse de l'association n'apparaît pas.</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>Sans adresse d'expédition dans les réglages, aucun e-mail ne part : ni rappel, ni message transmis. Les messages restent dans « Messages reçus ».</li><li>Sans tâche planifiée chez l'hébergeur, les rappels attendent la première visite du site.</li><li>Pas de réponse depuis le site ni de fil de discussion : on répond par e-mail.</li><li>Fichier joint au formulaire : un PDF seulement.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Les membres vont-ils crouler sous les e-mails ?</summary><p>Non : jamais deux fois le même rappel. Un inscrit en reçoit deux par sortie, la semaine d'avant et la veille, et rien s'il est sur liste d'attente.</p></details>
+      <details><summary>Et les données des visiteurs ?</summary><p>Le formulaire dit qu'elles servent seulement à répondre, avec un lien vers la page de confidentialité. Message et PDF s'effacent après 12 mois (réglable).</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-hugo.html">Hugo s'inscrit à une sortie →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

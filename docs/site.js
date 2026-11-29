@@ -3,14 +3,16 @@
    A feature without its own page yet points to the page that shows it best. */
 (function () {
   var F = [
-    ['Site public', null, 'pages, prochaines sorties · page à venir'],
+    ['Site public', 'site-public.html', 'pages, prochaines sorties'],
     ['Agenda', 'agenda.html', "vœux, liste d'attente"],
-    ['Cotisations', 'cas-tresorier.html', 'qui est à jour'],
-    ['Espaces', 'cas-president.html', 'comités, projets, comptes rendus'],
-    ['Connexion', 'cas-monique.html', 'lien, code, empreinte'],
-    ['Rappels', 'agenda.html#ensuite', 'par e-mail, avant chaque date'],
-    ['Votre assistant IA', 'questions.html#mcp', 'par MCP, avec vos droits'],
-    ['À vos couleurs', 'cas-anne.html', 'nom, logo, textes']
+    ['Cotisations', 'cotisations.html', 'qui est à jour'],
+    ['Membres', 'membres.html', 'arrivées, validations'],
+    ['Espaces', 'espaces.html', 'comités, projets, comptes rendus'],
+    ['Connexion', 'connexion.html', 'lien, code, empreinte'],
+    ['Rappels et contact', 'rappels-et-contact.html', 'par e-mail, avant chaque date'],
+    ['Votre IA', 'ia-mcp.html', 'avec vos droits'],
+    ['Sur le téléphone', 'telephone.html', 'application installable'],
+    ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs']
   ];
   var U = [
     ['Monique, 74 ans', 'cas-monique.html', 'un simple lien'],
