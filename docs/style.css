@@ -119,11 +119,20 @@ footer{margin:40px 0 0;padding:24px 0 30px;border-top:1px solid var(--line)}
 .suite{display:block}
 .rot>span{grid-area:1/1;opacity:0;transform:translateY(.28em);transition:opacity .35s ease,transform .35s ease}
 .rot>span.on{opacity:1;transform:none}
-.rot-pause{margin-left:.45em;padding:0 .45em;min-width:28px;min-height:28px;border:1px solid var(--line);border-radius:999px;background:var(--card,#fff);color:var(--mute);font:inherit;font-size:.62em;line-height:1.6;vertical-align:middle;cursor:pointer;opacity:0;transition:opacity .2s ease}
+.rot-pause{position:absolute;margin-left:.45em;padding:0 .45em;min-width:28px;min-height:28px;border:1px solid var(--line);border-radius:999px;background:var(--card,#fff);color:var(--mute);font:inherit;font-size:.62em;line-height:1.6;vertical-align:middle;cursor:pointer;opacity:0;transition:opacity .2s ease}
 .rot-pause:hover,.rot-pause:focus-visible{color:var(--f);border-color:var(--f)}
 .lead:hover .rot-pause,.rot-pause:focus-visible,.rot-stopped .rot-pause{opacity:1}
 @media (hover:none){.rot-pause{display:none}.rot{cursor:pointer}}
 @media (prefers-reduced-motion:reduce){.rot,.rot>span{transition:none}}
 /* the explainer video, under the title */
-.explainer{padding:26px 0 6px;text-align:center}
-.explainer video{display:block;width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line);background:#000}
+/* The explainer video, framed like a screen (as on Clavarium's site); a big « Lecture » button until it plays */
+.explainer{max-width:880px;margin:0 auto clamp(24px,5vw,48px);padding-top:20px}
+.explainer .small{font-size:.8rem;text-align:center}
+h2.sec{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 12px}
+.play{position:relative;box-sizing:border-box;border:10px solid #15171a;border-radius:22px;background:#15171a;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.play video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:var(--card)}
+.play video::-webkit-media-controls-start-playback-button,.play video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+.playbtn{position:absolute;left:6%;bottom:7%;display:flex;gap:.5em;align-items:center;padding:.7em 1.2em;border:0;border-radius:999px;background:var(--f);color:var(--on);font:700 1.05rem/1 var(--sans);box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer}
+.playbtn .dur{font-weight:500;opacity:.85}
+.play.on .playbtn{display:none}
+@media (max-width:520px){.play{border-width:6px;border-radius:16px}.play video{border-radius:10px}.playbtn{font-size:.9rem;padding:.55em 1em}}
