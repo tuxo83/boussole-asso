@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda et inscriptions équitables · Boussole</title>
+<meta name="description" content="Chacun dépose un vœu ; à la clôture, les places vont d'abord à ceux qui viennent le moins. Liste d'attente, rappels, ajout à l'agenda.">
+<meta property="og:title" content="Agenda et inscriptions équitables · Boussole">
+<meta property="og:description" content="Chacun dépose un vœu ; à la clôture, les places vont d'abord à ceux qui viennent le moins.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Agenda et inscriptions équitables</h1>
+      <p class="lead">Chacun dit « je veux venir ». À la clôture, les places vont d'abord à ceux qui viennent le moins. Fini le premier qui répond au mail.</p>
+    </div>
+    <div class="flow"><b>Le vœu</b><i>→</i><b>la clôture</b><i>→</i><b>les places attribuées</b><i>→</i><b>la liste d'attente</b></div>
+    <div class="two wide">
+      <div>
+        <h2>Trois façons d'inscrire</h2>
+        <ul>
+          <li><strong>Ouvert à tous</strong> : tout le monde est pris (une assemblée générale, par exemple).</li>
+          <li><strong>Places limitées, attribution automatique</strong> : tout se fait seul, de la clôture à la liste d'attente.</li>
+          <li><strong>Places limitées, liste validée</strong> : le site propose la liste ; l'organisateur coche, décoche, puis valide.</li>
+        </ul>
+        <h2>Qui a les places</h2>
+        <ol>
+          <li>Les invités de l'organisateur, s'il en a : ils confirment ou déclinent.</li>
+          <li>Ceux qui sont venus moins que la moyenne sur douze mois.</li>
+          <li>Puis les autres ; les plus assidus en dernier.</li>
+        </ol>
+        <p>L'heure du vœu ne compte pas. À égalité, un tirage départage. L'organisateur n'a aucun réglage à faire.</p>
+      </div>
+      <figure class="shot tel"><img src="captures/demo-sortie-telephone-1.png" alt="Une sortie : date, lieu, places et vœux" loading="lazy"><figcaption>Une sortie : date, lieu, places et vœux</figcaption></figure>
+    </div>
+    <section>
+      <h2>Et ensuite</h2>
+      <ul>
+        <li>« Finalement je ne peux pas » libère la place : elle passe au suivant de la liste d'attente.</li>
+        <li>Sortie payante ou à confirmer : 5 jours pour payer ou confirmer (réglable), sinon la place passe au suivant.</li>
+        <li>Pour ces sorties, 7 jours avant (réglable), les places encore libres vont aux premiers de la liste d'attente qui paient ou confirment.</li>
+        <li>Un clic, et la sortie est dans l'agenda du téléphone ou de l'ordinateur.</li>
+        <li>Rappel par e-mail la semaine d'avant et la veille. Le jour même, une feuille de présence.</li>
+        <li>L'organisateur voit tout sur un écran : inscrits, liste d'attente, qui a payé.</li>
+      </ul>
+    </section>
+    <section><h2>Limites</h2><ul><li>Boussole n'encaisse rien : le paiement passe par votre lien (HelloAsso, lu automatiquement, ou un autre, pointé à la main).</li><li>Sortie réservée aux membres : il faut être à jour de cotisation (désactivable).</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Nos fidèles passent-ils toujours après ?</summary><p>Non : ils ont leur place quand il y en a assez. Ils passent après seulement quand les places manquent.</p></details>
+      <details><summary>Qui fixe la « moyenne » ?</summary><p>Le site, d'après la participation de tous sur douze mois. L'organisateur n'a aucun seuil à choisir.</p></details>
+      <details><summary>Et pour inviter un intervenant ?</summary><p>L'organisateur l'ajoute en invité : il passe en premier, et peut décliner.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-hugo.html">Hugo s'inscrit à une sortie →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>
