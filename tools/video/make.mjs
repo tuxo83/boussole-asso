@@ -10,7 +10,7 @@
  *   PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROMIUM=/path/to/chrome node tools/video/make.mjs [--voice-only]
  * --takes N: N takes of each line instead, then pick.py keeps the one a transcription understands best.
  * --voice-only: step 1 alone (then stop Pocket TTS before filming on a small machine: both need memory).
- * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default estelle), TEMPO (default 1.0: slow down with gaps, not by stretching), FFMPEG, WORK (default /tmp/boussole-video),
+ * Env: POCKET_URL (default http://127.0.0.1:8765), VOICE (default estelle), WPM (default 145: faster lines slowed to it, by a fifth at most), TEMPO (one speed for all, instead), FFMPEG, WORK (default /tmp/boussole-video),
  *      OUT (default docs/video). */
 import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -59,8 +59,12 @@ function trimmed(pcm, rate, floor = 300) {
 }
 
 /* 1. Every line said once; its file named after its text and voice, so a changed line is said again. Kept as
- *    Pocket TTS gave it (another take can be dropped in its place); trimmed (and time-stretched by TEMPO, 1.0 by default) when read. */
-const TEMPO = Number(process.env.TEMPO || 1.0);  // slower speech comes from longer silences (gaps), not from stretching
+ *    Pocket TTS gave it (another take can be dropped in its place); trimmed, and slowed to WPM when said too fast. */
+/* Pace (as Clavarium's films, 29-11): a line said faster than WPM words a minute is slowed to it, its pitch kept,
+ * never by more than a fifth (it would blur). TEMPO, when given, forces one speed for every line instead. */
+const WPM = Number(process.env.WPM || 145);
+const TEMPO = process.env.TEMPO ? Number(process.env.TEMPO) : null;
+const tempoFor = (text, seconds) => TEMPO ?? Math.min(1, Math.max(0.8, WPM / ((text.match(/[\p{L}\p{N}']+/gu) ?? []).length / seconds * 60)));
 const textId = (text) => createHash('sha1').update(VOICE + '\n' + text).digest('hex').slice(0, 12);
 async function voice() {
     mkdirSync(WORK, { recursive: true });
@@ -74,9 +78,10 @@ async function voice() {
             writeFileSync(`${base}.wav`, Buffer.from(await r.arrayBuffer()));
         }
         const raw = readFileSync(`${base}.wav`); const rate = raw.readUInt32LE(24);
-        writeFileSync(`${base}.cut.wav`, wav(trimmed(raw.subarray(44, 44 + ((raw.length - 44) & ~1)), rate), rate));
+        const cut = trimmed(raw.subarray(44, 44 + ((raw.length - 44) & ~1)), rate);
+        writeFileSync(`${base}.cut.wav`, wav(cut, rate));
         const file = `${base}.say.wav`;
-        ffmpeg(['-i', `${base}.cut.wav`, '-af', `atempo=${TEMPO}`, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file]);
+        ffmpeg(['-i', `${base}.cut.wav`, '-af', `atempo=${tempoFor(l.text, cut.length / 2 / rate).toFixed(3)}`, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file]);
         const b = readFileSync(file);
         said.push({ ...l, file, seconds: (b.length - 44) / 2 / b.readUInt32LE(24) });
     }
