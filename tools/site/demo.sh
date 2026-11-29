@@ -22,6 +22,14 @@ KEY=$(newkey 'Mon+IA' admin)
 sql "INSERT INTO parametre (cle, valeur) VALUES ('contact_motifs', 'Devenir membre : Vous aimez le phare et voulez nous rejoindre.\nProposer une visite de groupe : École, club, comité d''entreprise.\nNous confier des archives : Photos, plans, carnets de gardien.\nAutre question : Tout le reste.') ON DUPLICATE KEY UPDATE valeur = VALUES(valeur)"
 mcp regler_site '{"nom_association":"Les Amis du Phare","slogan":"Éclairer, rassembler, transmettre","pied_de_page":"Les Amis du Phare · Association loi 1901","lien_adhesion":"https://www.helloasso.com/associations/exemple"}'
 
+# The association's logo (invented, tools/site/logo-demo.png) and colours: the app's look is set on screen, not in the code
+LOGO=$(curl -s -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+        -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ajouter_image\",\"arguments\":{\"base64\":\"$(base64 -w0 "$(dirname "$0")/logo-demo.png")\"}}}" "$U/mcp" \
+    | grep -o 'img-[a-f0-9]\{24\}\.\(webp\|png\|jpg\)' | head -1)
+LOGO=${LOGO:+uploads/$LOGO}
+[ -n "$LOGO" ] || echo "demo: logo refused" >&2
+mcp regler_site "{\"logo\":\"$LOGO\",\"couleur_principale\":\"#0f5c6e\",\"couleur_accent\":\"#c8402f\"}"
+
 # The admin is a person too, up to date; and an old member, gone for more than two years (data to erase, with approval)
 mcp modifier_membre '{"email":"admin@example.org","prenom":"Hélène","nom":"Marin"}'
 mcp marquer_cotisation "{\"email\":\"admin@example.org\",\"moyen\":\"virement\",\"paye_le\":\"$(jour '-60 days')\"}"
