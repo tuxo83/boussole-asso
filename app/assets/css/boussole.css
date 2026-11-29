@@ -286,7 +286,7 @@ main h1 { margin-top: 1rem; }
 .bouton { white-space: nowrap; }
 /* A long label wraps on a narrow screen rather than overflowing it */
 .bouton { max-width: 100%; }
-@media (max-width: 30rem) { .bouton { white-space: normal; text-align: center; padding-top: .45rem; padding-bottom: .45rem; } }
+@media (max-width: 30rem) { .bouton { white-space: normal; text-align: center; padding-top: .45rem; padding-bottom: .45rem; min-width: min(100%, max-content); } }
 .sous-pages h2 { font-size: 1.2rem; }
 .pied-grille { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
 .pied-nom { font-weight: 700; color: var(--texte); margin: 0 0 .25rem; }

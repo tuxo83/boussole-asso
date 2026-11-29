@@ -151,7 +151,15 @@ sql "INSERT INTO inscription (evenement_id, membre_id, statut, echeance) SELECT 
 fichier restauration-de-la-lanterne "Devis charpente.pdf"
 fichier restauration-de-la-lanterne "Photos de la rambarde.pdf"
 sql "UPDATE journal j JOIN espace s ON s.id = j.espace_id SET j.membre_id = (SELECT id FROM membre WHERE email = 'bernard@example.org'), j.via = 'web', j.le = NOW() - INTERVAL 40 DAY WHERE s.slug = 'restauration-de-la-lanterne' AND j.action LIKE 'Fichier déposé%'"
-sql "UPDATE journal j JOIN espace s ON s.id = j.espace_id SET j.le = NOW() - INTERVAL 60 DAY WHERE s.slug = 'restauration-de-la-lanterne' AND j.action = 'Espace créé'"
+# A believable history for the lantern project: created two months ago, Bernard's files, then Marc named n°1 this week
+# (the demo is filled by its API key, so every line would otherwise say « via IA » at the same minute)
+L="UPDATE journal j JOIN espace s ON s.id = j.espace_id SET"; W="WHERE s.slug = 'restauration-de-la-lanterne' AND"
+sql "$L j.le = DATE(NOW() - INTERVAL 60 DAY) + INTERVAL 9*60+12 MINUTE, j.via = 'web' $W j.action = 'Espace créé'"
+sql "$L j.le = DATE(NOW() - INTERVAL 40 DAY) + INTERVAL 18*60+40 MINUTE $W j.action = 'Fichier déposé : Devis charpente.pdf'"
+sql "$L j.le = DATE(NOW() - INTERVAL 40 DAY) + INTERVAL 18*60+43 MINUTE $W j.action = 'Fichier déposé : Photos de la rambarde.pdf'"
+sql "$L j.le = DATE(NOW() - INTERVAL 3 DAY) + INTERVAL 20*60+15 MINUTE, j.via = 'web' $W j.action LIKE 'Équipe : %'"
+sql "$L j.le = DATE(NOW() - INTERVAL 3 DAY) + INTERVAL 20*60+17 MINUTE, j.via = 'web' $W j.action = 'Météo automatique activée'"
+sql "$L j.le = DATE(NOW() - INTERVAL 1 DAY) + INTERVAL 10*60+5 MINUTE $W j.action LIKE 'Date clé ajoutée%'"
 sql "UPDATE fichier f JOIN espace s ON s.id = f.espace_id SET f.depose_par = (SELECT id FROM membre WHERE email = 'bernard@example.org'), f.depose_le = NOW() - INTERVAL 40 DAY WHERE s.slug = 'restauration-de-la-lanterne'"
 php "$ROOT/app/bin/cli.php" cron >/dev/null
 
