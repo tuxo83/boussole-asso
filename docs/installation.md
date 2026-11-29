@@ -54,7 +54,7 @@ Seule la branche `main` est déployée : ce qui y arrive a été validé.
 | Vérification | une fois par jour, par les tâches planifiées ou à l'ouverture de la page ; bouton « Vérifier maintenant » |
 | Manuelle (par défaut) | un e-mail aux administrateurs à chaque nouvelle version, puis le bouton « Mettre à jour » |
 | Automatique | installée dans la journée par les tâches planifiées ; un e-mail dit le résultat ; un échec n'est pas réessayé |
-| Canal stable (par défaut) | les versions publiées sur GitHub (`boussole-vX.Y.Z.zip`), empreinte SHA-256 vérifiée comme par l'installateur |
+| Canal stable (par défaut) | les versions publiées sur GitHub (`boussole-vX.Y.Z.zip`), empreinte SHA-256 vérifiée comme par l'installateur. Une version est publiée toute seule à chaque arrivée sur `main` (v0.1.0, v0.1.1…) |
 | Canaux pré-version, développement | l'archive des branches `preprod`, `dev` par HTTPS, sans empreinte publiée : pour les essais |
 
 - Jamais touchés : `config/` (configuration), `uploads/`, `stockage/` (sauf leurs `.htaccess`).
