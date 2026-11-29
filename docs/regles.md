@@ -1,6 +1,6 @@
 # Règles
 
-Quelques règles générales, valables pour toute installation. Le détail vit dans le code et les tests ; [decisions.md](decisions.md) explique les choix de conception, [personas.md](personas.md) dit qui relit quoi.
+Quelques règles générales, valables pour toute installation. Le détail vit dans le code et les tests ; [decisions.md](decisions.md) explique les choix de conception, [personas/](../personas/README.md) dit qui relit quoi.
 
 ## Qui peut faire quoi, et par quel moyen
 
@@ -29,6 +29,6 @@ Règles :
 
 ## Le site du projet (`docs/`)
 - Des fichiers simples, servis tels quels : pas de construction. Bleu pour ce que fait Boussole, terracotta pour les cas d'usage.
-- Un cas d'usage = un personnage du [panel](personas.md) et une page : Comment, Limites, Questions.
+- Un cas d'usage = un personnage du [panel](../personas/README.md) et une page : Comment, Limites, Questions.
 - Une ligne par idée, sans explication. On écrit ce qui existe, pas ce qui viendra.
 - Les captures viennent de la démo inventée « Les Amis du Phare » : aucun vrai nom, aucune vraie association.

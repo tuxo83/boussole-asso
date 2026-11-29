@@ -35,7 +35,7 @@ Lire d'abord [docs/regles.md](docs/regles.md). Puis :
 
     git config core.hooksPath .githooks
 
-Chaque changement passe par branche → dev → preprod → main. Ce qui se voit est relu par le [panel de personas](docs/personas.md).
+Chaque changement passe par branche → dev → preprod → main. Ce qui se voit est relu par le [panel de personas](personas/README.md).
 
 ## Licence
 
