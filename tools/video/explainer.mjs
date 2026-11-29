@@ -31,7 +31,7 @@ export const lines = [
     { cue: 'members', gap: 1.2, text: "Côté membres, rien à apprendre." },
     { cue: 'members/1', gap: 0.5, text: "Monique, soixante-quatorze ans, se connecte par un lien reçu par e-mail." },
     { cue: 'members/1', gap: 0.6, text: "Le mot de passe ? Facultatif." },
-    { cue: 'members/2', gap: 0.5, text: "Léa, elle, choisit de se connecter avec son empreinte." },
+    { cue: 'members/2', gap: 0.5, text: "Léa, elle, ajoute son empreinte, pour plus de sécurité." },
     { cue: 'members/3', gap: 0.5, text: "Hugo s'inscrit à la visite du phare, en un clic." },
     { cue: 'members/3', gap: 0.35, text: "Un clic encore, et la date est dans son agenda." },
     { cue: 'members/4', gap: 0.5, text: "Places limitées ? Vous pouvez éviter la course aux inscriptions." },
