@@ -231,6 +231,23 @@ function api_moi(): array
     return ['email' => $m['email'], 'prenom' => $m['prenom'], 'nom' => $m['nom'], 'droits' => member_rights($m['id']), 'portee_cle' => api_portee()];
 }
 
+// Installed version and update settings: administrators only, as in the administration (Paramètres, Mises à jour)
+function api_version(): array
+{
+    if (!is_admin(current_member())) {
+        throw new ApiErreur('Version du site : administrateurs seulement', 403);
+    }
+    $derniere = (string) setting('maj_derniere', '');
+    return boussole_version() + [
+        'deploiement' => is_file(BOUSSOLE_ROOT . '/config/VERSION.txt') ? 'serveur (install.sh) : mis à jour par le serveur' : (maj_version_installee() !== null ? 'installateur ou mise à jour depuis le site' : 'FTP ou git (version inconnue)'),
+        'canal' => maj_canal(),
+        'mode' => setting('maj_mode', 'manuel') === 'auto' ? 'automatique' : 'manuel',
+        'derniere_connue' => maj_valide($derniere) ? maj_libelle($derniere) : null,
+        'verifiee_le' => (int) setting('maj_verifiee_le', '0') > 0 ? date('c', (int) setting('maj_verifiee_le', '0')) : null,
+        'mise_a_jour_disponible' => maj_disponible() !== null ? maj_libelle(maj_disponible()) : null,
+    ];
+}
+
 function api_espace_resume(array $e): array
 {
     return ['slug' => $e['slug'], 'type' => $e['type'], 'titre' => $e['titre'], 'meteo' => $e['meteo'], 'meteo_auto' => !empty($e['meteo_auto']), 'visibilite' => $e['visibilite'], 'archive' => (bool) $e['archive'], 'alertes' => espace_alertes($e)];
