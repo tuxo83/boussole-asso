@@ -17,7 +17,7 @@ $actuelle = cotisation_periode();
 
 <?php if ($import): ?>
 <div class="alerte alerte-succes" role="status">
-  <p><strong>Import HelloAsso :</strong> <?= (int) $import['marques'] ?> cotisation(s) enregistrée(s), <?= (int) $import['deja'] ?> déjà à jour<?= !empty($import['crees']) ? ', ' . (int) $import['crees'] . ' nouvelle(s) adhésion(s) en attente de validation' : '' ?><?= !empty($import['doublons']) ? ', ' . (int) $import['doublons'] . ' paiement(s) en double à vérifier' : '' ?>.</p>
+  <p><strong>Import HelloAsso :</strong> <?= pluriel((int) $import['marques'], 'cotisation enregistrée', 'cotisations enregistrées') ?>, <?= (int) $import['deja'] ?> déjà à jour<?= !empty($import['crees']) ? ', ' . pluriel((int) $import['crees'], 'nouvelle adhésion', 'nouvelles adhésions') . ' en attente de validation' : '' ?><?= !empty($import['doublons']) ? ', ' . pluriel((int) $import['doublons'], 'paiement') . ' en double à vérifier' : '' ?>.</p>
   <?php if ($import['inconnus']): ?><p>Lignes illisibles (date manquante) : <?= e(implode(', ', $import['inconnus'])) ?></p><?php endif ?>
 </div>
 <?php endif ?>
@@ -34,20 +34,20 @@ $actuelle = cotisation_periode();
   </article>
   <article class="carte">
     <h3>Relancer</h3>
-    <p class="petit"><?= $total - $a_jour ?> membre(s) pas encore à jour. Relance automatique : <?= (int) setting('cotisation_relance_jours', '30') > 0 ? (int) setting('cotisation_relance_jours', '30') . ' jours après le début de la période' : 'désactivée' ?>.</p>
+    <p class="petit"><?= pluriel($total - $a_jour, 'membre') ?> pas encore à jour. Relance automatique : <?= (int) setting('cotisation_relance_jours', '30') > 0 ? (int) setting('cotisation_relance_jours', '30') . ' jours après le début de la période' : 'désactivée' ?>.</p>
     <form method="post" action="<?= e(url('/cotisations/relancer')) ?>"><?= csrf_field() ?><input type="hidden" name="periode" value="<?= $periode ?>">
-      <button type="submit" class="bouton bouton-secondaire" data-confirmer="Envoyer un e-mail de relance aux <?= $total - $a_jour ?> membre(s) pas à jour ?"<?= $a_jour === $total ? ' disabled' : '' ?>>Relancer par e-mail</button></form>
+      <button type="submit" class="bouton bouton-secondaire" data-confirmer="Envoyer un e-mail de relance <?= $total - $a_jour > 1 ? 'aux ' . pluriel($total - $a_jour, 'membre') : 'au membre' ?> pas à jour ?"<?= $a_jour === $total ? ' disabled' : '' ?>>Relancer par e-mail</button></form>
     <p><a href="<?= e(url('/cotisations/export?periode=' . $periode)) ?>">Exporter qui a cotisé (CSV)</a></p>
   </article>
   <article class="carte">
     <h3>Données à effacer</h3>
     <p><?= c_meteo(cotisation_meteo_effacement($effacer)) ?></p>
-    <p class="petit"><?= $effacer ? count($effacer) . ' personne(s) sans cotisation depuis plus de ' . (int) setting('cotisation_conservation_ans', '2') . ' ans.' : 'Rien à effacer.' ?></p>
+    <p class="petit"><?= $effacer ? pluriel(count($effacer), 'personne') . ' sans cotisation depuis plus de ' . (int) setting('cotisation_conservation_ans', '2') . ' ans.' : 'Rien à effacer.' ?></p>
     <?php if ($effacer): ?><p><a class="bouton bouton-secondaire" href="#effacement">Voir et valider</a></p><?php endif ?>
   </article>
 </div>
 
-<?php if ($nb_attente): ?><p class="alerte alerte-info"><?= $nb_attente ?> adhésion(s) payée(s) en attente de validation : <a href="<?= e(url('/admin/membres')) ?>">Membres › En attente</a>.</p><?php endif ?>
+<?php if ($nb_attente): ?><p class="alerte alerte-info"><?= pluriel((int) $nb_attente, 'adhésion payée', 'adhésions payées') ?> en attente de validation : <a href="<?= e(url('/admin/membres')) ?>">Membres › En attente</a>.</p><?php endif ?>
 <?php if ($doublons): ?>
 <section class="statut-inscription statut-a-regler">
   <h2>Paiements en double à vérifier (<?= count($doublons) ?>)</h2>

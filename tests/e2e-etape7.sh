@@ -20,8 +20,8 @@ check "date future refusée" "$(sql "SELECT COUNT(*) FROM cotisation WHERE membr
 check "aucun montant ni donnée bancaire en base" "$(sql "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'cotisation' AND column_name REGEXP 'montant|iban|banque|numero'")" "0"
 
 # Relance automatique (cron) : une seule fois par période
-check "cron : relance des 6 retardataires" "$(php "$ROOT/app/bin/cli.php" cron | grep cotisation)" "cron : 6 relance(s) de cotisation"
-check "cron relancé : personne n'est relancé deux fois" "$(php "$ROOT/app/bin/cli.php" cron | grep cotisation)" "cron : 0 relance(s) de cotisation"
+check "cron : relance des 6 retardataires" "$(php "$ROOT/app/bin/cli.php" cron | grep cotisation)" "cron : 6 relances de cotisation"
+check "cron relancé : personne n'est relancé deux fois" "$(php "$ROOT/app/bin/cli.php" cron | grep cotisation)" "cron : 0 relance de cotisation"
 check "alice (à jour) n'a pas reçu de relance" "$(grep -B1 'Subject: Cotisation' "$MAIL" | grep -c 'To: alice@')" "0"
 post "$U/cotisations" "$U/cotisations/relancer" -d "periode=$P" >/dev/null
 check "relance manuelle : 6 e-mails de plus" "$(grep -c 'Subject: Cotisation' "$MAIL")" "12"
@@ -32,7 +32,7 @@ c "$U/cotisations" >/dev/null; T=$(tok)
 c -F "_csrf=$T" -F "periode=$P" -F "fichier=@$W/helloasso.csv;type=text/csv" "$U/cotisations/import" >/dev/null
 check "import : bruno payé par HelloAsso le 05/10" "$(sql "SELECT CONCAT(moyen, ' ', paye_le) FROM cotisation WHERE membre_id = $(id bruno)")" "helloasso $P-10-05"
 check "import : alice déjà à jour, chèque conservé" "$(sql "SELECT moyen FROM cotisation WHERE membre_id = $(id alice)")" "cheque"
-check "import : bilan (1 enregistrée, 1 nouvelle adhésion, 1 doublon)" "$(c "$U/cotisations" >/dev/null; grep -o '1 cotisation(s) enregistrée(s), 0 déjà à jour, 1 nouvelle(s) adhésion(s) en attente de validation, 1 paiement(s) en double à vérifier' "$B" | head -1)" "1 cotisation(s) enregistrée(s), 0 déjà à jour, 1 nouvelle(s) adhésion(s) en attente de validation, 1 paiement(s) en double à vérifier"
+check "import : bilan (1 enregistrée, 1 nouvelle adhésion, 1 doublon)" "$(c "$U/cotisations" >/dev/null; grep -o '1 cotisation enregistrée, 0 déjà à jour, 1 nouvelle adhésion en attente de validation, 1 paiement en double à vérifier' "$B" | head -1)" "1 cotisation enregistrée, 0 déjà à jour, 1 nouvelle adhésion en attente de validation, 1 paiement en double à vérifier"
 check "import : inconnu → compte en attente, sans accès, cotisation notée" "$(sql "SELECT CONCAT(actif, ' ', en_attente) FROM membre WHERE email = 'inconnu@example.org'") $(sql "SELECT COUNT(*) FROM cotisation c JOIN membre m ON m.id = c.membre_id WHERE m.email = 'inconnu@example.org'")" "0 1 1"
 check "doublon alice signalé, rien d'écrasé" "$(grep -c 'Paiements en double à vérifier' "$B") $(sql "SELECT moyen FROM cotisation WHERE membre_id = $(id alice)")" "1 cheque"
 post "$U/cotisations" "$U/cotisations/doublon" -d "membre_id=$(id alice)&periode=$P&paye_le=$P-10-07" >/dev/null

@@ -12,19 +12,19 @@ function taches_planifiees(): array
     try {
         setting_set('taches_derniere', (string) time());
         return [
-            evenements_cloturer_echus() . ' événement(s) clôturé(s)',
-            cotisations_relances_auto() . ' relance(s) de cotisation',
-            rappels_envoyer() . ' rappel(s) envoyé(s)',
-            helloasso_synchroniser() . ' mise(s) à jour HelloAsso',
-            evenements_regler_tous() . ' événement(s) à règlement vérifié(s)',
-            evenements_rappels_echeance() . " rappel(s) d'échéance",
-            journal_purger() . ' ligne(s) de journal effacée(s)',
-            messages_contact_purger() . ' message(s) de contact effacé(s)',
-            espaces_meteo_auto_actualiser() . ' météo(s) automatique(s) changée(s)',
-            evenements_publier_passes() . ' événement(s) passé(s) devenu(s) public(s)',
-            appareils_nettoyer() . ' appareil(s) expiré(s) oublié(s)',
+            pluriel(evenements_cloturer_echus(), 'événement clôturé', 'événements clôturés'),
+            pluriel(cotisations_relances_auto(), 'relance de cotisation', 'relances de cotisation'),
+            pluriel(rappels_envoyer(), 'rappel envoyé', 'rappels envoyés'),
+            pluriel(helloasso_synchroniser(), 'mise à jour HelloAsso', 'mises à jour HelloAsso'),
+            pluriel(evenements_regler_tous(), 'événement à règlement vérifié', 'événements à règlement vérifiés'),
+            pluriel(evenements_rappels_echeance(), "rappel d'échéance", "rappels d'échéance"),
+            pluriel(journal_purger(), 'ligne de journal effacée', 'lignes de journal effacées'),
+            pluriel(messages_contact_purger(), 'message de contact effacé', 'messages de contact effacés'),
+            pluriel(espaces_meteo_auto_actualiser(), 'météo automatique changée', 'météos automatiques changées'),
+            pluriel(evenements_publier_passes(), 'événement passé devenu public', 'événements passés devenus publics'),
+            pluriel(appareils_nettoyer(), 'appareil expiré oublié', 'appareils expirés oubliés'),
             // Last: it may replace the code of the site
-            maj_taches() . ' mise(s) à jour de Boussole installée(s)',
+            pluriel(maj_taches(), 'mise à jour de Boussole installée', 'mises à jour de Boussole installées'),
         ];
     } finally {
         db_value("SELECT RELEASE_LOCK('boussole_taches')");

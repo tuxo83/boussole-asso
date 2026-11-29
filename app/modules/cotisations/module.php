@@ -48,8 +48,8 @@ return [
             foreach ($liste as $member) {
                 cotisation_relancer($member, $periode);
             }
-            journal(null, $par, 'Relance des cotisations ' . cotisation_periode_libelle($periode) . ' : ' . count($liste) . ' e-mail(s)');
-            flash('succes', count($liste) . ' relance(s) envoyée(s).');
+            journal(null, $par, 'Relance des cotisations ' . cotisation_periode_libelle($periode) . ' : ' . pluriel(count($liste), 'e-mail'));
+            flash('succes', pluriel(count($liste), 'relance envoyée', 'relances envoyées') . '.');
             redirect('/cotisations?periode=' . $periode);
         }],
         ['POST', '/cotisations/import', function () {
@@ -93,7 +93,7 @@ return [
                     $n++;
                 }
             }
-            flash('succes', "$n membre(s) effacé(s).");
+            flash('succes', pluriel($n, 'membre effacé', 'membres effacés') . '.');
             redirect('/cotisations');
         }],
         ['POST', '/cotisations/helloasso', function () {
@@ -124,7 +124,7 @@ return [
             require_right('cotisations');
             $n = helloasso_synchroniser(true);
             $erreur = (string) setting('helloasso_erreur', '');
-            $erreur !== '' ? flash('erreur', $erreur) : flash('succes', "HelloAsso lu : $n mise(s) à jour.");
+            $erreur !== '' ? flash('erreur', $erreur) : flash('succes', 'HelloAsso lu : ' . pluriel($n, 'mise à jour', 'mises à jour') . '.');
             redirect('/cotisations#helloasso');
         }],
         // Adresse à donner à HelloAsso (« Mon compte > Intégrations et API ») : un paiement déclenche une lecture immédiate
