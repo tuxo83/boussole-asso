@@ -38,7 +38,7 @@ async function shot(ctxOpts, admin, path, name, { full = false, orga = false, cl
         // boxes are relative to the viewport: add the scroll (a click may have scrolled the page)
         const a = await (clip[2] === 'dernier' ? page.getByText(clip[0]).last() : page.getByText(clip[0]).first()).boundingBox(), z = await page.getByText(clip[1]).last().boundingBox();
         const sy = await page.evaluate(() => window.scrollY);
-        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y + sy - 16), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 + (clip[3] || 0) } });
+        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y + sy - 16 - (clip[4] || 0)), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 + (clip[3] || 0) + (clip[4] || 0) } });
     } else await page.screenshot({ path: file, fullPage: full });
     await ctx.close();
     console.log(file);
@@ -70,9 +70,9 @@ await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (
 // Login by e-mail: the « type the code » screen, after asking for a link
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // The use-case pages (lot 2)
-await shot(phone, true, '/cotisations', 'cotisations-saison-telephone', { before: async (p) => { await p.locator('summary:has-text("Réglages des cotisations")').click(); await p.selectOption('select[name=cotisation_mois_debut]', '9'); }, clip: ['Réglages des cotisations', 'jour de cotisation', 'premier', -10] });
+await shot(phone, true, '/cotisations', 'cotisations-saison-telephone', { before: async (p) => { await p.locator('summary:has-text("Réglages des cotisations")').click(); await p.selectOption('select[name=cotisation_mois_debut]', '9'); }, clip: ['Réglages des cotisations', 'jour de cotisation', 'premier', -10, -6] });
 await shot(phone, true, '/espace/comite-directeur', 'comite-fichiers-telephone', { orga: true, clip: ['Dates clés', 'Compte rendu AG 2025.pdf', 'dernier', 70] });
-await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-attente-telephone', { click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Randonnée du sentier des douaniers', 'Je ne suis plus intéressé'] });
+await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-attente-telephone', { clip: ['Randonnée du sentier des douaniers', 'Je ne suis plus intéressé'] });
 await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place-a-payer-telephone', { clip: ['Soirée théâtre', 'Je ne viens pas'] });
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });

@@ -852,7 +852,7 @@ details.crayon-flottant > .crayon-bouton { padding: 0; }
   main { padding: 0 !important; }
   body { font-size: 11pt; }
 }
-@media (max-width: 40rem) { .onglets button { padding: 0 .6rem; } .chiffres-gestion strong { font-size: 1.35rem; } }
+@media (max-width: 40rem) { .onglets { flex-wrap: wrap; } .onglets button { padding: 0 .6rem; } .chiffres-gestion strong { font-size: 1.35rem; } }
 
 /* Page Espaces : vue d'ensemble météo, filtre, mes espaces en cartes, les autres en lignes */
 .titre-avec-action { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1.5rem; }

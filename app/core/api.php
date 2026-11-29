@@ -409,7 +409,7 @@ function api_date_cle_ajouter(string $slug, string $date, string $libelle): arra
         throw new ApiErreur('Date (AAAA-MM-JJ) et libellé obligatoires');
     }
     db_query('INSERT INTO jalon (espace_id, date_jalon, libelle) VALUES (?, ?, ?)', [$espace['id'], $date, $libelle]);
-    journal($espace['id'], $member, "Date clé ajoutée : $libelle ($date)");
+    journal($espace['id'], $member, "Date clé ajoutée : $libelle (" . date('d/m/Y', strtotime($date)) . ')');
     return api_espace($slug);
 }
 
