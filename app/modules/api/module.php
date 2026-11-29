@@ -16,6 +16,7 @@ final class McpOutilInconnu extends RuntimeException
 const MCP_ANNOTATIONS = [
     // nom => [titre, nature, idempotent, hors du site]
     'moi' => ['Qui suis-je', 'lecture', true, false],
+    'version_site' => ['Version du site', 'lecture', true, false],
     'ma_cotisation' => ['Ma cotisation', 'lecture', true, false],
     'lister_espaces' => ['Lister les espaces', 'lecture', true, false],
     'lire_espace' => ['Lire un espace', 'lecture', true, false],
@@ -102,6 +103,7 @@ function mcp_outils(): array
     $objet = fn(array $props, array $requis = []) => ['type' => 'object', 'properties' => (object) $props, 'required' => $requis];
     $outils = [
         ['name' => 'moi', 'description' => 'Qui suis-je : membre de la clé, ses droits, la portée de la clé.', 'inputSchema' => $objet([])],
+        ['name' => 'version_site', 'description' => 'Version de Boussole installée, mode de déploiement, canal et mode des mises à jour, dernière version connue (administrateurs).', 'inputSchema' => $objet([])],
         ['name' => 'lister_espaces', 'description' => 'Espaces visibles (comités, commissions, projets, événements), avec météo et alertes.', 'inputSchema' => $objet([])],
         ['name' => 'lire_espace', 'description' => "Détail d'un espace : équipe, dates clés, fichiers.", 'inputSchema' => $objet(['slug' => $texte("Identifiant de l'espace")], ['slug'])],
         ['name' => 'modifier_espace', 'description' => "Changer la météo (soleil, eclaircie, pluie, orage) ou la description d'un espace, l'archiver (true) / le désarchiver (false), ou passer sa météo en automatique.",
@@ -177,6 +179,7 @@ function mcp_appeler(string $name, array $a): array
 {
     return match ($name) {
         'moi' => api_moi(),
+        'version_site' => api_version(),
         'lister_espaces' => api_espaces(),
         'lire_espace' => api_espace((string) ($a['slug'] ?? '')),
         'modifier_espace' => api_espace_modifier((string) ($a['slug'] ?? ''), $a),
@@ -238,7 +241,7 @@ function mcp_repondre(): void
             $reply(['result' => [
                 'protocolVersion' => $version,
                 'capabilities' => ['tools' => (object) []],
-                'serverInfo' => ['name' => 'boussole', 'version' => BOUSSOLE_VERSION],
+                'serverInfo' => ['name' => 'boussole', 'version' => boussole_version()['version']],
                 'instructions' => 'Outils pour ' . setting('nom_association', 'cette association') . ' : espaces, dates clés, pages du site, événements et inscriptions, cotisations. Les droits sont ceux du membre propriétaire de la clé.',
             ]]);
             return;
