@@ -181,7 +181,7 @@ $rubriques = array_filter([
     <?php foreach ($fichiers as $fichier): ?>
     <?php $apercu = fichier_apercu($fichier); ?>
     <li><a href="<?= e(url('/fichier/' . (int) $fichier['id'])) ?>" data-fichier="<?= e($apercu ?? '') ?>" data-apercu-url="<?= $apercu ? e(url('/fichier/' . (int) $fichier['id']) . '?apercu=1') : '' ?>" data-detail="<?= e(taille_lisible((int) $fichier['taille'])) ?>"><?= e($fichier['nom']) ?></a>
-      <span class="discret">· <?= e(taille_lisible((int) $fichier['taille'])) ?> · <?= e(date('d/m/Y', strtotime($fichier['depose_le']))) ?></span>
+      <span class="discret"><?= e(taille_lisible((int) $fichier['taille'])) ?> · <?= e(date('d/m/Y', strtotime($fichier['depose_le']))) ?></span>
       <?php if ($peut_gerer): ?>
       <form method="post" action="<?= e(url('/fichier/' . (int) $fichier['id'] . '/supprimer')) ?>" class="en-ligne"><?= csrf_field() ?><button type="submit" class="lien-bouton" data-confirmer="Supprimer le fichier <?= e($fichier['nom']) ?> ?" aria-label="Supprimer <?= e($fichier['nom']) ?>">supprimer</button></form>
       <?php endif ?>

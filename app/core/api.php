@@ -358,7 +358,7 @@ function api_equipe_ajouter(string $slug, string $email, string $niveau, string 
         throw new ApiErreur($personne === null ? 'Aucun membre actif avec cet e-mail' : 'Niveau : ' . implode(', ', array_keys(ESPACE_NIVEAUX)), $personne === null ? 404 : 400);
     }
     db_query('REPLACE INTO espace_membre (espace_id, membre_id, niveau, libelle) VALUES (?, ?, ?, ?)', [$espace['id'], $personne['id'], $niveau, mb_substr(trim($libelle), 0, 100)]);
-    journal($espace['id'], $member, 'Équipe : ' . membre_nom($personne) . ' (' . ESPACE_NIVEAUX[$niveau] . ')');
+    journal($espace['id'], $member, 'Équipe : ' . membre_nom($personne) . ', ' . ESPACE_NIVEAUX[$niveau]);
     return api_espace($slug);
 }
 

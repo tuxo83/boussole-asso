@@ -70,12 +70,13 @@ await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (
 // Login by e-mail: the « type the code » screen, after asking for a link
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // The use-case pages (lot 2)
-await shot(phone, true, '/cotisations', 'cotisations-saison-telephone', { before: async (p) => { await p.locator('summary:has-text("Réglages des cotisations")').click(); await p.selectOption('select[name=cotisation_mois_debut]', '9'); }, clip: ['Réglages des cotisations', "demande d'être à jour de cotisation"] });
-await shot(phone, true, '/espace/comite-directeur', 'comite-fichiers-telephone', { orga: true, clip: ['Dates clés', 'Compte rendu AG 2025.pdf', 'dernier'] });
+await shot(phone, true, '/cotisations', 'cotisations-saison-telephone', { before: async (p) => { await p.locator('summary:has-text("Réglages des cotisations")').click(); await p.selectOption('select[name=cotisation_mois_debut]', '9'); }, clip: ['Réglages des cotisations', 'jour de cotisation', 'premier', -10] });
+await shot(phone, true, '/espace/comite-directeur', 'comite-fichiers-telephone', { orga: true, clip: ['Dates clés', 'Compte rendu AG 2025.pdf', 'dernier', 70] });
 await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-attente-telephone', { click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Randonnée du sentier des douaniers', 'Je ne suis plus intéressé'] });
 await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place-a-payer-telephone', { clip: ['Soirée théâtre', 'Je ne viens pas'] });
-await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé'] });
+await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
+await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Adhérer ou renouveler'] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });
