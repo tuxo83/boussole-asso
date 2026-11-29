@@ -128,6 +128,31 @@ for d in "1|email|Application · Android|40|1" "2|mdp|Windows · Firefox|120|6";
                 NOW() - INTERVAL $depuis DAY, NOW() - INTERVAL $utilise DAY, NOW() + INTERVAL 89 DAY
          FROM membre WHERE email = 'admin@example.org'"
 done
+# The use-case pages: a committee's files, a hike with a waiting list, a paid show, a project taken over
+# (side effect: the lantern project then has files, so its « Aucun fichier » point disappears)
+# A small PDF with a realistic size (about 60 kB; one command-line argument is limited to 128 kB): a real header, then filler in a comment
+PDF=$( { printf '%%PDF-1.4\n1 0 obj<<>>endobj\n%%'; head -c 45000 /dev/urandom | base64 -w0; printf '\ntrailer<<>>\n%%%%EOF\n'; } | base64 -w0)
+fichier() { mcp ajouter_fichier "{\"slug\":\"$1\",\"nom\":\"$2\",\"base64\":\"$PDF\"}"; }
+mcp ajouter_date_cle "{\"slug\":\"comite-directeur\",\"date\":\"$(jour '+6 days')\",\"libelle\":\"Envoi de la convocation\"}"
+fichier comite-directeur "Compte rendu AG 2025.pdf"
+fichier comite-directeur "Compte rendu du comité de novembre.pdf"
+fichier comite-directeur "Convocation AG 2026.pdf"
+sql "UPDATE fichier f JOIN espace s ON s.id = f.espace_id SET f.depose_le = CASE f.nom WHEN 'Compte rendu AG 2025.pdf' THEN NOW() - INTERVAL 330 DAY WHEN 'Compte rendu du comité de novembre.pdf' THEN NOW() - INTERVAL 12 DAY ELSE NOW() - INTERVAL 1 DAY END WHERE s.slug = 'comite-directeur'"
+mcp creer_espace '{"type":"evenement","titre":"Randonnée du sentier des douaniers","visibilite":"adherents","parent":"commission-patrimoine","description":"12 km le long de la côte, pique-nique tiré du sac."}'
+mcp regler_evenement "{\"slug\":\"randonnee-du-sentier-des-douaniers\",\"debut\":\"$(jour '+45 days') 09:00\",\"lieu\":\"Pointe de Kerbrume\",\"mode\":\"auto\",\"places\":4,\"cloture\":\"$(jour '+40 days') 20:00\"}"
+sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.etat = 'attribuee', e.cloture = NULL WHERE s.slug = 'randonnee-du-sentier-des-douaniers'"
+for e in paul jeanne louis claire; do sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'retenu' FROM espace s, membre m WHERE s.slug = 'randonnee-du-sentier-des-douaniers' AND m.email = '$e@example.org'"; done
+# shellcheck disable=SC2086  # split on purpose
+for r in "monique 1" "admin 2"; do set -- $r; sql "INSERT INTO inscription (evenement_id, membre_id, statut, rang) SELECT s.id, m.id, 'attente', $2 FROM espace s, membre m WHERE s.slug = 'randonnee-du-sentier-des-douaniers' AND m.email = '$1@example.org'"; done
+mcp creer_espace '{"type":"evenement","titre":"Soirée théâtre : Les Gardiens de la nuit","visibilite":"adherents","parent":"commission-patrimoine","description":"Une pièce jouée par les membres, au pied du phare."}'
+mcp regler_evenement "{\"slug\":\"soiree-theatre-les-gardiens-de-la-nuit\",\"debut\":\"$(jour '+50 days') 20:30\",\"lieu\":\"Salle des fêtes du Moulin\",\"mode\":\"auto\",\"places\":40,\"cloture\":\"$(jour '+40 days') 20:00\",\"reglement\":\"paiement\",\"lien_paiement\":\"https://www.helloasso.com/associations/exemple/evenements/soiree-theatre\",\"delai_jours\":5}"
+sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.etat = 'attribuee', e.cloture = NULL WHERE s.slug = 'soiree-theatre-les-gardiens-de-la-nuit'"
+sql "INSERT INTO inscription (evenement_id, membre_id, statut, echeance) SELECT s.id, m.id, 'retenu', NOW() + INTERVAL 3 DAY + INTERVAL 2 HOUR FROM espace s, membre m WHERE s.slug = 'soiree-theatre-les-gardiens-de-la-nuit' AND m.email = 'admin@example.org'"
+fichier restauration-de-la-lanterne "Devis charpente.pdf"
+fichier restauration-de-la-lanterne "Photos de la rambarde.pdf"
+sql "UPDATE journal j JOIN espace s ON s.id = j.espace_id SET j.membre_id = (SELECT id FROM membre WHERE email = 'bernard@example.org'), j.via = 'web', j.le = NOW() - INTERVAL 40 DAY WHERE s.slug = 'restauration-de-la-lanterne' AND j.action LIKE 'Fichier déposé%'"
+sql "UPDATE journal j JOIN espace s ON s.id = j.espace_id SET j.le = NOW() - INTERVAL 60 DAY WHERE s.slug = 'restauration-de-la-lanterne' AND j.action = 'Espace créé'"
+sql "UPDATE fichier f JOIN espace s ON s.id = f.espace_id SET f.depose_par = (SELECT id FROM membre WHERE email = 'bernard@example.org'), f.depose_le = NOW() - INTERVAL 40 DAY WHERE s.slug = 'restauration-de-la-lanterne'"
 php "$ROOT/app/bin/cli.php" cron >/dev/null
 
 echo "demo: ready on $U (admin cookies in $W/cookies-admin)"

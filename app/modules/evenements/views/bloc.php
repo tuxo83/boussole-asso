@@ -28,7 +28,7 @@ $bouton_payer = $paiement && $ev['lien_paiement'] ? '<a class="bouton bouton-pri
   <ul class="infos">
     <li><?= c_icone('calendrier') ?><?= e(evenement_horaire($ev)) ?></li>
     <?php if ($ev['lieu'] !== ''): ?><li><?= c_icone('lieu') ?><span><?= e($ev['lieu']) ?> <a class="lien-discret" href="<?= e(evenement_lien_itineraire($ev['lieu'])) ?>" target="_blank" rel="noopener noreferrer">Itinéraire</a></span></li><?php endif ?>
-    <li><?= c_icone('personnes') ?><?= $limite ? (int) $ev['places'] . ' places' . ($ev['etat'] === 'attribuee' ? ' · ' . $inscrits . ' inscrits' : '') : 'Places sans limite' ?></li>
+    <li><?= c_icone('personnes') ?><?= $limite ? pluriel((int) $ev['places'], 'place') . ($ev['etat'] === 'attribuee' ? ' · ' . pluriel((int) $inscrits, 'inscrit') : '') : 'Places sans limite' ?></li>
     <?php if ($limite && $ev['cloture'] !== null && $ev['etat'] === 'ouvert'): ?><li><?= c_icone('horloge') ?>Vœux jusqu'au <?= e(evenement_date($ev['cloture'])) ?></li><?php endif ?>
   </ul>
 
