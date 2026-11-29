@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 define('BOUSSOLE_ROOT', dirname(__DIR__));
 define('BOUSSOLE_VERSION', '0.1.0');
+
+// « 1 membre », « 3 membres » (0 and 1 are singular in French); $plusieurs when the plural is not « + s »
+function pluriel(int $n, string $un, ?string $plusieurs = null): string
+{
+    return $n . ' ' . ($n > 1 ? ($plusieurs ?? $un . 's') : $un);
+}
 // Code source (lien du pied de page)
 const BOUSSOLE_DEPOT = 'https://github.com/tuxo83/boussole-asso';
 

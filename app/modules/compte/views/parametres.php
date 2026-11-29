@@ -19,7 +19,7 @@
     <?php endif ?>
   </li>
   <li>
-    <span class="tuile-icone"><?= c_icone('bouclier') ?></span><div><strong>Double authentification</strong><span class="discret"><?= ($nb_cles ? $nb_cles . ' clé(s) de sécurité' : 'Aucune clé de sécurité') . ((int) $membre['totp_actif'] === 1 ? ' · application active' : '') . (($nb_cles || (int) $membre['totp_actif'] === 1) ? (!empty($membre['mfa_connexion']) ? ' · à chaque connexion' : ' · pour la gestion') : '') ?></span>
+    <span class="tuile-icone"><?= c_icone('bouclier') ?></span><div><strong>Double authentification</strong><span class="discret"><?= ($nb_cles ? pluriel((int) $nb_cles, 'clé de sécurité', 'clés de sécurité') : 'Aucune clé de sécurité') . ((int) $membre['totp_actif'] === 1 ? ' · application active' : '') . (($nb_cles || (int) $membre['totp_actif'] === 1) ? (!empty($membre['mfa_connexion']) ? ' · à chaque connexion' : ' · pour la gestion') : '') ?></span>
       <?php if (member_rights($membre['id']) && !$nb_cles && !(int) $membre['totp_actif']): ?><span class="petit">Conseillé pour la gestion : sinon un code par e-mail vous sera demandé.</span><?php endif ?></div>
     <?php if (!$demo): ?><?= c_bouton('Gérer', '/compte/double-authentification', 'secondaire') ?><?php endif ?>
   </li>
@@ -31,7 +31,7 @@
   <?php endif ?>
   <?php $appareils = appareils_du_membre((int) $membre['id']); $appareil_courant = (int) ($_SESSION['appareil_id'] ?? 0); ?>
   <li id="appareils">
-    <span class="tuile-icone"><?= c_icone('ecran') ?></span><div><strong>Appareils connectés</strong><span class="discret"><?= $appareils ? count($appareils) . ' appareil(s) restent connectés' : 'Aucun pour l\'instant : dans l\'application, c\'est automatique ; dans le navigateur, cochez « Rester connecté » à la connexion' ?></span>
+    <span class="tuile-icone"><?= c_icone('ecran') ?></span><div><strong>Appareils connectés</strong><span class="discret"><?= $appareils ? pluriel(count($appareils), 'appareil') . (count($appareils) > 1 ? ' restent connectés' : ' reste connecté') : 'Aucun pour l\'instant : dans l\'application, c\'est automatique ; dans le navigateur, cochez « Rester connecté » à la connexion' ?></span>
       <span class="petit">Ils rouvrent la connexion simple ; la gestion redemande toujours la double authentification.</span></div>
     <?php if ($appareils): ?>
     <details class="reglage-action"><summary class="bouton bouton-secondaire">Voir</summary>
