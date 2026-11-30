@@ -80,12 +80,20 @@ await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
 await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 80] });
+// The older use-case pages, redone: each its own picture
+await shot(phone, false, '/connexion', 'connexion-lien-telephone', { top: true, clip: ['Votre adresse e-mail', 'Se connecter', 'dernier', 20] });
+await shot(phone, true, '/compte/parametres', 'appareils-appli-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), click: '#appareils summary', clip: ['Appareils connectés', 'Installer', 'premier', 0] });
+await shot(phone, true, '/espace/visite-du-phare-de-kerbrume', 'sortie-agenda-telephone', { top: true, before: (p) => p.addStyleTag({ content: '.bouton-gerer{display:none!important}' }), click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Visite du phare de Kerbrume', 'Google Agenda', 'premier', 0] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
 await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 18] });
 await shot(bureau, true, '/admin/membres', 'membres-attente-ordinateur', { top: true, clip: ['En attente de validation', 'Refuser', 'dernier', 30] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-ordinateur', { top: true, orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
+await shot(bureau, true, '/cotisations', 'cotisations-relance-ordinateur', { clip: ['Marc Girard', 'hugo@example.org', 'premier', -2, 125] });
+await shot(phone, true, '/cotisations', 'cotisations-relance-telephone', { clip: ['Marc Girard', 'hugo@example.org', 'premier', 96, 125] });
+await shot(bureau, true, '/espaces', 'espaces-meteo-ordinateur', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
+await shot(phone, true, '/espaces', 'espaces-meteo-telephone', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });

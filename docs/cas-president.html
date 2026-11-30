@@ -23,19 +23,35 @@
     <div class="page-hero">
       <span class="kind u">Cas d'usage</span>
       <h1>Voir ce qui avance, et ce qui bloque</h1>
-      <p class="lead">Chaque comité, projet ou événement a sa météo. Le président voit tout sur une page.</p>
+      <p class="lead">Chaque comité, commission ou projet a sa météo. Le président voit tout sur une page.</p>
     </div>
-    <div class="flow"><b class="me">Le président</b><i>→</i><b>les espaces</b><i>→</i><b>la météo</b><i>→</i><b>les points à traiter</b></div>
-    <div class="two wide">
-      <div>
-        <h2>Comment</h2>
-        <ol><li>Chaque espace a un responsable et un suppléant.</li><li>Son équipe y met ses fichiers, ses dates clés et sa météo.</li><li>Des rappels partent par e-mail avant chaque date clé.</li></ol>
-        <section><h2>Limites</h2><ul><li>La météo, c'est l'équipe qui la tient.</li><li>Pas de messagerie : les échanges restent par e-mail.</li></ul></section>
-        <section><h2>Questions</h2><details><summary>Qui voit un espace ?</summary><p>Au choix : son équipe seulement, tous les membres connectés, ou tout le monde. Une personne extérieure peut entrer dans l'équipe, avec un compte sur le site.</p></details><details><summary>Que veut dire la météo ?</summary><p>À jour, En cours, En retard ou Bloqué.</p></details><details><summary>Les fichiers sont-ils publics ?</summary><p>Non : seuls ceux qui voient l'espace les ouvrent.</p></details></section>
-      </div>
-      <figure class="shot pc"><img src="captures/demo-espaces-1.png" alt="Les espaces et leur météo" loading="lazy"><figcaption>Les espaces et leur météo</figcaption></figure>
+    <p class="etapes">Les espaces → leur météo → un filtre → «&nbsp;À faire&nbsp;» → les rappels</p>
+    <div class="two wide grille ordi">
+      <div class="ga"><ul class="grid">
+        <li><b>Chaque espace</b><small>un n°1 responsable, un n°2 suppléant</small></li>
+        <li><b>Sa météo</b><small>À jour, En cours, En retard, Bloqué</small></li>
+        <li><b>Automatique</b><small>d'après le n°1 et les dates clés</small></li>
+        <li><b>Vue d'ensemble</b><small>un chiffre par météo, touché pour filtrer</small></li>
+        <li><b>«&nbsp;À faire&nbsp;»</b><small>pas de n°2, date dépassée, rien depuis 30&nbsp;jours</small></li>
+        <li><b>Dates clés</b><small>rappel par e‑mail au n°1 et au n°2</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Sans n°1, ou avec trois dates dépassées, la météo automatique passe à «&nbsp;Bloqué&nbsp;».</li>
+        <li>Le n°2 reçoit les mêmes rappels&nbsp;: une absence ne bloque rien.</li>
+      </ul>
+      <div class="lim"><h2>Limites</h2><ul class="limits">
+      <li>La météo choisie à la main, c'est l'équipe qui la tient.</li>
+      <li>Pas encore&nbsp;: une messagerie. Les échanges restent par e‑mail.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p></div></div>
+      <figure class="shot ordi libre gf"><picture><source media="(max-width:820px)" srcset="captures/demo-espaces-meteo-telephone-1.png"><img src="captures/demo-espaces-meteo-ordinateur-1.png" alt="La page Espaces : la vue d'ensemble (1 bloqué, 0 en retard, 2 en cours, 1 à jour), puis les commissions et les projets avec leur météo et leur responsable" loading="lazy"></picture><figcaption>Sous chaque météo, le nom du responsable&nbsp;: le président sait qui appeler.</figcaption></figure>
     </div>
-    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-hugo.html">Hugo, 31 ans →</a></div>
+    <div class="btns"><a class="btn" href="espaces.html">Espaces</a><a class="btn" href="rappels-et-contact.html">Rappels</a></div>
+    <section><h2>Questions</h2>
+      <details><summary>Qui voit un espace&nbsp;?</summary><p>Au choix&nbsp;: son équipe, les membres connectés, ou tout le monde.</p></details>
+      <details><summary>Les fichiers sont-ils publics&nbsp;?</summary><p>Non&nbsp;: seuls ceux qui voient l'espace les ouvrent.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-hugo.html">Hugo, 31&nbsp;ans →</a></div>
   </main>
   <footer>
     <p class="cmd-label">Installer, en un fichier :</p>
