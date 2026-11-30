@@ -204,3 +204,4 @@ main:has(.kind.u) .does li::before{color:var(--u)}
 @media (min-width:821px){.grille .grid:has(>li:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.grille.ordi .grid,.grille .grid{grid-template-columns:1fr 1fr}}
 @media (min-width:821px){.two.grille:not(.ordi):not(.bas-large) .shot.tel{max-width:280px}}
+.col.f::after,.col.u::after{top:70px}

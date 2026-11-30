@@ -57,7 +57,7 @@ await shot(phone, false, '/connexion', 'connexion-telephone');
 await shot(phone, true, '/espace/balade-guidee-aux-sept-iles', 'liste-proposee-telephone', { orga: true, clip: ['Liste proposée', 'Valider la liste'] });
 await shot(desk, true, '/espace/balade-guidee-aux-sept-iles', 'liste-proposee', { orga: true, clip: ['Liste proposée', 'Valider la liste'] });
 // The feature pages
-await shot(phone, true, '/cotisations', 'cotisations-haut-telephone', { clip: ['Cotisations 20', 'Exporter qui a cotisé'] });
+await shot(phone, true, '/cotisations', 'cotisations-haut-telephone', { clip: ['Cotisations 20', 'Voir et valider', 'premier', 20] });
 await shot(phone, true, '/admin/membres', 'membres-attente-telephone', { clip: ['En attente de validation', 'Refuser'] });
 await shot(phone, true, '/compte/double-authentification', 'securite-compte-telephone', { clip: ['Sécurité du compte', 'Ajouter une clé'] });
 await shot(phone, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-telephone', { orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
@@ -75,11 +75,11 @@ await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: asy
 // The use-case pages (lot 2)
 await shot(phone, true, '/cotisations', 'cotisations-saison-telephone', { before: async (p) => { await p.locator('summary:has-text("Réglages des cotisations")').click(); await p.selectOption('select[name=cotisation_mois_debut]', '9'); }, clip: ['Réglages des cotisations', 'jour de cotisation', 'premier', -10, -6] });
 await shot(phone, true, '/espace/comite-directeur', 'comite-fichiers-telephone', { orga: true, clip: ['Dates clés', 'Compte rendu AG 2025.pdf', 'dernier', 70] });
-await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-attente-telephone', { clip: ['Randonnée du sentier des douaniers', 'Je ne suis plus intéressé'] });
-await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place-a-payer-telephone', { clip: ['Soirée théâtre', 'Je ne viens pas'] });
+await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-attente-telephone', { clip: ['Déroulement', 'Je ne suis plus intéressé'] });
+await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place-a-payer-telephone', { clip: ['Déroulement', 'Je ne viens pas'] });
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
-await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Adhérer ou renouveler'] });
+await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 70] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
 await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 6] });
