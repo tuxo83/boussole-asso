@@ -82,10 +82,9 @@ await shot(desk, false, '/', 'accueil-couleurs', { full: true });
 await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Adhérer ou renouveler'] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
-await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Exporter qui a cotisé', 'premier', 50] });
+await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 6] });
 await shot(bureau, true, '/admin/membres', 'membres-attente-ordinateur', { top: true, clip: ['En attente de validation', 'Refuser', 'dernier', 30] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-ordinateur', { top: true, orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
-await shot(bureau, true, '/compte/cles', 'cles-ia-cle-ordinateur', { top: true, clip: ['Une clé permet', 'révoquer'] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
