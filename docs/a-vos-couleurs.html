@@ -25,42 +25,41 @@
     <div class="page-hero">
       <span class="kind f">Fonction</span>
       <h1>À vos couleurs</h1>
-      <p class="lead">Nom, logo, couleurs, textes : tout se change à l'écran, sans toucher au code. Le jour où le bénévole qui tenait le site s'en va, le suivant reprend sans lui.</p>
+      <p class="lead">Nom, logo, couleurs, textes&nbsp;: tout se change à l'écran, sans code. Le bénévole qui tenait le site s'en va&nbsp;? Le suivant reprend sans lui.</p>
     </div>
     <p class="etapes">Réglages → Enregistrer → le site change aussitôt</p>
     <div class="two wide grille">
-      <div class="ga">
-        <h2>L'allure du site</h2>
-        <ul>
-          <li><strong>Le nom</strong>, en haut de chaque page et sous l'icône de l'application. <strong>Le slogan</strong>, sous le nom sur l'accueil.</li>
-          <li><strong>Le logo</strong> : PNG, JPEG ou WebP, 1 Mo au plus. Il sert aussi d'icône à l'application du téléphone.</li>
-          <li><strong>Trois couleurs</strong> : principale, accent, et celle des sorties réservées aux membres dans l'agenda.</li>
-          <li><strong>Le pied de page</strong> : une ligne, « Association loi 1901 » par exemple.</li>
-        </ul>
-      </div>
-      <div class="gb">
-        <h2>Les liens, les textes, les délais</h2>
-        <ul>
-          <li><strong>Le lien d'adhésion HelloAsso</strong>, dans Cotisations : il donne tous les boutons « Adhérer » du site.</li>
-          <li><strong>Le formulaire de contact</strong> : ses motifs, le PDF joint, l'adresse qui reçoit (voir <a href="rappels-et-contact.html">Contact</a>).</li>
-          <li><strong>L'arrivée</strong> : la page qu'ouvre un membre après sa connexion, selon qu'il est à jour de cotisation ou non.</li>
-          <li><strong>Les délais</strong> : les rappels par e-mail (7 jours avant une sortie et la veille, réglable) et les durées de conservation. Le détail : <a href="rappels-et-contact.html">Rappels</a> et <a href="cotisations.html">Cotisations</a>.</li>
-        </ul>
-      </div>
-      <figure class="shot tel libre gf"><img src="captures/demo-reglages-apparence-telephone-4.png" alt="L'écran Réglages, partie Apparence : le logo du phare et les trois couleurs" loading="lazy"><img src="captures/demo-accueil-couleurs-telephone-4.png" alt="Le résultat : l'accueil du site avec ce logo et ces couleurs" loading="lazy"><figcaption>Le logo et les trois couleurs, puis le résultat sur l'accueil.</figcaption></figure>
+      <div class="ga"><ul class="grid">
+        <li><b>Nom et slogan</b><small>en haut de chaque page</small></li>
+        <li><b>Logo</b><small>PNG, JPEG ou WebP, 1 Mo</small></li>
+        <li><b>Trois couleurs</b><small>principale, accent, sorties des membres</small></li>
+        <li><b>Pied de page</b><small>«&nbsp;Association loi 1901&nbsp;»</small></li>
+        <li><b>Adhérer</b><small>le lien HelloAsso, dans Cotisations</small></li>
+        <li><b>Contact</b><small>motifs, PDF joint, <a href="rappels-et-contact.html">adresse qui reçoit</a></small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Le logo sert aussi d'icône à l'application du téléphone.</li>
+        <li>Un seul lien HelloAsso donne tous les boutons «&nbsp;Adhérer&nbsp;» du site.</li>
+        <li>Seuls les administrateurs changent l'allure, avec la <a href="connexion.html">double authentification</a>.</li>
+      </ul>
+      <div class="lim"><h2>Limites</h2><ul class="limits">
+      <li>Ni thème tout fait, ni choix de police&nbsp;: trois couleurs et un logo.</li>
+      <li>Pas de logo en SVG&nbsp;: ce format peut contenir du script, il est refusé.</li>
+      <li>La photo du haut de l'accueil ne se change pas dans les Réglages&nbsp;: seulement par <a href="ia-mcp.html">une IA reliée au site</a>, avec une clé d'administrateur.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p></div></div>
+      <figure class="shot tel libre gf"><img src="captures/demo-reglages-apparence-telephone-4.png" alt="L'écran Réglages : le champ du logo et les trois couleurs" loading="lazy"><img src="captures/demo-accueil-couleurs-telephone-12.png" alt="Le résultat : l'accueil du site, avec le logo du phare et ces couleurs" loading="lazy"><figcaption>Trois couleurs et un logo&nbsp;: tout le site suit.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Ni thème tout fait, ni choix de police : trois couleurs et un logo.</li><li>Pas de logo en SVG.</li><li>La photo du haut de l'accueil ne se change pas encore dans les Réglages : seulement par <a href="ia-mcp.html">une IA ou un outil relié au site</a>, avec une clé d'administrateur.</li></ul></section>
     <section><h2>Questions</h2>
-      <details><summary>Qui peut changer le nom, le logo, les couleurs ?</summary><p>Les administrateurs seulement, et l'écran des Réglages leur redemande la <a href="connexion.html">double authentification</a>. Le suivant reprend avec son propre compte : rien n'est attaché à un bénévole.</p></details>
-      <details><summary>Peut-on aller plus loin que trois couleurs ?</summary><p>Oui, par une feuille de style CSS dans les Réglages, pour qui s'y connaît.</p></details>
-      <details><summary>Et sans logo ?</summary><p>L'icône de l'application montre les initiales de l'association sur sa couleur principale.</p></details>
+      <details><summary>Peut-on aller plus loin que trois couleurs&nbsp;?</summary><p>Oui, par une feuille de style CSS dans les Réglages, pour qui s'y connaît.</p></details>
+      <details><summary>Et sans logo&nbsp;?</summary><p>L'icône de l'application montre les initiales de l'association sur sa couleur principale.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-anne.html">Anne, un club de sport →</a></div>
   </main>
   <footer>
-    <p class="cmd-label">Installer, en un fichier :</p>
+    <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>

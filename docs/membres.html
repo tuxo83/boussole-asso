@@ -24,49 +24,46 @@
   <main>
     <div class="page-hero">
       <span class="kind f">Fonction</span>
-      <h1>Membres : arrivées et départs</h1>
-      <p class="lead">Vous ajoutez un membre, puis vous l'invitez : il se connecte avec son seul e-mail. Une adhésion payée sur HelloAsso attend juste votre validation.</p>
+      <h1>Membres&nbsp;: arrivées et départs</h1>
+      <p class="lead">Vous ajoutez un membre, puis vous l'invitez&nbsp;: il se connecte avec son seul e‑mail, sans mot de passe envoyé.</p>
     </div>
     <p class="etapes">Ajout → invitation → première connexion → désactivation ou effacement</p>
-    <div class="two wide grille">
-      <div class="ga">
-        <h2>Arriver</h2>
-        <ul>
-          <li>Le responsable des membres tape l'e-mail, le prénom, le nom, et choisit un type (Adhérent, Membre associé…). Rien n'est envoyé.</li>
-          <li><strong>«&nbsp;Envoyer l'invitation de bienvenue&nbsp;»</strong> : un seul bouton, pour tous ceux qui ne se sont jamais connectés.</li>
-          <li>Le membre reçoit «&nbsp;Bienvenue sur le site de…&nbsp;» : il ouvre l'adresse, tape son e-mail, et reçoit un lien. Aucun mot de passe n'est envoyé.</li>
-          <li><strong>Adhésion payée par un inconnu</strong> : elle attend dans «&nbsp;En attente de validation&nbsp;». «&nbsp;Valider&nbsp;» ouvre l'accès et envoie un e-mail de bienvenue. «&nbsp;Refuser&nbsp;» supprime le compte ; le remboursement éventuel se fait sur HelloAsso.</li>
-        </ul>
-      </div>
-      <div class="gb">
-        <h2 id="ensuite">Partir</h2>
-        <ul>
-          <li><strong>Désactiver</strong> : décocher «&nbsp;Compte actif&nbsp;». L'accès cesse aussitôt, sur tous ses appareils, et ses droits de gestion sont retirés. La fiche reste.</li>
-          <li><strong>Effacer</strong> (administrateur ; les anciens membres, aussi le trésorier) : le compte, ses cotisations, ses inscriptions et ses clés disparaissent ; son nom est retiré du journal. C'est définitif.</li>
-          <li>Sans cotisation depuis 2 ans (réglable), un ancien membre est proposé à l'effacement, avec validation : voir <a href="cotisations.html">Cotisations</a>.</li>
-        </ul>
-        <h2>Réservé à l'administrateur</h2>
-        <ul>
-          <li>Donner ou retirer les droits : Cotisations, Membres, Publications, Administrateur.</li>
-          <li>Désactiver un administrateur, sur le site comme par l'API : jamais le dernier actif.</li>
-          <li>L'historique d'un compte : connexions, échecs, mot de passe, clés, modifications de la fiche.</li>
-          <li>Un mot de passe provisoire, affiché une seule fois, à changer à la connexion suivante.</li>
-        </ul>
-      </div>
-      <figure class="shot tel libre gf"><img src="captures/demo-membres-attente-telephone-4.png" alt="La page Membres sur téléphone : deux adhésions payées sur HelloAsso, en attente de validation, avec les boutons Valider et Refuser" loading="lazy"><figcaption>Deux adhésions payées sur HelloAsso, sans compte. Elles n'ont accès à rien tant que vous n'avez pas validé.</figcaption></figure>
+    <div class="two wide grille ordi">
+      <div class="ga"><ul class="grid">
+        <li><b>Ajouter</b><small>e‑mail, prénom, nom, type</small></li>
+        <li><b>Inviter</b><small>un bouton pour tous les nouveaux</small></li>
+        <li><b>Se connecter</b><small>un lien ou un code, par e‑mail</small></li>
+        <li><b>Adhésion HelloAsso</b><small>«&nbsp;Valider&nbsp;» ou «&nbsp;Refuser&nbsp;»</small></li>
+        <li><b>Désactiver</b><small>accès coupé, la fiche reste</small></li>
+        <li><b>Effacer</b><small>définitif, nom retiré du journal</small></li>
+        <li><b>Anciens membres</b><small>proposés à l'effacement après 2 ans</small></li>
+        <li><b>Droits</b><small>Cotisations, Membres, Publications, Administrateur</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Désactivé, un compte perd aussitôt l'accès, sur tous ses appareils, et ses droits de gestion.</li>
+        <li>Jamais le dernier administrateur actif désactivé, sur le site comme par l'API.</li>
+        <li>L'administrateur voit l'historique d'un compte&nbsp;: connexions, échecs, clés, modifications.</li>
+      </ul></div>
+      <figure class="shot ordi libre gf"><picture><source media="(max-width:820px)" srcset="captures/demo-membres-attente-telephone-9.png"><img src="captures/demo-membres-attente-ordinateur-1.png" alt="La page Membres : deux adhésions payées sur HelloAsso, en attente de validation, avec les boutons Valider et Refuser" loading="lazy"></picture><figcaption>Payé sur HelloAsso sans compte&nbsp;: rien ne s'ouvre avant votre validation.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Pas d'import de fichier de membres : on les ajoute un par un, ils arrivent par HelloAsso, ou <a href="ia-mcp.html">l'IA d'un administrateur</a> les ajoute.</li><li>Pas d'export de la liste des membres : seulement de qui a cotisé.</li><li>La fiche tient en quatre champs : e-mail, prénom, nom, type. Ni adresse, ni téléphone.</li><li>Le type est une étiquette : il ne change ni les droits ni la cotisation.</li></ul></section>
+    <section><h2>Limites</h2><ul class="limits">
+      <li>Quatre champs par fiche. Le type, une étiquette, ne change ni droits ni cotisation.</li>
+      <li>Pas encore&nbsp;: l'adresse et le téléphone, avec l'accord de chacun.</li>
+      <li>Pas d'import d'un fichier de membres&nbsp;: un par un, par HelloAsso, ou par <a href="ia-mcp.html">l'IA d'un administrateur</a>.</li>
+      <li>L'export donne qui a cotisé, pas la liste des membres.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p>
+    </section>
     <section><h2>Questions</h2>
-      <details><summary>Un bénévole qui gère les membres voit-il tout ?</summary><p>Il ajoute, modifie, invite, valide, et désactive, sauf un administrateur. Les droits et l'historique restent à l'administrateur ; l'effacement aussi (voir la question suivante). Pour entrer, il passe la <a href="connexion.html">double authentification</a>.</p></details>
-      <details><summary>Qui peut effacer un membre ?</summary><p>L'administrateur, depuis la fiche : c'est définitif. Qui a le droit «&nbsp;Cotisations&nbsp;» efface seulement les anciens membres proposés après 2 ans. Le bénévole des membres, lui, désactive.</p></details>
-      <details><summary>Un membre a changé d'adresse e-mail ?</summary><p>Le responsable met la nouvelle dans sa fiche : c'est elle qui sert à se connecter. Les sessions ouvertes avec l'ancienne sont coupées.</p></details>
+      <details><summary>Le responsable des membres voit-il tout&nbsp;?</summary><p>Il ajoute, invite, valide et désactive, sauf un administrateur. Droits, historique et effacement restent à l'administrateur.</p></details>
+      <details><summary>Qui peut effacer un membre&nbsp;?</summary><p>L'administrateur, depuis la fiche. Qui a le droit «&nbsp;Cotisations&nbsp;» efface seulement les anciens membres proposés.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-monique.html">Monique reçoit son lien →</a></div>
   </main>
   <footer>
-    <p class="cmd-label">Installer, en un fichier :</p>
+    <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>
