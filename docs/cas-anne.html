@@ -25,40 +25,42 @@
     <div class="page-hero">
       <span class="kind u">Cas d'usage</span>
       <h1>Un club de sport&nbsp;: saisons et types de membres</h1>
-      <p class="lead">La cotisation suit la saison sportive, «&nbsp;2026‑2027&nbsp;». Chaque adhérent a son type, et seuls les membres à jour s'inscrivent aux tournois du club.</p>
+      <p class="lead">Au club d'Anne, la cotisation suit la saison sportive, «&nbsp;2026‑2027&nbsp;». Chaque adhérent a son type, et seuls les membres à jour s'inscrivent aux tournois.</p>
     </div>
     <p class="etapes">Saison choisie → relance → tournoi réservé aux membres à jour</p>
     <div class="two wide grille">
-      <div class="ga">
-        <h2>La saison</h2>
-        <ol>
-          <li>Dans Cotisations, Anne, l'administratrice du club, fait commencer la période en septembre&nbsp;: la saison s'appelle «&nbsp;2026‑2027&nbsp;» (par défaut, de janvier à décembre).</li>
-          <li>30&nbsp;jours après le début (réglable, 0 = jamais), les retardataires reçoivent une relance par e‑mail.</li>
-          <li>Un tournoi réservé aux membres&nbsp;: seuls les membres à jour s'inscrivent (désactivable). Les autres voient un bouton pour payer leur cotisation.</li>
-        </ol>
-      </div>
+      <div class="ga"><ul class="grid">
+        <li><b>Saison</b><small>la période commence en septembre</small></li>
+        <li><b>Relance</b><small>30 jours après, par e‑mail</small></li>
+        <li><b>Tournoi réservé</b><small>seuls les membres à jour s'inscrivent</small></li>
+        <li><b>Les autres</b><small>un bouton pour payer</small></li>
+        <li><b>Types</b><small>Loisir, Compétition, Jeune</small></li>
+        <li><b>Sections</b><small>un espace chacune, n°1 et n°2</small></li>
+      </ul></div>
       <figure class="shot tel libre gf"><img src="captures/demo-cotisations-saison-telephone-3.png" alt="Les réglages des cotisations : la période commence en septembre, relance 30 jours après, inscriptions réservées aux membres à jour" loading="lazy"><figcaption>Les trois étapes de la saison se règlent dans un seul encadré, «&nbsp;Réglages des cotisations&nbsp;».</figcaption></figure>
-      <div class="gb">
-        <h2>Les adhérents</h2>
-        <ul>
-          <li>Dans Membres, Anne ajoute ses types («&nbsp;Loisir&nbsp;», «&nbsp;Compétition&nbsp;», «&nbsp;Jeune&nbsp;») à côté d'Adhérent et de Membre associé.</li>
-          <li>Chaque section a son espace, avec son n°1 et son n°2&nbsp;: ses dates, ses fichiers, ses rappels, et sa météo.</li>
-        </ul>
-        <p>Voir aussi&nbsp;: <a href="cotisations.html">Cotisations</a>, <a href="membres.html">Membres</a>, <a href="espaces.html">Espaces</a>, <a href="a-vos-couleurs.html">À vos couleurs</a>.</p>
-      </div>
+      <div class="gb"><ul class="does">
+        <li>Chaque section a ses dates, ses fichiers, ses rappels et sa météo.</li>
+        <li>Un adhérent de la saison passée se connecte toujours&nbsp;; un bandeau lui rappelle sa cotisation.</li>
+      </ul>
+      <div class="btns"><a class="btn" href="cotisations.html">Cotisations</a><a class="btn" href="membres.html">Membres</a><a class="btn" href="espaces.html">Espaces</a></div></div>
     </div>
-    <section><h2>Limites</h2><ul><li>Le type est une étiquette&nbsp;: il ne change ni les droits ni la cotisation. Pas de tarif par type&nbsp;: Boussole ne garde aucun montant.</li><li>Ni licence, ni certificat médical&nbsp;: la fiche tient en quatre champs (e‑mail, prénom, nom, type).</li><li>Pas d'événement répété&nbsp;: chaque entraînement se crée un par un.</li><li>Sans réglage automatique chez l'hébergeur (tâche planifiée), la relance attend la première visite du site.</li></ul></section>
+    <section><h2>Limites</h2><ul class="limits">
+      <li>Le type est une étiquette, sans tarif&nbsp;: Boussole ne garde aucun montant.</li>
+      <li>Ni licence, ni certificat médical&nbsp;: la fiche tient en quatre champs.</li>
+      <li>Pas d'événement répété&nbsp;: chaque entraînement se crée un par un.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p>
+    </section>
     <section><h2>Questions</h2>
-      <details><summary>Un adhérent de la saison passée garde-t-il l'accès&nbsp;?</summary><p>Il se connecte toujours. Un bandeau lui rappelle sa cotisation, et il ne s'inscrit plus aux événements réservés aux membres.</p></details>
-      <details><summary>Qui voit les cotisations&nbsp;?</summary><p>Qui a reçu de l'administrateur le droit «&nbsp;Cotisations&nbsp;», avec la <a href="connexion.html">double authentification</a>. Un membre ne voit que la sienne.</p></details>
-      <details><summary>Combien ça coûte au club&nbsp;?</summary><p>Boussole est gratuit, et son code est public. Il faut un hébergement PHP et MySQL, souvent quelques euros par mois. Les données restent dans votre base, chez votre hébergeur.</p></details>
+      <details><summary>Qui voit les cotisations&nbsp;?</summary><p>Qui a le droit «&nbsp;Cotisations&nbsp;», avec la <a href="connexion.html">double authentification</a>. Un membre ne voit que la sienne.</p></details>
+      <details><summary>Combien ça coûte au club&nbsp;?</summary><p>Boussole est gratuit. Il faut un hébergement PHP et MySQL, souvent quelques euros par mois.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-secretaire.html">La secrétaire →</a></div>
   </main>
   <footer>
     <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>

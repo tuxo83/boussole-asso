@@ -25,45 +25,43 @@
     <div class="page-hero">
       <span class="kind f">Fonction</span>
       <h1>Rappels par e‑mail et formulaire de contact</h1>
-      <p class="lead">Avant chaque date clé, l'équipe reçoit un rappel par e‑mail, sans que personne n'y pense. Les visiteurs vous écrivent par le site, et l'adresse de l'association ne s'affiche nulle part.</p>
+      <p class="lead">Avant chaque date clé, un rappel part par e‑mail. Les visiteurs écrivent par le site, sans voir l'adresse de l'association.</p>
     </div>
     <p class="etapes">Date clé → rappels par e‑mail → cochée «&nbsp;faite&nbsp;» → plus de rappel</p>
     <div class="two wide grille">
-      <div class="ga">
-        <h2>Les rappels</h2>
-        <ul>
-          <li><strong>Dates clés</strong> d'un comité, d'une commission, d'un projet&nbsp;: 14 et 3 jours avant (réglable).</li>
-          <li><strong>Dates clés pour préparer un événement</strong>&nbsp;: 60, 14 et 3 jours avant (réglable).</li>
-          <li><strong>Inscrits à un événement</strong>&nbsp;: 7 jours avant et la veille (réglable), seulement ceux qui ont une place.</li>
-          <li><strong>Paiement ou confirmation à faire</strong>&nbsp;: un rappel dans les 24 heures avant la fin du délai.</li>
-          <li><strong>Cotisation pas renouvelée</strong>&nbsp;: voir <a href="cotisations.html">Cotisations</a>.</li>
-        </ul>
-        <p>Pour chaque date clé, on choisit qui reçoit&nbsp;: le n°1 et le n°2 (par défaut), ou toute l'équipe, sans les associés. Chaque rappel part une seule fois. Après une panne du site, un seul rappel part, jamais une rafale. Une date cochée «&nbsp;faite&nbsp;» ou un espace archivé&nbsp;: plus de rappel.</p>
-      </div>
-      <div class="gb">
-        <h2>Le formulaire de contact</h2>
-        <ul>
-          <li>Un bloc à poser sur n'importe quelle page du site. Le visiteur choisit d'abord son motif, sur une carte&nbsp;; les motifs se changent dans les Réglages.</li>
-          <li>Un PDF joint possible&nbsp;: 5 Mo au plus (réglable, désactivable).</li>
-          <li>Le message part par e‑mail à l'adresse de votre choix, sinon aux administrateurs. On répond depuis sa messagerie, directement au visiteur.</li>
-          <li>Il est aussi gardé dans «&nbsp;Messages reçus&nbsp;», lu par les administrateurs seulement, puis effacé après 12 mois, PDF compris (réglable).</li>
-          <li>Contre les robots&nbsp;: un contrôle invisible, et 5 messages par heure au plus depuis une même connexion.</li>
-        </ul>
-      </div>
-      <figure class="shot tel libre gf"><img src="captures/demo-contact-telephone-1.png" alt="Le formulaire de contact sur téléphone : quatre cartes de motif, nom, e-mail, message, un PDF à joindre, puis Envoyer" loading="lazy"><figcaption>Quatre motifs sur cartes, puis le formulaire. Le lien «&nbsp;confidentialité&nbsp;» est juste avant «&nbsp;Envoyer&nbsp;».</figcaption></figure>
+      <div class="ga"><ul class="grid">
+        <li><b>Dates clés</b><small>au n°1 et au n°2 par défaut, ou à toute l'équipe</small></li>
+        <li><b>Comités, projets</b><small>14 et 3 jours avant</small></li>
+        <li><b>Préparer un événement</b><small>60, 14 et 3 jours avant</small></li>
+        <li><b>Inscrits</b><small>7 jours avant et la veille</small></li>
+        <li><b>Paiement à faire</b><small>24 heures avant la fin du délai</small></li>
+        <li><b>Motif du message</b><small>choisi sur une carte</small></li>
+        <li><b>PDF joint</b><small>5 Mo au plus</small></li>
+        <li><b>Messages reçus</b><small>effacés après 12 mois</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Délais réglables, un seul envoi par rappel, jamais de rafale après une panne.</li>
+        <li>Une date cochée «&nbsp;faite&nbsp;» ou un espace archivé&nbsp;: plus de rappel.</li>
+        <li>Le message part à l'adresse de votre choix&nbsp;; on répond depuis sa messagerie.</li>
+      </ul></div>
+      <figure class="shot tel libre gf"><img src="captures/demo-contact-telephone-1.png" alt="Le formulaire de contact du site, sur téléphone" loading="lazy"><figcaption>Côté contact&nbsp;: un motif, puis le message. L'adresse de l'association n'apparaît nulle part.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Pas d'e‑mail libre à tous les membres (lettre d'information, convocation)&nbsp;: seulement les messages prévus par le site.</li><li>Sans réglage automatique chez l'hébergeur (tâche planifiée), les rappels attendent la première visite du site.</li><li>Fichier joint&nbsp;: un PDF seulement.</li></ul></section>
+    <section><h2>Limites</h2><ul class="limits">
+      <li>Fichier joint&nbsp;: un PDF seulement.</li>
+      <li>Pas d'e‑mail libre à tous les membres, ni de lettre d'information.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p>
+    </section>
     <section><h2>Questions</h2>
-      <details><summary>Les membres vont-ils crouler sous les e‑mails&nbsp;?</summary><p>Non. Un inscrit en reçoit deux par événement, et rien s'il est sur liste d'attente. Les dates clés ne vont qu'à l'équipe de l'espace.</p></details>
+      <details><summary>Les membres vont-ils crouler sous les e‑mails&nbsp;?</summary><p>Non. Un inscrit en reçoit deux par événement, et rien s'il est sur liste d'attente.</p></details>
       <details><summary>Et les données des visiteurs&nbsp;?</summary><p>Le formulaire dit qu'elles servent seulement à répondre, avec un lien vers la page de confidentialité.</p></details>
-      <details><summary>Et si l'e‑mail n'est pas réglé&nbsp;?</summary><p>Il faut une adresse d'expédition dans les Réglages. Sans elle, aucun rappel ne part&nbsp;; les messages de contact restent dans «&nbsp;Messages reçus&nbsp;».</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-president.html">Le président voit ce qui bloque →</a></div>
   </main>
   <footer>
     <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>

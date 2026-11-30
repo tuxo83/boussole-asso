@@ -24,40 +24,44 @@
   <main>
     <div class="page-hero">
       <span class="kind u">Cas d'usage</span>
-      <h1>Une amicale&nbsp;: un site simple, toujours à jour</h1>
-      <p class="lead">Une page d'accueil, les prochaines rencontres, un formulaire de contact et un bouton «&nbsp;Adhérer&nbsp;». L'amicale a son site, et il se tient à jour seul.</p>
+      <h1>Une amicale&nbsp;: des visiteurs aux adhérents</h1>
+      <p class="lead">Un visiteur voit les prochaines rencontres, écrit par le site, puis adhère. Les rencontres des membres restent entre membres.</p>
     </div>
     <p class="etapes">Accueil → prochains événements → «&nbsp;Adhérer&nbsp;» → contact</p>
     <div class="two wide grille">
-      <div class="ga">
-        <h2>L'accueil</h2>
-        <ol>
-          <li>Gérard, qui a le droit «&nbsp;Publications&nbsp;», pose des blocs sur l'accueil&nbsp;: un texte, une photo, des chiffres clés. Sans code, et une erreur se corrige sur la page même.</li>
-          <li>Le bloc des 3&nbsp;prochains événements, ou l'agenda complet&nbsp;: chaque rencontre créée dans <a href="espaces.html">Espaces</a> s'y affiche seule, sans retoucher l'accueil. Une rencontre réservée aux membres montre seulement «&nbsp;Événement des membres&nbsp;» et sa date.</li>
-          <li>Le bouton «&nbsp;Adhérer&nbsp;» mène au formulaire HelloAsso de l'amicale.</li>
-        </ol>
-      </div>
-      <figure class="shot tel libre gf"><img src="captures/demo-accueil-agenda-telephone-1.png" alt="L'accueil au téléphone, vu par un visiteur : les trois prochains événements, deux cartes de présentation, puis le bouton pour adhérer" loading="lazy"><figcaption>Les événements des membres restent masqués&nbsp;: date et cadenas seulement. La visite «&nbsp;Ouvert à tous&nbsp;» montre lieu et description.</figcaption></figure>
-      <div class="gb">
-        <h2>Les messages, les nouveaux</h2>
-        <ul>
-          <li>Le formulaire de contact&nbsp;: le visiteur choisit son motif et écrit. Le message part par e‑mail, et il est gardé dans «&nbsp;Messages reçus&nbsp;», pour les administrateurs. L'adresse de l'amicale ne s'affiche nulle part.</li>
-          <li>Payée par un nouveau, l'adhésion arrive «&nbsp;en attente de validation&nbsp;» (connexion HelloAsso, ou import du fichier CSV de HelloAsso). «&nbsp;Valider&nbsp;» lui ouvre l'accès.</li>
-        </ul>
-        <p>Voir aussi&nbsp;: <a href="site-public.html">Site public</a>, <a href="rappels-et-contact.html">Contact</a>, <a href="membres.html">Membres</a>, <a href="a-vos-couleurs.html">À vos couleurs</a>.</p>
-      </div>
+      <div class="ga"><ul class="grid">
+        <li><b>Gérard pose des blocs</b><small>texte, photo, chiffres clés</small></li>
+        <li><b>Prochains événements</b><small>les 3&nbsp;suivants, ou l'agenda complet</small></li>
+        <li><b>Rencontre des membres</b><small>«&nbsp;Événement des membres&nbsp;» et sa date</small></li>
+        <li><b>Adhérer</b><small>vers le formulaire HelloAsso</small></li>
+        <li><b>Contact</b><small>un motif, puis le message</small></li>
+        <li><b>Un nouveau adhère</b><small>«&nbsp;en attente de validation&nbsp;»</small></li>
+      </ul></div>
+      <figure class="shot tel libre gf"><img src="captures/demo-accueil-agenda-telephone-1.png" alt="L'accueil au téléphone, vu par un visiteur : les prochains événements, ceux des membres masqués, la visite ouverte à tous détaillée" loading="lazy"><figcaption>Les événements des membres restent masqués&nbsp;: date et cadenas seulement. La visite «&nbsp;Ouvert à tous&nbsp;» montre lieu et description.</figcaption></figure>
+      <div class="gb"><ul class="does">
+        <li>Chaque rencontre créée dans <a href="espaces.html">Espaces</a> s'affiche seule, sans retoucher l'accueil.</li>
+        <li>Sans code&nbsp;: une erreur se corrige sur la page même.</li>
+        <li>L'adresse de l'amicale ne s'affiche nulle part.</li>
+      </ul>
+      <div class="btns"><a class="btn" href="site-public.html">Site public</a><a class="btn" href="rappels-et-contact.html">Contact</a><a class="btn" href="membres.html">Membres</a><a class="btn" href="a-vos-couleurs.html">À vos couleurs</a></div></div>
     </div>
-    <section><h2>Limites</h2><ul><li>Pas de mise en page libre ni de code HTML&nbsp;: les blocs se suivent de haut en bas.</li><li>Pas de lettre d'information&nbsp;: le site n'envoie que ses messages prévus.</li><li>Une seule langue&nbsp;: pas de version anglaise des pages.</li></ul></section>
+    <section><h2>Limites</h2><ul class="limits">
+      <li>Pour s'inscrire à une rencontre, un visiteur doit d'abord avoir un compte.</li>
+      <li>Pas de lettre d'information&nbsp;: le site n'envoie que ses messages prévus.</li>
+      <li>Un nouvel adhérent n'entre qu'après la validation d'un responsable.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p>
+    </section>
     <section><h2>Questions</h2>
-      <details><summary>Faut-il un hébergement à part, et combien ça coûte&nbsp;?</summary><p>Non. Le site public et l'espace membres sont le même logiciel, gratuit, à la même adresse. Il faut un hébergement PHP et MySQL, souvent quelques euros par mois.</p></details>
-      <details><summary>Le site n'est pas prêt&nbsp;: peut-on le cacher&nbsp;?</summary><p>Oui, en construction&nbsp;: un bandeau, un code de 6&nbsp;chiffres pour les invités, et les moteurs de recherche tenus à l'écart.</p></details>
+      <details><summary>Faut-il un hébergement à part, et combien ça coûte&nbsp;?</summary><p>Non&nbsp;: c'est le même logiciel, gratuit. Il faut un hébergement PHP et MySQL, souvent quelques euros par mois.</p></details>
+      <details><summary>Le site n'est pas prêt&nbsp;: peut-on le cacher&nbsp;?</summary><p>Oui, en construction&nbsp;: un bandeau, un code de 6&nbsp;chiffres pour les invités, les moteurs tenus à l'écart.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-nouveau-benevole.html">Un nouveau bénévole →</a></div>
   </main>
   <footer>
     <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>

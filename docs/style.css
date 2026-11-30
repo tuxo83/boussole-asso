@@ -165,3 +165,36 @@ h2.sec{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--
 .playbtn .dur{font-weight:500;opacity:.85}
 .play.on .playbtn{display:none}
 @media (max-width:520px){.play{border-width:6px;border-radius:16px}.play video{border-radius:10px}.playbtn{font-size:.9rem;padding:.55em 1em}}
+
+/* Short pages, as on the Clavarium site: a grid of short items, key points as cards, limits in a side bar */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));list-style:none;padding:0;margin:0}
+.grid li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--f);border-radius:10px;padding:12px 14px}
+.grid b{display:block}
+.grid small{color:var(--mute);font-size:.9rem}
+.does{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));list-style:none;padding:0;margin:0}
+.does li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
+.does li::before{content:"✓ ";color:var(--f)}
+.limits{border-left:4px solid var(--u);padding:4px 0 4px 14px;margin:0;list-style:none;color:var(--mute)}
+.limits li{margin:0 0 6px}
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.grille .does{grid-template-columns:1fr}
+.grille.bas-large .does{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gb .btns .btn{padding:6px 12px;font-size:.9rem}
+.demande{margin:10px 0 0;font-size:.95rem;color:var(--mute)}
+/* Design panel, round 1: one phone frame size, Clavarium layout for wide screenshots, use-case colour, lighter cards, 44 px targets */
+.two .shot.tel{max-width:320px}
+.shot img+img{margin-top:16px}
+.shot img{background:var(--card)}
+.two.grille.ordi{grid-template-columns:1fr;grid-template-areas:"a" "b" "f"}
+.grille.ordi .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grille.ordi .does{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+main:has(.kind.u) .grid li{border-top-color:var(--u)}
+main:has(.kind.u) .does li::before{color:var(--u)}
+.does li{font-weight:500}
+.does li::before{content:"✓ " / ""}
+.grid small{display:block;line-height:1.35;margin-top:2px}
+.gb .btns .btn{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:480px){h1{text-wrap:pretty}}
+.two .shot.tel.libre img{aspect-ratio:auto;object-fit:initial}
+/* Phone-screenshot pages: the grid full width (as on Clavarium), then the key points beside the phone */
+@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large):not(:has(.gg)){grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"a a" "b f"}}

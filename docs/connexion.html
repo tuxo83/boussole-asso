@@ -25,54 +25,45 @@
     <div class="page-hero">
       <span class="kind f">Fonction</span>
       <h1>Connexion sans mot de passe</h1>
-      <p class="lead">Chacun se connecte avec son adresse e‑mail&nbsp;: un lien ou un code, rien à retenir. Ceux qui gèrent l'association passent une double authentification.</p>
+      <p class="lead">Chacun se connecte avec son adresse e‑mail&nbsp;: un lien ou un code, rien à retenir.</p>
     </div>
     <p class="etapes">Adresse e‑mail → lien ou code → connecté → double authentification pour gérer</p>
     <div class="two wide grille bas-large">
-      <div class="ga">
-        <h2>Se connecter</h2>
-        <ol>
-          <li>On tape son adresse e‑mail, et rien d'autre.</li>
-          <li>Un e‑mail arrive&nbsp;: un lien, valable 15 minutes et une seule fois, et un code à 6 chiffres.</li>
-          <li>On ouvre le lien et on touche «&nbsp;Me connecter&nbsp;». Ou on tape le code.</li>
-        </ol>
-        <p>Un mot de passe, pour qui préfère&nbsp;: facultatif, 12 caractères au moins.</p>
-        <h2 id="rester-connecte">Rester connecté</h2>
-        <ul>
-          <li>Une case à la connexion, cochée d'office dans l'application du téléphone&nbsp;: 90 jours (réglable), et le délai repart à chaque utilisation.</li>
-          <li>Dans ses «&nbsp;Paramètres&nbsp;», chacun voit ses appareils&nbsp;: il en déconnecte un (un téléphone perdu) ou tous les autres. Changer de mot de passe les déconnecte aussi.</li>
-        </ul>
-      </div>
-      <div class="gb">
-        <h2 id="ensuite">Pour ceux qui gèrent</h2>
-        <ul>
-          <li>Pour gérer (cotisations, membres, pages, réglages)&nbsp;: la double authentification, une seconde preuve différente de la première, valable 12 heures (réglable). Par exemple&nbsp;: le lien, puis une clé.</li>
-          <li><strong>Clé de sécurité</strong>&nbsp;: une clé USB, l'empreinte ou le visage (Windows Hello, Touch ID), ou le téléphone. Rien à installer.</li>
-          <li><strong>Application d'authentification</strong> (FreeOTP, Aegis…), facultative&nbsp;: on scanne un code QR.</li>
-          <li>Chacun choisit quand la demander&nbsp;: seulement pour la gestion (par défaut), ou à chaque connexion.</li>
-          <li>Une clé ou une application ajoutée&nbsp;: un e‑mail prévient la personne.</li>
-        </ul>
-        <h2>Contre les robots et les curieux</h2>
-        <ul>
-          <li>Une protection invisible, sans image à déchiffrer ni service extérieur.</li>
-          <li>Essais limités&nbsp;: 5 par code, 10 par adresse en 15 minutes.</li>
-          <li>Même réponse que l'adresse soit connue ou non.</li>
-        </ul>
-      </div>
+      <div class="ga"><ul class="grid">
+        <li><b>E‑mail</b><small>son adresse, et rien d'autre</small></li>
+        <li><b>Lien</b><small>15 minutes, une seule fois</small></li>
+        <li><b>Code</b><small>6 chiffres, dans le même e‑mail</small></li>
+        <li><b>Mot de passe</b><small>facultatif, 12 caractères au moins</small></li>
+        <li id="rester-connecte"><b>Rester connecté</b><small>90 jours, réglable</small></li>
+        <li><b>Appareils</b><small>en déconnecter un, ou tous</small></li>
+        <li><b>Clé de sécurité</b><small>USB, empreinte, visage, téléphone</small></li>
+        <li><b>Application de codes</b><small>FreeOTP, Aegis…</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Pour gérer&nbsp;: une seconde preuve, différente de la première, valable 12 heures (réglable). Par exemple&nbsp;: le lien, puis le mot de passe ou une clé.</li>
+        <li>Une clé ou une application ajoutée&nbsp;: un e‑mail prévient la personne.</li>
+        <li>Contre les robots&nbsp;: une protection invisible et des essais limités.</li>
+      </ul></div>
       <figure class="shot tel libre gf"><img src="captures/demo-connexion-code-telephone-5.png" alt="Sur téléphone, après avoir donné son adresse : « Vérifiez vos e-mails », le lien envoyé, ou le code à 6 chiffres à saisir" loading="lazy"><figcaption>«&nbsp;Si l'adresse est connue&nbsp;»&nbsp;: le même message s'affiche pour une adresse inconnue.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Sans adresse e‑mail, pas de compte.</li><li>Si les e‑mails du site n'arrivent pas, seul le mot de passe permet d'entrer.</li><li>Pas de connexion par un compte Google ou Facebook.</li><li>«&nbsp;Rester connecté&nbsp;» n'est pas proposé à qui demande la double authentification à chaque connexion, ni à un compte de démonstration.</li></ul></section>
+    <section><h2>Limites</h2><ul class="limits">
+      <li>Sans adresse e‑mail, pas de compte.</li>
+      <li>Si les e‑mails du site n'arrivent pas, seul le mot de passe permet d'entrer.</li>
+      <li>Pas de connexion par un compte Google ou Facebook.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p>
+    </section>
     <section><h2>Questions</h2>
-      <details><summary>Un téléphone perdu ouvre-t-il la gestion&nbsp;?</summary><p>Non. Il rouvre seulement la connexion simple&nbsp;: consulter, s'inscrire. La gestion, la sécurité du compte et les clés d'API redemandent la double authentification.</p></details>
-      <details><summary>Le lien s'ouvre dans le mauvais navigateur&nbsp;?</summary><p>Tapez le code à 6 chiffres du même e‑mail, là où vous voulez être connecté&nbsp;: dans l'application installée, par exemple.</p></details>
-      <details><summary>Et si je n'ai pas ma clé sur moi&nbsp;?</summary><p>Un autre moyen est proposé. Entré avec le mot de passe&nbsp;: un code par e‑mail. Entré par le lien&nbsp;: le mot de passe.</p></details>
+      <details><summary>Un téléphone perdu ouvre-t-il la gestion&nbsp;?</summary><p>Non&nbsp;: la gestion, la sécurité du compte et les clés d'API redemandent la double authentification.</p></details>
+      <details><summary>Le lien s'ouvre dans le mauvais navigateur&nbsp;?</summary><p>Tapez le code à 6 chiffres là où vous voulez être connecté.</p></details>
+      <details><summary>Et si je n'ai pas ma clé sur moi&nbsp;?</summary><p>Un autre moyen est proposé&nbsp;: un code par e‑mail, ou le mot de passe.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-lea.html">Léa, tout au téléphone →</a></div>
   </main>
   <footer>
     <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>
