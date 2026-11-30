@@ -105,8 +105,8 @@ legend { font-weight: 600; padding: 0 .35rem; }
 .champ > label, .champ .libelle { font-weight: 600; font-size: .95rem; }
 .champ input, .champ textarea, .champ select, .en-ligne select, .en-ligne input[type="text"], .en-ligne input[type="email"] { font: inherit; min-height: var(--cible); padding: .5rem .75rem; border: 1px solid var(--bordure-forte); border-radius: var(--rayon-petit); background: #fff; color: var(--texte); transition: border-color .15s, box-shadow .15s; }
 .champ input:focus, .champ textarea:focus, .champ select:focus, .en-ligne select:focus, .en-ligne input:focus { border-color: var(--couleur-principale); box-shadow: 0 0 0 3px var(--principale-moyen); outline: none; }
-.champ input[type="file"], input[type="file"] { font: inherit; font-size: .92rem; border: 1.5px dashed var(--bordure-forte); border-radius: var(--rayon-petit); padding: .5rem; max-width: 100%; }
-input[type="file"]::file-selector-button { font: inherit; font-weight: 600; min-height: 36px; margin-right: .75rem; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--couleur-principale); background: var(--fond); color: var(--couleur-principale); cursor: pointer; }
+.champ input[type="file"], input[type="file"] { font: inherit; font-size: .875rem; white-space: normal; border: 1.5px dashed var(--bordure-forte); border-radius: var(--rayon-petit); padding: .5rem; width: 100%; max-width: 100%; box-sizing: border-box; }
+input[type="file"]::file-selector-button { font: inherit; font-weight: 600; min-height: 36px; margin: 0 .5rem .35rem 0; padding: 0 .8rem; border-radius: 999px; border: 1.5px solid var(--couleur-principale); background: var(--fond); color: var(--couleur-principale); cursor: pointer; }
 .champ small { color: var(--texte-doux); }
 .champ .erreur { color: #a3192b; }
 .case { display: flex; align-items: center; gap: .65rem; min-height: var(--cible); margin: .1rem 0; padding: 0 .6rem; border-radius: var(--rayon-petit); cursor: pointer; }
