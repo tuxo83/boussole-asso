@@ -66,7 +66,7 @@ await shot(phone, true, '/compte/cles', 'cles-ia-cle-telephone', { clip: ['Une c
 // A key date with its e-mail reminder: the form opened, organiser view
 await shot(phone, true, '/espace/restauration-de-la-lanterne', 'rappel-date-telephone', { orga: true, click: 'summary:has-text("Ajouter une date")', clip: ['Dates clés', 'Délais choisis', 'dernier'] });
 await shot(phone, true, '/admin/parametres', 'reglages-apparence-telephone', { clip: ['Logo', 'Choisir une couleur foncée'] });
-await shot(phone, false, '/', 'accueil-couleurs-telephone');
+await shot(phone, false, '/', 'accueil-couleurs-telephone', { top: true, clip: ['Les Amis du Phare', 'Espace membres', 'premier', 20] });
 await shot(phone, true, '/compte/parametres', 'appareils-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils'] });
 // The install tile: its button shows only when the browser offers the install, so it is shown here as the phone would
 await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), clip: ['Appareils connectés', 'Installer'] });
@@ -79,7 +79,7 @@ await shot(phone, true, '/espace/randonnee-du-sentier-des-douaniers', 'liste-att
 await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place-a-payer-telephone', { clip: ['Déroulement', 'Je ne viens pas'] });
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
-await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 70] });
+await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 80] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
 await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 6] });
@@ -89,6 +89,6 @@ await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-o
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });
-await shot(bureau, true, '/?edition=1', 'accueil-modifier-ordinateur', { top: true, hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 8] });
+await shot(bureau, true, '/?edition=1', 'accueil-modifier-ordinateur', { top: true, hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 22] });
 await shot(desk, true, '/?edition=0', 'fin-edition');
 await browser.close();
