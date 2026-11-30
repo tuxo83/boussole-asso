@@ -47,7 +47,7 @@ section{padding:34px 0 6px}
 h2{font-size:1.3rem;margin:0 0 14px}
 
 /* site map: features left, use cases right, the web host in the middle */
-.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,1.15fr);gap:0 40px;align-items:center;margin:26px 0 8px}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,1.15fr);gap:0 40px;align-items:start;margin:26px 0 8px}
 .col{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1.5px dashed;border-radius:14px}
 .col.f{border-color:var(--f)}.col.u{border-color:var(--u)}
 .lbl{grid-column:1/-1;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
@@ -87,18 +87,25 @@ dialog.mapdlg::backdrop{background:rgba(0,0,0,.45)}
 
 /* screenshots */
 .shots{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:14px;align-items:start}
-.shot{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.shot img{width:100%;height:auto}
+/* Screenshots framed like a screen (same bezel as the explainer video), so they read as captures */
+.shot{margin:0}
+.shot img{display:block;box-sizing:border-box;width:100%;height:auto;border:8px solid #15171a;border-radius:18px;background:#15171a;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.shot.tel img{border-width:7px;border-radius:24px}
 .shot.tel img{aspect-ratio:9/17;object-fit:cover;object-position:top}
 .shot.libre img{aspect-ratio:auto}
 .two .shot.libre{max-width:360px;justify-self:center}
 /* a page whose screenshot sits between two blocks of text on a phone, beside both on a computer */
 .two.grille{grid-template-areas:"a f" "b f";grid-template-rows:auto 1fr;align-items:start}.grille .ga{grid-area:a}.grille .gb{grid-area:b}.grille .gf{grid-area:f}
 .two.grille.bas-large{grid-template-areas:"a f" "b b"}
+/* Officer pages: the computer screenshot, wide, under the two text columns (the phone one on a phone, via <picture>) */
+.two.grille.ordi{grid-template-areas:"a b" "f f";grid-template-rows:auto auto}
+.two .shot.ordi{max-width:none;justify-self:stretch}
+.shot.ordi picture{display:block}
 .two.grille:has(.gg){grid-template-areas:"a f" "b g";grid-template-rows:auto auto}.grille .gg{grid-area:g}
-@media (max-width:820px){.two.grille{grid-template-areas:"a" "f" "b";grid-template-rows:none}.two.grille:has(.gg){grid-template-areas:"a" "f" "b" "g"}.two.grille.bas-large{grid-template-areas:"a" "f" "b"}}
+@media (max-width:820px){.two.grille{grid-template-areas:"a" "f" "b";grid-template-rows:none}.two.grille:has(.gg){grid-template-areas:"a" "f" "b" "g"}.two.grille.bas-large{grid-template-areas:"a" "f" "b"}.two.grille.ordi{grid-template-areas:"a" "f" "b"}.two .shot.ordi{max-width:360px;justify-self:center}.shot.ordi img{border-width:7px;border-radius:24px}}
 .shot.pc img{aspect-ratio:16/10;object-fit:cover;object-position:top}
-.shot figcaption{font-size:.875rem;color:var(--mute);padding:6px 10px;border-top:1px solid var(--line)}
+.shot figcaption{font-size:.875rem;color:var(--mute);padding:8px 4px 0}
+.shot figcaption::before{content:"Capture · ";font-weight:600;color:var(--ink,inherit)}
 @media (max-width:820px){.shots{grid-template-columns:1fr 1fr}.shots .pc{grid-column:1/-1}}
 
 /* inner pages */
@@ -158,3 +165,43 @@ h2.sec{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--
 .playbtn .dur{font-weight:500;opacity:.85}
 .play.on .playbtn{display:none}
 @media (max-width:520px){.play{border-width:6px;border-radius:16px}.play video{border-radius:10px}.playbtn{font-size:.9rem;padding:.55em 1em}}
+
+/* Short pages, as on the Clavarium site: a grid of short items, key points as cards, limits in a side bar */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));list-style:none;padding:0;margin:0}
+.grid li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--f);border-radius:10px;padding:12px 14px}
+.grid b{display:block}
+.grid small{color:var(--mute);font-size:.9rem}
+.does{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));list-style:none;padding:0;margin:0}
+.does li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
+.does li::before{content:"✓ ";color:var(--f)}
+.limits{border-left:4px solid var(--u);padding:4px 0 4px 14px;margin:0;list-style:none;color:var(--mute)}
+.limits li{margin:0 0 6px}
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.grille .does{grid-template-columns:1fr}
+.grille.bas-large .does{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gb .btns .btn{padding:6px 12px;font-size:.9rem}
+.demande{margin:10px 0 0;font-size:.95rem;color:var(--mute)}
+/* Design panel, round 1: one phone frame size, Clavarium layout for wide screenshots, use-case colour, lighter cards, 44 px targets */
+.two .shot.tel{max-width:320px}
+.shot img+img{margin-top:16px}
+.shot img{background:var(--card)}
+.two.grille.ordi{grid-template-columns:1fr;grid-template-areas:"a" "b" "f"}
+.grille.ordi .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grille.ordi .does{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+main:has(.kind.u) .grid li{border-top-color:var(--u)}
+main:has(.kind.u) .does li::before{color:var(--u)}
+.does li{font-weight:500}
+.does li::before{content:"✓ " / ""}
+.grid small{display:block;line-height:1.35;margin-top:2px}
+.gb .btns .btn{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:480px){h1{text-wrap:pretty}}
+.two .shot.tel.libre img{aspect-ratio:auto;object-fit:initial}
+/* Phone-screenshot pages: the grid full width (as on Clavarium), then the key points beside the phone */
+@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large):not(:has(.gg)){grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"a a" "b f"}}
+/* Round 2: limits beside the phone screenshot (no empty column), 6 items as 3 × 2, 2 columns on a phone */
+.gb .lim{margin-top:22px}
+.gb .lim h2{margin:0 0 10px}
+@media (min-width:821px){.grille .grid:has(>li:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grille.ordi .grid,.grille .grid{grid-template-columns:1fr 1fr}}
+@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large) .shot.tel{max-width:280px}}
+.col.f::after,.col.u::after{top:70px}

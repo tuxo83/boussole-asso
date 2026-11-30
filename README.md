@@ -41,4 +41,4 @@ Chaque changement passe par branche → dev → preprod → main. Ce qui se voit
 
 ## Licence
 
-À choisir.
+MIT. Voir `LICENSE`.
