@@ -47,7 +47,7 @@ section{padding:34px 0 6px}
 h2{font-size:1.3rem;margin:0 0 14px}
 
 /* site map: features left, use cases right, the web host in the middle */
-.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,1.15fr);gap:0 40px;align-items:center;margin:26px 0 8px}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,1.15fr);gap:0 40px;align-items:start;margin:26px 0 8px}
 .col{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1.5px dashed;border-radius:14px}
 .col.f{border-color:var(--f)}.col.u{border-color:var(--u)}
 .lbl{grid-column:1/-1;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
@@ -197,4 +197,10 @@ main:has(.kind.u) .does li::before{color:var(--u)}
 @media (max-width:480px){h1{text-wrap:pretty}}
 .two .shot.tel.libre img{aspect-ratio:auto;object-fit:initial}
 /* Phone-screenshot pages: the grid full width (as on Clavarium), then the key points beside the phone */
-@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large):not(:has(.gg)){grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"a a" "b f"}}
+@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large):not(:has(.gg)){grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"a a" "b f"}}
+/* Round 2: limits beside the phone screenshot (no empty column), 6 items as 3 × 2, 2 columns on a phone */
+.gb .lim{margin-top:22px}
+.gb .lim h2{margin:0 0 10px}
+@media (min-width:821px){.grille .grid:has(>li:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grille.ordi .grid,.grille .grid{grid-template-columns:1fr 1fr}}
+@media (min-width:821px){.two.grille:not(.ordi):not(.bas-large) .shot.tel{max-width:280px}}
