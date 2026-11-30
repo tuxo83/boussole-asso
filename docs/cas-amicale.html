@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une amicale : un site simple, toujours à jour · Boussole</title>
+<meta name="description" content="Une page d'accueil, les prochaines rencontres, un formulaire de contact et un bouton « Adhérer » : l'amicale a son site, et il se tient à jour seul.">
+<link rel="canonical" href="https://boussole-asso.org/cas-amicale.html">
+<meta property="og:url" content="https://boussole-asso.org/cas-amicale.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-cas-amicale-1.png">
+<meta property="og:title" content="Une amicale : un site simple, toujours à jour · Boussole">
+<meta property="og:description" content="Une page d'accueil, les prochaines rencontres, un formulaire de contact et un bouton « Adhérer » : l'amicale a son site, et il se tient à jour seul.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind u">Cas d'usage</span>
+      <h1>Une amicale&nbsp;: un site simple, toujours à jour</h1>
+      <p class="lead">Une page d'accueil, les prochaines rencontres, un formulaire de contact et un bouton «&nbsp;Adhérer&nbsp;»&nbsp;: l'amicale a son site, et il se tient à jour seul.</p>
+    </div>
+    <p class="etapes">Accueil → prochains événements → «&nbsp;Adhérer&nbsp;» → contact</p>
+    <div class="two wide grille">
+      <div class="ga">
+        <h2>L'accueil</h2>
+        <ol>
+          <li>Gérard, qui a le droit «&nbsp;Publications&nbsp;», pose des blocs sur l'accueil&nbsp;: un texte, une photo, des chiffres clés. Sans code, et une erreur se corrige sur la page même.</li>
+          <li>Le bloc des 3&nbsp;prochains événements, ou l'agenda complet&nbsp;: chaque rencontre créée dans <a href="espaces.html">Espaces</a> s'y affiche seule, sans retoucher l'accueil. Une rencontre réservée aux membres montre seulement «&nbsp;Événement des membres&nbsp;» et sa date.</li>
+          <li>Le bouton «&nbsp;Adhérer&nbsp;» mène au formulaire HelloAsso de l'amicale.</li>
+        </ol>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-accueil-agenda-telephone-1.png" alt="L'accueil au téléphone, vu par un visiteur : les trois prochains événements, deux cartes de présentation, puis le bouton pour adhérer" loading="lazy"><figcaption>Ce que voit un visiteur au téléphone&nbsp;: les prochains événements (ceux des membres, sans détail&nbsp;; la visite «&nbsp;Ouvert à tous&nbsp;» est publique), deux cartes, puis «&nbsp;Adhérer&nbsp;».</figcaption></figure>
+      <div class="gb">
+        <h2>Les messages, les nouveaux</h2>
+        <ul>
+          <li>Le formulaire de contact&nbsp;: le visiteur choisit son motif et écrit. Le message part par e‑mail, et il est gardé dans «&nbsp;Messages reçus&nbsp;», pour les administrateurs. L'adresse de l'amicale ne s'affiche nulle part.</li>
+          <li>Payée par un nouveau, l'adhésion arrive «&nbsp;en attente de validation&nbsp;» (connexion HelloAsso, ou import du fichier CSV de HelloAsso). «&nbsp;Valider&nbsp;» lui ouvre l'accès.</li>
+        </ul>
+        <p>Voir aussi&nbsp;: <a href="site-public.html">Site public</a>, <a href="rappels-et-contact.html">Contact</a>, <a href="membres.html">Membres</a>, <a href="a-vos-couleurs.html">À vos couleurs</a>.</p>
+      </div>
+    </div>
+    <section><h2>Limites</h2><ul><li>Pas de mise en page libre ni de code HTML&nbsp;: les blocs se suivent de haut en bas.</li><li>Pas de lettre d'information&nbsp;: le site n'envoie que ses messages prévus.</li><li>Une seule langue&nbsp;: pas de version anglaise des pages.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Faut-il un hébergement à part, et combien ça coûte&nbsp;?</summary><p>Non. Le site public et l'espace membres sont le même logiciel, gratuit, à la même adresse. Il faut un hébergement PHP et MySQL, souvent quelques euros par mois.</p></details>
+      <details><summary>Le site n'est pas prêt&nbsp;: peut-on le cacher&nbsp;?</summary><p>Oui, en construction&nbsp;: un bandeau, un code de 6&nbsp;chiffres pour les invités, et les moteurs de recherche tenus à l'écart.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-nouveau-benevole.html">Un nouveau bénévole →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

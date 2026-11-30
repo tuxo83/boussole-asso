@@ -195,7 +195,8 @@ return [
         }],
         // Quand demander la double authentification : à chaque connexion, ou seulement pour la gestion
         ['POST', '/compte/double-authentification/moment', function () {
-            $member = require_member();
+            // Same guard as the other security settings: lowering the protection asks for the proofs it lowers
+            $member = securite_membre();
             compte_demo_refuser($member);
             $chaque = ($_POST['mfa_connexion'] ?? '') === '1' ? 1 : 0;
             db_query('UPDATE membre SET mfa_connexion = ? WHERE id = ?', [$chaque, $member['id']]);

@@ -179,6 +179,9 @@ function api_membre_modifier(array $args): array
         }
     }
     if (array_key_exists('actif', $args) && (int) $cible['id'] !== (int) $member['id']) {
+        if (!$args['actif'] && ($refus = desactivation_refusee($member, $cible)) !== null) {
+            throw new ApiErreur($refus, 403);
+        }
         $champs['actif'] = $args['actif'] ? 1 : 0;
     }
     if (array_key_exists('compte_demo', $args)) {
@@ -193,6 +196,7 @@ function api_membre_modifier(array $args): array
     if ($champs) {
         db_query('UPDATE membre SET ' . implode(', ', array_map(fn($c) => "$c = ?", array_keys($champs))) . ' WHERE id = ?', [...array_values($champs), $cible['id']]);
         if (($champs['actif'] ?? 1) === 0) {
+            db_query('DELETE FROM droit_plateforme WHERE membre_id = ?', [$cible['id']]); // as on the site: a deactivated account keeps no right
             membre_deconnecter_partout((int) $cible['id']);
         }
         if (isset($champs['compte_demo']) && $champs['compte_demo'] !== (int) $cible['compte_demo']) {
@@ -354,7 +358,7 @@ function api_equipe_ajouter(string $slug, string $email, string $niveau, string 
         throw new ApiErreur($personne === null ? 'Aucun membre actif avec cet e-mail' : 'Niveau : ' . implode(', ', array_keys(ESPACE_NIVEAUX)), $personne === null ? 404 : 400);
     }
     db_query('REPLACE INTO espace_membre (espace_id, membre_id, niveau, libelle) VALUES (?, ?, ?, ?)', [$espace['id'], $personne['id'], $niveau, mb_substr(trim($libelle), 0, 100)]);
-    journal($espace['id'], $member, 'Équipe : ' . membre_nom($personne) . ' (' . ESPACE_NIVEAUX[$niveau] . ')');
+    journal($espace['id'], $member, 'Équipe : ' . membre_nom($personne) . ', ' . ESPACE_NIVEAUX[$niveau]);
     return api_espace($slug);
 }
 
@@ -405,7 +409,7 @@ function api_date_cle_ajouter(string $slug, string $date, string $libelle): arra
         throw new ApiErreur('Date (AAAA-MM-JJ) et libellé obligatoires');
     }
     db_query('INSERT INTO jalon (espace_id, date_jalon, libelle) VALUES (?, ?, ?)', [$espace['id'], $date, $libelle]);
-    journal($espace['id'], $member, "Date clé ajoutée : $libelle ($date)");
+    journal($espace['id'], $member, "Date clé ajoutée : $libelle (" . date('d/m/Y', strtotime($date)) . ')');
     return api_espace($slug);
 }
 

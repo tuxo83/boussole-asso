@@ -14,7 +14,7 @@
 <?php endif ?>
 <form method="post" action="<?= e(url('/compte/cles')) ?>" class="formulaire">
   <?= csrf_field() ?>
-  <?= c_champ('libelle', 'Nom de la clé', ['requis' => true, 'max' => 100, 'aide' => 'Ex. « Assistant IA, rédaction des pages ».']) ?>
+  <?= c_champ('libelle', 'Nom de la clé', ['requis' => true, 'max' => 100, 'aide' => 'Ex. « Mon IA, rédaction des pages ».']) ?>
   <?= c_champ('portee', 'Portée', ['type' => 'select', 'valeur' => 'lecture', 'choix' => ['lecture' => 'Lecture seule', 'ecriture' => 'Lecture et écriture'] + (is_admin(current_member()) ? ['admin' => 'Administration (réglages du site, membres)'] : []), 'aide' => 'Toujours dans la limite de vos propres droits.']) ?>
   <?= c_champ('duree', 'Durée de validité', ['type' => 'select', 'valeur' => '30', 'choix' => CLE_DUREES]) ?>
   <button type="submit" class="bouton bouton-principal">Créer la clé</button>

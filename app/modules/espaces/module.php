@@ -211,7 +211,7 @@ return [
                 redirect('/espace/' . $espace['slug']);
             }
             db_query('INSERT INTO jalon (espace_id, date_jalon, libelle, destinataires) VALUES (?, ?, ?, ?)', [$espace['id'], $date, $libelle, ($_POST['destinataires'] ?? '') === 'equipe' ? 'equipe' : 'binome']);
-            journal($espace['id'], $member, "Date clé ajoutée : $libelle ($date)");
+            journal($espace['id'], $member, "Date clé ajoutée : $libelle (" . date('d/m/Y', strtotime($date)) . ')');
             redirect('/espace/' . $espace['slug']);
         }],
         ['POST', '/espace/{slug}/jalons/{id}/supprimer', function (array $p) {
