@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion par e-mail, sans mot de passe · Boussole</title>
+<meta name="description" content="Chacun se connecte avec son adresse e-mail : un lien ou un code, rien à retenir. Ceux qui gèrent l'association passent une double authentification.">
+<link rel="canonical" href="https://boussole-asso.org/connexion.html">
+<meta property="og:url" content="https://boussole-asso.org/connexion.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://boussole-asso.org/captures/og-connexion-3.png">
+<meta property="og:title" content="Connexion par e-mail, sans mot de passe · Boussole">
+<meta property="og:description" content="Un lien ou un code par e-mail, rien à retenir. Une double authentification pour ceux qui gèrent.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>boussole</a>
+    <nav><a href="installer.html">Installer</a><a href="questions.html" class="opt">Questions</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="page-hero">
+      <span class="kind f">Fonction</span>
+      <h1>Connexion sans mot de passe</h1>
+      <p class="lead">Chacun se connecte avec son adresse e-mail : un lien ou un code, rien à retenir. Ceux qui gèrent l'association passent une double authentification.</p>
+    </div>
+    <p class="etapes">Adresse e-mail → lien ou code → connecté → double authentification pour gérer</p>
+    <div class="two wide grille bas-large">
+      <div class="ga">
+        <h2>Se connecter</h2>
+        <ol>
+          <li>On tape son adresse e-mail, et rien d'autre.</li>
+          <li>Un e-mail arrive : un lien, valable 15 minutes et une seule fois, et un code à 6 chiffres.</li>
+          <li>On ouvre le lien et on touche «&nbsp;Me connecter&nbsp;». Ou on tape le code.</li>
+        </ol>
+        <p>Un mot de passe, pour qui préfère : facultatif, 12 caractères au moins.</p>
+        <h2 id="rester-connecte">Rester connecté</h2>
+        <ul>
+          <li>Une case à la connexion, cochée d'office dans l'application du téléphone : 90 jours (réglable), et le délai repart à chaque utilisation.</li>
+          <li>Dans ses «&nbsp;Paramètres&nbsp;», chacun voit ses appareils : il en déconnecte un (un téléphone perdu) ou tous les autres. Changer de mot de passe les déconnecte aussi.</li>
+        </ul>
+      </div>
+      <div class="gb">
+        <h2 id="ensuite">Pour ceux qui gèrent</h2>
+        <ul>
+          <li>Pour gérer (cotisations, membres, pages, réglages) : la double authentification, une seconde preuve différente de la première, valable 12 heures (réglable). Par exemple : le lien, puis une clé.</li>
+          <li><strong>Clé de sécurité</strong> : une clé USB, l'empreinte ou le visage (Windows Hello, Touch ID), ou le téléphone. Rien à installer.</li>
+          <li><strong>Application d'authentification</strong> (FreeOTP, Aegis…), facultative : on scanne un code QR.</li>
+          <li>Chacun choisit quand la demander : seulement pour la gestion (par défaut), ou à chaque connexion.</li>
+          <li>Une clé ou une application ajoutée : un e-mail prévient la personne.</li>
+        </ul>
+        <h2>Contre les robots et les curieux</h2>
+        <ul>
+          <li>Une protection invisible, sans image à déchiffrer ni service extérieur.</li>
+          <li>Essais limités : 5 par code, 10 par adresse en 15 minutes.</li>
+          <li>Même réponse que l'adresse soit connue ou non.</li>
+        </ul>
+      </div>
+      <figure class="shot tel libre gf"><img src="captures/demo-connexion-code-telephone-5.png" alt="Sur téléphone, après avoir donné son adresse : « Vérifiez vos e-mails », le lien envoyé, ou le code à 6 chiffres à saisir" loading="lazy"><figcaption>Le lien part par e-mail, avec un code à 6 chiffres à taper ici.</figcaption></figure>
+    </div>
+    <section><h2>Limites</h2><ul><li>Sans adresse e-mail, pas de compte.</li><li>Si les e-mails du site n'arrivent pas, seul le mot de passe permet d'entrer.</li><li>Pas de connexion par un compte Google ou Facebook.</li><li>«&nbsp;Rester connecté&nbsp;» n'est pas proposé à qui demande la double authentification à chaque connexion, ni à un compte de démonstration.</li></ul></section>
+    <section><h2>Questions</h2>
+      <details><summary>Un téléphone perdu ouvre-t-il la gestion ?</summary><p>Non. Il rouvre seulement la connexion simple : consulter, s'inscrire. La gestion, la sécurité du compte et les clés d'API redemandent la double authentification. On le déconnecte depuis un autre appareil.</p></details>
+      <details><summary>Le lien s'ouvre dans le mauvais navigateur ?</summary><p>Tapez le code à 6 chiffres du même e-mail, là où vous voulez être connecté : dans l'application installée, par exemple.</p></details>
+      <details><summary>Et si je n'ai pas ma clé sur moi ?</summary><p>Un autre moyen est proposé : un code par e-mail si vous êtes entré avec le mot de passe, le mot de passe si vous êtes entré par le lien.</p></details>
+    </section>
+    <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-lea.html">Léa, tout au téléphone →</a></div>
+  </main>
+  <footer>
+    <p class="cmd-label">Installer, en un fichier :</p>
+    <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
+    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+<script src="annotepage.js" defer></script>
+</body>
+</html>

@@ -86,6 +86,7 @@ check "alice : réglages refusés" "$(c "$U/admin/parametres")" "403 "
 DAN=$(sql "SELECT id FROM membre WHERE email = 'dan@example.org'")
 post "$U/admin/membres" "$U/admin/membres/$DAN" -d 'prenom=Dan&actif=1&droits[]=admin' >/dev/null
 check "alice ne peut pas donner de droits" "$(sql "SELECT COUNT(*) FROM droit_plateforme WHERE membre_id = $DAN")" "0"
+check "alice (droit « membres ») ne peut pas désactiver l'administrateur" "$(post "$U/admin/membres" "$U/admin/membres/$ADMIN" -d 'prenom=Admin' >/dev/null; sql "SELECT CONCAT(actif, ' ', (SELECT COUNT(*) FROM droit_plateforme WHERE membre_id = $ADMIN AND droit = 'admin')) FROM membre WHERE id = $ADMIN")" "1 1"
 # Archiver / supprimer un espace
 as bob
 check "bob (n°2) archive le comité" "$(post "$U/espace/comite-de-direction" "$U/espace/comite-de-direction/archiver")" "303 $U/espace/comite-de-direction"

@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 .top nav{display:flex;gap:14px}
 .top nav a{color:var(--mute);text-decoration:none;font-weight:600}
 .top nav a[aria-current]{color:var(--ink)}
-@media (max-width:480px){.top nav .opt{display:none}}
+@media (max-width:480px){.top nav .opt,.top nav a[href^="https://github.com"]{display:none}}
 
 /* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
@@ -64,7 +64,20 @@ h2{font-size:1.3rem;margin:0 0 14px}
 .srv span{color:var(--mute);font-size:.85rem}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
 .chips i{font:600 .74rem var(--mono);font-style:normal;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
-@media (max-width:820px){.map{grid-template-columns:1fr;gap:14px}.col.f::after,.col.u::after{display:none}.srv{order:-1}}
+.col a[aria-current]{outline:2px solid var(--ink);outline-offset:1px}
+.col div.it{opacity:.6;border-style:dashed}
+
+/* the menu: the map in a dialog */
+.menu{white-space:nowrap;font-weight:600;font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+dialog.mapdlg{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:14px 18px 20px}
+dialog.mapdlg::backdrop{background:rgba(0,0,0,.45)}
+.mapdlg .bar{display:flex;align-items:center;justify-content:space-between}
+.mapdlg .x{font-size:1.6rem;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;min-width:44px;min-height:44px}
+
+.mapdlg .map{margin-top:10px}
+.maprow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:16px 0 0;font-weight:600}
+.maprow a{color:var(--mute);text-decoration:none}
+@media (max-width:820px){.map{grid-template-columns:1fr;gap:14px}.col.f::after,.col.u::after{display:none}.srv{order:1}}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
@@ -77,8 +90,15 @@ h2{font-size:1.3rem;margin:0 0 14px}
 .shot{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
 .shot img{width:100%;height:auto}
 .shot.tel img{aspect-ratio:9/17;object-fit:cover;object-position:top}
+.shot.libre img{aspect-ratio:auto}
+.two .shot.libre{max-width:360px;justify-self:center}
+/* a page whose screenshot sits between two blocks of text on a phone, beside both on a computer */
+.two.grille{grid-template-areas:"a f" "b f";grid-template-rows:auto 1fr;align-items:start}.grille .ga{grid-area:a}.grille .gb{grid-area:b}.grille .gf{grid-area:f}
+.two.grille.bas-large{grid-template-areas:"a f" "b b"}
+.two.grille:has(.gg){grid-template-areas:"a f" "b g";grid-template-rows:auto auto}.grille .gg{grid-area:g}
+@media (max-width:820px){.two.grille{grid-template-areas:"a" "f" "b";grid-template-rows:none}.two.grille:has(.gg){grid-template-areas:"a" "f" "b" "g"}.two.grille.bas-large{grid-template-areas:"a" "f" "b"}}
 .shot.pc img{aspect-ratio:16/10;object-fit:cover;object-position:top}
-.shot figcaption{font-size:.8rem;color:var(--mute);padding:6px 10px;border-top:1px solid var(--line)}
+.shot figcaption{font-size:.875rem;color:var(--mute);padding:6px 10px;border-top:1px solid var(--line)}
 @media (max-width:820px){.shots{grid-template-columns:1fr 1fr}.shots .pc{grid-column:1/-1}}
 
 /* inner pages */
@@ -87,10 +107,12 @@ h2{font-size:1.3rem;margin:0 0 14px}
 .kind.f{background:var(--f-bg);color:var(--f)}
 .page-hero{padding:26px 0 6px}
 .page-hero .lead{margin-left:0}
+.etapes{font-weight:650;color:var(--mute);margin:14px 0 18px}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
 .flow b{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:650}
 .flow b.me{border-color:var(--u);background:var(--u-bg)}
 .flow i{color:var(--mute);font-style:normal}
+.two>div>h2:not(:first-child){margin-top:26px}
 .two{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
 .two.wide{grid-template-columns:1fr 1fr}
 @media (max-width:820px){.two,.two.wide{grid-template-columns:1fr}}

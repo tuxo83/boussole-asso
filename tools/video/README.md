@@ -30,3 +30,7 @@ La vidéo de présentation du site (`docs/video/explainer-fr.mp4`) n'est jamais 
 En sortie, dans `docs/video` : `explainer-fr.mp4` (1920x1080, sous-titres français intégrés), `explainer-fr.vtt` (pour la page) et `explainer-fr-poster.png`.
 
 Il faut ffmpeg avec libx264. La voix est Pocket TTS de Kyutai (MIT), voix du lecteur 12080 du corpus CML-TTS (CC BY 4.0), choisie parmi 36 voix natives pour sa mélodie et sa netteté. Pas de ralentissement : il endormait la voix.
+
+## Mesurer la voix
+
+Les outils et la méthode pour juger une voix avec des chiffres sont dans [mesure/](mesure/README.md).

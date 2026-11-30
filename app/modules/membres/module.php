@@ -60,6 +60,11 @@ return [
                 membre_deconnecter_partout((int) $cible['id'], (int) $cible['id'] === (int) $gestionnaire['id']);
                 journal_compte((int) $cible['id'], $gestionnaire, 'E-mail changé : ' . $cible['email'] . ' → ' . $email);
             }
+            // An administrator is deactivated only by another one, and never the last
+            if (empty($_POST['actif']) && (int) $cible['id'] !== (int) $gestionnaire['id'] && ($refus = desactivation_refusee($gestionnaire, $cible)) !== null) {
+                $_POST['actif'] = '1';
+                flash('erreur', $refus);
+            }
             db_query('UPDATE membre SET prenom = ?, nom = ?, type_membre_id = ?, actif = ? WHERE id = ?', [
                 mb_substr(trim((string) ($_POST['prenom'] ?? '')), 0, 100),
                 mb_substr(trim((string) ($_POST['nom'] ?? '')), 0, 100),

@@ -1,3 +1,99 @@
+/* THE SITE MAP, shared (as on Clavarium's site): the home's main visual ([data-map]) and the menu of every page
+   (the « Menu » button opens it in a dialog). Blue = what Boussole does, terracotta = for whom.
+   A feature without its own page yet points to the page that shows it best. */
+(function () {
+  var F = [
+    ['Site public', 'site-public.html', 'pages, prochaines sorties'],
+    ['Agenda', 'agenda.html', "vœux, liste d'attente"],
+    ['Cotisations', 'cotisations.html', 'qui est à jour'],
+    ['Membres', 'membres.html', 'arrivées, validations'],
+    ['Espaces', 'espaces.html', 'comités, projets, comptes rendus'],
+    ['Connexion', 'connexion.html', 'lien, code, empreinte'],
+    ['Rappels et contact', 'rappels-et-contact.html', 'par e-mail, avant chaque date'],
+    ['Votre IA', 'ia-mcp.html', 'avec vos droits'],
+    ['Sur le téléphone', 'telephone.html', 'application installable'],
+    ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs']
+  ];
+  var U = [
+    ['Monique, 74 ans', 'cas-monique.html', 'un simple lien'],
+    ['Léa, 26 ans', 'cas-lea.html', 'tout au téléphone'],
+    ['Le trésorier', 'cas-tresorier.html', 'relance en un geste'],
+    ['Le président', 'cas-president.html', 'la météo des sujets'],
+    ['Hugo, 31 ans', 'cas-hugo.html', "l'agenda en deux gestes"],
+    ['Anne, un club de sport', 'cas-anne.html', 'saisons, types de membres'],
+    ['La secrétaire', 'cas-secretaire.html', "l'AG, les comptes rendus"],
+    ['Un club de randonnée', 'cas-randonnee.html', 'des places pour chacun'],
+    ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant'],
+    ['Une amicale', 'cas-amicale.html', 'un site simple, à jour'],
+    ['Un nouveau bénévole', 'cas-nouveau-benevole.html', 'reprend un projet']
+  ];
+  var here = location.pathname.split('/').pop() || 'index.html';
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function col(kind, label, items) {
+    var c = el('nav', 'col ' + kind);
+    c.setAttribute('aria-label', label);
+    c.appendChild(el('div', 'lbl', label));
+    items.forEach(function (it) {
+      var a = it[1] ? el('a') : el('div', 'it');
+      if (it[1]) {
+        a.href = it[1];
+        if (it[1] === here) a.setAttribute('aria-current', 'page');
+      }
+      a.appendChild(document.createTextNode(it[0]));
+      a.appendChild(el('small', '', it[2]));
+      c.appendChild(a);
+    });
+    return c;
+  }
+  function map() {
+    var m = el('div', 'map');
+    m.setAttribute('aria-label', 'Plan du site');
+    m.appendChild(col('f', "Ce qu'il fait", F));
+    var srv = el('div', 'srv');
+    srv.appendChild(el('b', '', 'Votre hébergeur'));
+    srv.appendChild(el('span', '', 'PHP · MySQL'));
+    var chips = el('div', 'chips');
+    ['Mutualisé', 'ou votre serveur'].forEach(function (n) { chips.appendChild(el('i', '', n)); });
+    srv.appendChild(chips);
+    m.appendChild(srv);
+    m.appendChild(col('u', 'Pour qui', U));
+    return m;
+  }
+  document.querySelectorAll('[data-map]').forEach(function (h) { h.textContent = ''; h.appendChild(map()); });
+
+  /* the menu: the same map, plus the other pages */
+  var top = document.querySelector('.top');
+  if (!top || !window.HTMLDialogElement) return;
+  var dlg = el('dialog', 'mapdlg');
+  dlg.setAttribute('aria-label', 'Plan du site');
+  var bar = el('div', 'bar');
+  bar.appendChild(el('b', '', 'Plan du site'));
+  var x = el('button', 'x', '×');
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Fermer');
+  x.onclick = function () { dlg.close(); };
+  bar.appendChild(x);
+  dlg.appendChild(bar);
+  dlg.appendChild(map());
+  var row = el('nav', 'maprow');
+  row.setAttribute('aria-label', 'Autres pages');
+  [['Accueil', 'index.html'], ['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]
+    .forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; row.appendChild(a); });
+  dlg.appendChild(row);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  document.body.appendChild(dlg);
+  var b = el('button', 'menu', '☰ Menu');
+  b.type = 'button';
+  b.setAttribute('aria-haspopup', 'dialog');
+  b.onclick = function () { dlg.showModal(); };
+  top.insertBefore(b, top.querySelector('nav'));
+})();
+
 /* THE CHANGING WORDS OF THE HOME PAGE ([data-rotate], same as Clavarium's site): one example at a time, every 2.2 s,
    on their own line, stacked in one grid cell so the line keeps the height of the longest one (nothing jumps).
    They stop while the pointer or the focus is on them; a small button, shown on hover or focus, pauses them for good;
