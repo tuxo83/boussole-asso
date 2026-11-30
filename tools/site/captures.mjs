@@ -1,6 +1,7 @@
 /* THE SCREENSHOTS OF THE PROJECT SITE AND ITS SLIDES, taken from the demo association (tools/site/demo.sh), in French.
  * Usage: PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROMIUM=/path/to/chrome \
  *        node tools/site/captures.mjs <site address> <admin cookies (Netscape file)> [out dir, default docs/captures]
+ * ONLY=<regex> takes only the pictures whose name matches (e.g. ONLY=ordinateur).
  * Each picture gets a new name when it changes (demo-<what>-<n>.png): a picture already shown is never rewritten. */
 import { readFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -24,7 +25,8 @@ const cookies = readFileSync(COOKIES, 'utf8').split('\n')
 
 const desk = { viewport: { width: 1280, height: 800 }, locale: 'fr-FR' };
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' };
-async function shot(ctxOpts, admin, path, name, { full = false, orga = false, clip = null, hover = null, click = null, before = null } = {}) {
+async function shot(ctxOpts, admin, path, name, { full = false, orga = false, clip = null, hover = null, click = null, before = null, top = false } = {}) {
+    if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
     const ctx = await browser.newContext(ctxOpts);
     if (admin) await ctx.addCookies(cookies.filter((c) => orga || c.name !== 'vue_orga'));
     const page = await ctx.newPage();
@@ -38,7 +40,8 @@ async function shot(ctxOpts, admin, path, name, { full = false, orga = false, cl
         // boxes are relative to the viewport: add the scroll (a click may have scrolled the page)
         const a = await (clip[2] === 'dernier' ? page.getByText(clip[0]).last() : page.getByText(clip[0]).first()).boundingBox(), z = await page.getByText(clip[1]).last().boundingBox();
         const sy = await page.evaluate(() => window.scrollY);
-        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: Math.max(0, a.y + sy - 16 - (clip[4] || 0)), width: page.viewportSize().width, height: z.y + z.height - a.y + 32 + (clip[3] || 0) + (clip[4] || 0) } });
+        const y0 = top ? 0 : Math.max(0, a.y + sy - 16 - (clip[4] || 0));  // top: from the page's top, the app's header in view
+        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: y0, width: page.viewportSize().width, height: z.y + sy + z.height + 16 + (clip[3] || 0) - y0 } });
     } else await page.screenshot({ path: file, fullPage: full });
     await ctx.close();
     console.log(file);
@@ -77,8 +80,16 @@ await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
 await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Adhérer ou renouveler'] });
+// Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
+const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
+await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Exporter qui a cotisé', 'premier', 50] });
+await shot(bureau, true, '/admin/membres', 'membres-attente-ordinateur', { top: true, clip: ['En attente de validation', 'Refuser', 'dernier', 30] });
+await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-ordinateur', { top: true, orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
+await shot(bureau, true, '/compte/cles', 'cles-ia-cle-ordinateur', { top: true, clip: ['Une clé permet', 'révoquer'] });
+await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });
+await shot(bureau, true, '/?edition=1', 'accueil-modifier-ordinateur', { top: true, hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 8] });
 await shot(desk, true, '/?edition=0', 'fin-edition');
 await browser.close();
