@@ -156,7 +156,7 @@ $rubriques = array_filter([
     <?= csrf_field() ?>
     <?= c_champ('date_jalon', 'Date', ['type' => 'date', 'requis' => true]) ?>
     <?= c_champ('libelle', 'Libellé', ['requis' => true, 'max' => 200]) ?>
-    <?= c_champ('destinataires', 'Rappel par e-mail à', ['type' => 'select', 'valeur' => 'binome', 'choix' => ['binome' => 'n°1 et n°2', 'equipe' => "toute l'équipe"], 'aide' => 'Délais réglés par l\'administrateur (ex. 14 et 3 jours avant).']) ?>
+    <?= c_champ('destinataires', 'Rappel par e-mail à', ['type' => 'select', 'valeur' => 'binome', 'choix' => ['binome' => 'n°1 et n°2', 'equipe' => "toute l'équipe"], 'aide' => 'Délais choisis par l\'administrateur (ex. 14 et 3 jours avant).']) ?>
     <button type="submit" class="bouton bouton-secondaire">Ajouter</button>
   </form>
   </details>
@@ -181,7 +181,7 @@ $rubriques = array_filter([
     <?php foreach ($fichiers as $fichier): ?>
     <?php $apercu = fichier_apercu($fichier); ?>
     <li><a href="<?= e(url('/fichier/' . (int) $fichier['id'])) ?>" data-fichier="<?= e($apercu ?? '') ?>" data-apercu-url="<?= $apercu ? e(url('/fichier/' . (int) $fichier['id']) . '?apercu=1') : '' ?>" data-detail="<?= e(taille_lisible((int) $fichier['taille'])) ?>"><?= e($fichier['nom']) ?></a>
-      <span class="discret">· <?= e(taille_lisible((int) $fichier['taille'])) ?> · <?= e(date('d/m/Y', strtotime($fichier['depose_le']))) ?></span>
+      <span class="discret"><?= e(taille_lisible((int) $fichier['taille'])) ?> · <?= e(date('d/m/Y', strtotime($fichier['depose_le']))) ?></span>
       <?php if ($peut_gerer): ?>
       <form method="post" action="<?= e(url('/fichier/' . (int) $fichier['id'] . '/supprimer')) ?>" class="en-ligne"><?= csrf_field() ?><button type="submit" class="lien-bouton" data-confirmer="Supprimer le fichier <?= e($fichier['nom']) ?> ?" aria-label="Supprimer <?= e($fichier['nom']) ?>">supprimer</button></form>
       <?php endif ?>

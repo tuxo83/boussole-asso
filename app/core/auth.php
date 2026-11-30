@@ -50,6 +50,19 @@ function is_admin(?array $member): bool
     return $member !== null && in_array('admin', member_rights($member['id']), true);
 }
 
+// Deactivating an administrator: only another administrator may, and never the last active one. Null when allowed.
+function desactivation_refusee(array $par, array $cible): ?string
+{
+    if (!in_array('admin', member_rights($cible['id']), true)) {
+        return null;
+    }
+    if (!is_admin($par)) {
+        return 'Seul un administrateur peut désactiver un administrateur.';
+    }
+    $autres = (int) db_one("SELECT COUNT(*) AS n FROM droit_plateforme d JOIN membre m ON m.id = d.membre_id WHERE d.droit = 'admin' AND m.actif = 1 AND m.id <> ?", [$cible['id']])['n'];
+    return $autres === 0 ? 'Il doit rester au moins un administrateur actif.' : null;
+}
+
 function require_member(): array
 {
     $member = current_member();
