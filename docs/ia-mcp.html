@@ -25,47 +25,43 @@
     <div class="page-hero">
       <span class="kind f">Fonction</span>
       <h1>Votre IA travaille sur le site, avec vos droits</h1>
-      <p class="lead">Vous utilisez déjà une IA ? Elle peut tenir le site pour vous, avec votre clé personnelle, jamais avec plus de droits que vous. Dites-lui « ajoute l'assemblée générale au 19 décembre » : la date clé est sur le site, marquée « via IA ».</p>
+      <p class="lead">Une clé personnelle, et jamais plus de droits que les vôtres.</p>
     </div>
-    <p class="etapes">Clé créée → collée dans votre IA → elle agit → « via IA » au journal</p>
+    <p class="etapes">Clé créée → collée dans votre IA → elle agit → «&nbsp;via IA&nbsp;» au journal</p>
     <div class="two wide grille">
-      <div class="ga">
-        <h2>Une clé personnelle</h2>
-        <p>Votre IA se relie au site par MCP, un branchement commun aux outils d'IA. Il lui faut une clé, que vous créez.</p>
-        <ul>
-          <li>Dans vos Paramètres, « Clés d'API » : un nom, une portée, une durée.</li>
-          <li><strong>Portée</strong> : lecture seule (par défaut), lecture et écriture, ou administration (administrateur seulement). <strong>Durée</strong> : 30 jours par défaut, de 7 jours à sans limite.</li>
-          <li>La clé s'affiche une seule fois, prête à coller ; le site ne la garde pas en clair.</li>
-          <li>Pour créer une clé d'écriture, un membre qui gère passe d'abord la <a href="connexion.html">double authentification</a>.</li>
-          <li><strong>Révoquer</strong> : un clic, et la clé ne marche plus.</li>
-        </ul>
-      </div>
-      <div class="gb">
-        <h2>Ce que votre IA peut faire</h2>
-        <p>Par exemple : « Quels projets sont en retard, et qui en est le n°1 ? »</p>
-        <ul>
-          <li><strong>Lire</strong> : les espaces, les pages, les événements à venir, votre cotisation ; les membres, avec le droit « membres ».</li>
-          <li><strong>Espaces</strong> : en créer, changer la météo, archiver, gérer l'équipe, ajouter une date clé ou un fichier.</li>
-          <li><strong>Événements</strong> : les régler ; vous y inscrire ou vous désister.</li>
-          <li><strong>Pages</strong> et images, avec le droit « publications ». <strong>Cotisations</strong> : noter un paiement, avec le droit « cotisations ».</li>
-          <li><strong>Administration</strong> (clé « administration ») : nom, couleurs, logo ; ajouter, modifier, inviter un membre.</li>
-        </ul>
-        <p>Chaque action est notée « via IA » au journal, au nom du propriétaire de la clé.</p>
-      </div>
-      <figure class="shot tel libre gf"><img src="captures/demo-cles-ia-cle-telephone-4.png" alt="La page Clés d'API sur téléphone : portée, durée, Créer la clé, puis la clé existante avec sa portée, sa date de fin et révoquer" loading="lazy"><figcaption>Chaque clé montre sa portée, sa fin, son dernier usage, et « révoquer ».</figcaption></figure>
+      <div class="ga"><ul class="grid">
+        <li><b>Portée</b><small>lecture seule, écriture, ou administration</small></li>
+        <li><b>Durée</b><small>30 jours par défaut</small></li>
+        <li><b>Révoquer</b><small>un clic, la clé ne marche plus</small></li>
+        <li><b>Lire</b><small>espaces, pages, événements, votre cotisation</small></li>
+        <li><b>Espaces</b><small>météo, équipe, dates clés, fichiers</small></li>
+        <li><b>Événements</b><small>les régler, vous inscrire</small></li>
+        <li><b>Pages, cotisations</b><small>avec le droit qu'il faut</small></li>
+        <li><b>Administration</b><small>nom, couleurs, logo, membres</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>La clé s'affiche une seule fois&nbsp;; le site ne la garde pas en clair.</li>
+        <li>Pour créer une clé d'écriture, qui gère passe d'abord la <a href="connexion.html">double authentification</a>.</li>
+      </ul>
+      <div class="lim"><h2>Limites</h2><ul class="limits">
+      <li>Ce qu'elle lit passe par son fournisseur&nbsp;: avec le droit «&nbsp;membres&nbsp;», les noms et e‑mails aussi. Elle ne lit pas les messages de contact.</li>
+      <li>Elle agit pour de bon&nbsp;: rien ne s'annule d'un clic.</li>
+      <li>Elle ne supprime ni espace, ni page, ni fichier&nbsp;; ni sécurité d'un compte, ni e‑mail libre.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p></div></div>
+      <figure class="shot tel libre gf"><img src="captures/demo-cles-ia-cle-telephone-9.png" alt="Créer une clé : nom, portée, durée, Créer la clé, puis la clé existante avec sa portée, sa date de fin et révoquer" loading="lazy"><figcaption>La clé créée ne s'affiche plus en entier&nbsp;: seul son début reste visible.</figcaption></figure>
     </div>
-    <section><h2>Limites</h2><ul><li>Ce que votre IA lit passe par son fournisseur : avec le droit « membres », les noms et e-mails aussi.</li><li>Elle agit pour de bon : rien ne s'annule d'un clic.</li><li>Elle ne supprime ni espace, ni page, ni fichier, et ne touche ni aux mots de passe ni à la sécurité d'un compte.</li><li>Elle n'écrit aucun e-mail libre : seuls partent les e-mails prévus par le site, comme l'invitation de bienvenue. Elle ne lit pas les messages de contact.</li><li>Une clé sans limite de durée reste valable jusqu'à sa révocation : préférez 30 jours.</li></ul></section>
     <section><h2>Questions</h2>
-      <details><summary>Une IA peut-elle faire n'importe quoi ?</summary><p>Non : une clé en lecture seule n'écrit rien, et aucune n'a plus de droits que son propriétaire. Effacer un membre demande un administrateur, sa clé d'administration, et de redonner l'e-mail du membre.</p></details>
-      <details><summary>Et si la clé est volée ?</summary><p>Révoquez-la : elle cesse aussitôt. Un compte désactivé coupe ses clés, et le site bloque qui essaie des clés au hasard.</p></details>
-      <details><summary>Faut-il savoir programmer ?</summary><p>Non. On ajoute une fois l'adresse du site et la clé dans son outil d'IA (il doit accepter MCP) : le bénévole qui installe s'en charge en cinq minutes.</p></details>
+      <details><summary>Une IA peut-elle faire n'importe quoi&nbsp;?</summary><p>Non&nbsp;: une clé en lecture seule n'écrit rien. Effacer un membre demande une clé d'administration et de redonner son e‑mail. Un compte désactivé coupe aussitôt ses clés.</p></details>
+      <details><summary>«&nbsp;MCP&nbsp;», qu'est-ce que c'est&nbsp;?</summary><p>Le nom de la prise qui relie une IA au site&nbsp;: c'est la «&nbsp;connexion MCP&nbsp;» de l'écran des clés.</p></details>
+      <details><summary>Faut-il savoir programmer&nbsp;?</summary><p>Non&nbsp;: on ajoute une fois l'adresse du site et la clé dans son outil d'IA, qui doit accepter MCP.</p></details>
     </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-anne.html">Anne, un club de sport →</a></div>
   </main>
   <footer>
-    <p class="cmd-label">Installer, en un fichier :</p>
+    <p class="cmd-label">Installer, en un fichier&nbsp;:</p>
     <div class="cmd"><code>installer-boussole.php</code><span>à déposer chez l'hébergeur, puis ouvrir</span></div>
-    <div class="meta"><span>Gratuit, code public.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
+    <div class="meta"><span>Gratuit et libre, licence MIT.</span><a href="https://github.com/tuxo83/boussole-asso/blob/main/outils/installer-boussole.modele.php">Lire le fichier</a><a href="index.html">Accueil</a><a href="installer.html">Installer</a><a href="questions.html">Questions</a><a href="securite.html">Sécurité</a><a href="https://github.com/tuxo83/boussole-asso">GitHub</a></div>
   </footer>
 </div>
 <script src="site.js" defer></script>
