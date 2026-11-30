@@ -61,7 +61,7 @@ await shot(phone, true, '/cotisations', 'cotisations-haut-telephone', { clip: ['
 await shot(phone, true, '/admin/membres', 'membres-attente-telephone', { clip: ['En attente de validation', 'Refuser'] });
 await shot(phone, true, '/compte/double-authentification', 'securite-compte-telephone', { clip: ['Sécurité du compte', 'Ajouter une clé'] });
 await shot(phone, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-telephone', { orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
-await shot(phone, false, '/page/l-association', 'contact-telephone', { clip: ['Pourquoi nous écrivez-vous ?', 'Envoyer'] });
+await shot(phone, false, '/page/l-association', 'contact-telephone', { clip: ['Pourquoi nous écrivez-vous ?', 'Votre message', 'premier', 190] });
 await shot(phone, true, '/compte/cles', 'cles-ia-cle-telephone', { clip: ['Une clé permet', 'révoquer'] });
 // A key date with its e-mail reminder: the form opened, organiser view
 await shot(phone, true, '/espace/restauration-de-la-lanterne', 'rappel-date-telephone', { orga: true, click: 'summary:has-text("Ajouter une date")', clip: ['Dates clés', 'Délais choisis', 'dernier'] });
@@ -82,7 +82,7 @@ await shot(desk, false, '/', 'accueil-couleurs', { full: true });
 await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 80] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
-await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 6] });
+await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 18] });
 await shot(bureau, true, '/admin/membres', 'membres-attente-ordinateur', { top: true, clip: ['En attente de validation', 'Refuser', 'dernier', 30] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-ordinateur', { top: true, orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
