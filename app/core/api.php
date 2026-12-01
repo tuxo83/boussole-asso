@@ -595,13 +595,17 @@ function api_fichier_ajouter(string $slug, string $nom, string $base64): array
     return ['id' => $id, 'nom' => trim($nom), 'url' => absolute_url('/fichier/' . $id)] + api_espace($slug);
 }
 
-// Invitation de bienvenue (clé « administration », droit « membres ») : un e-mail, ou tous ceux qui ne se sont jamais connectés
-function api_inviter(string $email): array
+// Invitation de bienvenue (clé « administration », droit « membres ») : un e-mail, ou tous ceux qui ne se sont jamais connectés.
+// À tous : des e-mails ne se reprennent pas, il faut redonner leur nombre dans « confirmation »
+function api_inviter(string $email, string $confirmation = ''): array
 {
     $par = api_administration('membres');
     $liste = $email !== ''
         ? db_all('SELECT * FROM membre WHERE email = ? AND actif = 1', [mb_strtolower(trim($email))])
         : db_all('SELECT * FROM membre WHERE actif = 1 AND derniere_connexion IS NULL AND en_attente = 0');
+    if ($email === '' && $liste && trim($confirmation) !== (string) count($liste)) {
+        throw new ApiErreur(pluriel(count($liste), 'invitation partirait', 'invitations partiraient') . ', rien n\'est envoyé. Pour les envoyer, redonnez ce nombre dans « confirmation ».', 422);
+    }
     foreach ($liste as $member) {
         membre_inviter($member, $par);
     }
