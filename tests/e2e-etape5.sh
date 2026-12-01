@@ -145,6 +145,13 @@ check "MCP regler_site : logo hors uploads refusé" "$(curl -s -H "Authorization
 check "regler_site : mode construction activé, code fourni" "$(mcpcall "$ADM" regler_site '{"site_en_construction":true}' | grep -c 'code_acces[^,]*[0-9]\{6\}') $(sql "SELECT valeur FROM parametre WHERE cle = 'construction_active'")" "1 1"
 mcpcall "$ADM" regler_site '{"site_en_construction":false}' >/dev/null
 check "inviter_membres : jamais connectés invités, e-mail avec la connexion préremplie" "$(mcpcall "$ADM" inviter_membres '{"email":"bob@example.org"}' | grep -o 'invitations[^0-9]*[0-9]*' | grep -o '[0-9]*$') $(grep -c 'connexion?email=bob%40example.org' "$MAIL")" "1 1"
+# To everyone: nothing is sent until the number of invitations is given back
+sql "INSERT INTO membre (email, prenom, actif) VALUES ('iris@example.org', 'Iris', 1), ('ivan@example.org', 'Ivan', 1)"
+NJ=$(sql "SELECT COUNT(*) FROM membre WHERE actif = 1 AND derniere_connexion IS NULL AND en_attente = 0"); ENVOYES=$(grep -c '^Subject: ' "$MAIL")
+check "inviter_membres, à tous sans confirmation : refusé, le nombre est dit, rien ne part" "$(mcpcall "$ADM" inviter_membres '{}' | grep -o "$NJ invitations partiraient") $(($(grep -c '^Subject: ' "$MAIL") - ENVOYES))" "$NJ invitations partiraient 0"
+check "inviter_membres, à tous, mauvais nombre : refusé" "$(mcpcall "$ADM" inviter_membres '{"confirmation":"999"}' | grep -o '"isError":true') $(($(grep -c '^Subject: ' "$MAIL") - ENVOYES))" '"isError":true 0'
+check "inviter_membres, à tous, nombre redonné : envoyé" "$(mcpcall "$ADM" inviter_membres "{\"confirmation\":\"$NJ\"}" | grep -c 'isError":false') $(($(grep -c '^Subject: ' "$MAIL") - ENVOYES))" "1 $NJ"
+sql "DELETE FROM membre WHERE email IN ('iris@example.org', 'ivan@example.org')"
 check "ajouter_membre" "$(mcpcall "$ADM" ajouter_membre '{"email":"carla@example.org","prenom":"Carla"}' | grep -o '"isError":[a-z]*') $(sql "SELECT COUNT(*) FROM membre WHERE email = 'carla@example.org'")" '"isError":false 1'
 check "modifier_membre : compte de démonstration marqué" "$(mcpcall "$ADM" modifier_membre '{"email":"carla@example.org","compte_demo":true}' | grep -o '"isError":[a-z]*') $(sql "SELECT compte_demo FROM membre WHERE email = 'carla@example.org'")" '"isError":false 1'
 check "modifier_membre : aucun champ de mot de passe accepté" "$(mcpcall "$ADM" modifier_membre '{"email":"carla@example.org","mot_de_passe":"pirate-pirate-123"}' >/dev/null; sql "SELECT COALESCE(mot_de_passe, 'aucun') FROM membre WHERE email = 'carla@example.org'")" "aucun"
