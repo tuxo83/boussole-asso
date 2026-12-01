@@ -44,6 +44,18 @@ sed -i "s/^ {\"date\":\"$P-02-04T10:12:00+01:00\",\"state\":\"Refused\"/ {\"date
 curl -s -o /dev/null -d '{}' "$U/helloasso/notification/$CLE"
 check "vrai paiement + notification : bob à jour aussitôt" "$(sql "SELECT moyen FROM cotisation WHERE membre_id = $(id bob)")" "helloasso"
 
+# A refused membership does not come back when the same payment is read again; a new payment does
+INC="SELECT COUNT(*) FROM membre WHERE email = 'inconnu@example.org'"
+AVIS=$(grep -c 'Subject: Adhésion à valider' "$MAIL")
+as admin; post "$U/admin/membres" "$U/admin/membres/$(id inconnu)/validation" -d 'decision=refuser' >/dev/null
+check "adhésion refusée : compte supprimé" "$(sql "$INC")" "0"
+post "$U/cotisations" "$U/cotisations/helloasso/synchroniser" >/dev/null
+check "adhésion refusée, même paiement relu : ne revient pas, aucun e-mail" "$(sql "$INC") $(grep -c 'Subject: Adhésion à valider' "$MAIL")" "0 $AVIS"
+check "refus retenu sans adresse ni nom" "$(sql "SELECT COUNT(*) FROM parametre WHERE cle = 'adhesions_refusees' AND valeur LIKE '%inconnu%'") $(sql "SELECT COUNT(*) FROM parametre WHERE cle = 'adhesions_refusees'")" "0 1"
+sed -i "s/\"date\":\"$P-02-05T/\"date\":\"$P-02-06T/" "$HA/paiements-Membership-adhesion-$P.json"
+post "$U/cotisations" "$U/cotisations/helloasso/synchroniser" >/dev/null
+check "nouveau paiement de la même personne : de nouveau en attente" "$(sql "$INC AND en_attente = 1")" "1"
+
 # Billetterie d'un événement
 post "$U/espaces/nouveau" "$U/espaces/nouveau" -d 'type=evenement&titre=Dîner du phare&visibilite=adherents' >/dev/null
 post "$U/espace/diner-du-phare" "$U/espace/diner-du-phare/evenement" -d "mode=ouvert&debut=$(date -d '+20 days' +%Y-%m-%d)T19:30&lien_paiement=https://www.helloasso.com/associations/les-amis-du-phare/evenements/diner-$P" >/dev/null
