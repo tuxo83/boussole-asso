@@ -122,8 +122,8 @@
   bands.appendChild(band('u', 'Pour qui', U));
   bands.appendChild(band('f', 'Les fonctions', F));
   dlg.appendChild(bands);
-  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Prix', 'questions.html#cout'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('a')) dlg.close(); });
   document.body.appendChild(dlg);
   var b = el('button', 'menu', '☰ Menu');
   b.type = 'button';
