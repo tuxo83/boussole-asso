@@ -29,6 +29,7 @@ Règles :
 
 ## Le site du projet (`docs/`)
 - Des fichiers simples, servis tels quels : pas de construction. Bleu pour ce que fait Boussole, terracotta pour les cas d'usage.
-- Un cas d'usage = un personnage du [panel](../personas/README.md) et une page : Comment, Limites, Questions.
-- Une ligne par idée, sans explication. On écrit ce qui existe, pas ce qui viendra.
+- Un cas d'usage = un personnage du [panel](../personas/README.md) et une page : Comment, Questions, et des Limites s'il y en a de vraies.
+- Une ligne par idée, sans explication. On écrit ce qui existe.
+- Une limite est un choix volontaire, ou une fonction qui évoluera (« Pas encore : … », inscrite dans [chantiers.md](chantiers.md)), et elle compte pour la page. Sinon, pas de section Limites : on n'en invente pas.
 - Les captures viennent de la démo inventée « Les Amis du Phare » : aucun vrai nom, aucune vraie association.

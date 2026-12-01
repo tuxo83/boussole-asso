@@ -138,4 +138,15 @@ check "durée 0 : pas de case « Rester connecté »" "$(grep -c 'name="rester"'
 check "application coupée : pas de bandeau" "$(as bob3; c "$U/compte" >/dev/null; grep -c 'data-proposer-appli' "$B"; as visiteur)" "0"
 check "application coupée : ni manifeste ni lien" "$(c "$U/app/manifest.webmanifest" | cut -c1-3) $(c "$U/" >/dev/null; grep -c 'rel="manifest"' "$B")" "404 0"
 check "application coupée : le service installé se retire" "$(c "$U/app/sw.js" | cut -c1-3) $(grep -c 'unregister' "$B")" "200 1"
+# First password of an account with a second factor: the second factor first, even without a password yet
+as admin; sql "UPDATE membre SET totp_actif = 1 WHERE email = 'admin@example.org'"
+sql "INSERT INTO membre (email, prenom, actif, mfa_connexion) VALUES ('dora@example.org', 'Dora', 1, 0)"
+sql "UPDATE membre d, (SELECT totp_secret FROM membre WHERE email = 'admin@example.org') a SET d.totp_secret = a.totp_secret, d.totp_actif = 1 WHERE d.email = 'dora@example.org'"
+login_link dora dora@example.org
+choisir() { post "$U/compte/parametres" "$U/compte/mot-de-passe" -d 'mot_de_passe=dora-mot-de-passe-long&confirmation=dora-mot-de-passe-long'; }
+DMDP="SELECT mot_de_passe IS NULL FROM membre WHERE email = 'dora@example.org'"
+check "premier mot de passe, second facteur réglé : il est demandé" "$(choisir) $(sql "$DMDP")" "303 $U/connexion/double-authentification 1"
+c "$U/connexion/double-authentification" >/dev/null; T=$(tok)
+c --data-urlencode "_csrf=$T" -d "code=$(totp "$ADMIN_TOTP")" "$U/connexion/double-authentification" >/dev/null
+check "premier mot de passe : accepté après le second facteur" "$(choisir) $(sql "$DMDP")" "303 $U/compte/parametres 0"
 bilan
