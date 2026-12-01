@@ -179,6 +179,7 @@ mcp ajouter_date_cle "{\"slug\":\"journee-citoyenne-des-collegiens\",\"date\":\"
 for e in claire louis paul jeanne thomas; do
     sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'retenu' FROM espace s, membre m WHERE s.slug = 'journee-citoyenne-des-collegiens' AND m.email = '$e@example.org'"
 done
+fichier journee-citoyenne-des-collegiens "Bilan de la journée.pdf"
 # The day is over: date in the past, key dates done, four volunteers present out of five
 JC="s.slug = 'journee-citoyenne-des-collegiens'"
 sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.debut = '$(jour '-12 days') 09:00', e.etat = 'attribuee' WHERE $JC"

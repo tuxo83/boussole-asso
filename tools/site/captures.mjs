@@ -102,7 +102,7 @@ await shot(bureau, true, '/espaces', 'espaces-meteo-ordinateur', { top: true, or
 await shot(phone, true, '/espaces', 'espaces-meteo-telephone', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
 // A citizens' association: the day is over, its organiser's view (who came)
 const pointage = { orga: true, before: async (p) => { await p.getByText('Pointage', { exact: true }).first().click(); } };
-await shot(bureau, true, '/espace/journee-citoyenne-des-collegiens', 'journee-citoyenne-ordinateur', { ...pointage, clip: ['inscrits', 'partenaire', 'premier', 4, 40] });
+await shot(bureau, true, '/espace/journee-citoyenne-des-collegiens', 'journee-citoyenne-ordinateur', { ...pointage, clip: ['inscrits', 'Bilan de la journée.pdf', 'premier', 60, 40] });
 await shot(phone, true, '/espace/journee-citoyenne-des-collegiens', 'journee-citoyenne-telephone', { ...pointage, clip: ['inscrits', 'non renseigné', 'premier', 4, 40] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
