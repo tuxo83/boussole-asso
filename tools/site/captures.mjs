@@ -73,7 +73,7 @@ await shot(phone, true, '/admin/parametres', 'reglages-apparence-telephone', { c
 await shot(phone, false, '/', 'accueil-couleurs-telephone', { top: true, clip: ['Les Amis du Phare', 'Espace membres', 'premier', 20] });
 await shot(phone, true, '/compte/parametres', 'appareils-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils'] });
 // The install tile: its button shows only when the browser offers the install, so it is shown here as the phone would
-await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), clip: ['Appareils connectés', 'Installer'] });
+await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => { document.querySelector('[data-installer]').hidden = false; document.querySelector('[data-application-autre]').hidden = true; }), clip: ['Appareils connectés', 'Installer'] });
 // Login by e-mail: the « type the code » screen, after asking for a link
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // The use-case pages (lot 2)
@@ -87,7 +87,7 @@ await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains é
 // The older use-case pages, redone: each its own picture
 await shot(phone, false, '/connexion', 'connexion-lien-telephone', { top: true, clip: ['Votre adresse e-mail', 'Se connecter', 'dernier', 20] });
 await shot(phone, true, '/compte/parametres', 'appareils-appli-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils', 'premier', 6] });
-await shot(phone, 'membre', '/espace/chantier-benevole-a-la-lanterne', 'sortie-agenda-telephone', { top: true, before: (p) => p.locator('button:has-text("×"), button[aria-label^="Fermer"], button[aria-label^="Masquer"]').first().click(), click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Chantier bénévole', 'Google Agenda', 'premier', 0] });
+await shot(phone, 'membre', '/espace/visite-du-phare-de-kerbrume', 'sortie-agenda-telephone', { top: true, before: async (p) => { const b = p.locator('.bandeau-fermer').first(); if (await b.isVisible()) { await b.click(); await p.waitForLoadState('networkidle'); } }, click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Visite du phare de Kerbrume', 'Google Agenda', 'premier', 0] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
 await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 18] });
@@ -96,8 +96,8 @@ await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-
 await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 // Air around the rows kept in the picture (spacing only: no row is hidden or changed)
 const air = (p) => p.evaluate(() => { for (const n of ['bernard@', 'léa']) { const li = [...document.querySelectorAll('#liste-cotisations li')].find((x) => x.textContent.toLowerCase().includes(n)); li.style.marginTop = '70px'; } });
-await shot(bureau, true, '/cotisations', 'cotisations-relance-ordinateur', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 24, 0] });
-await shot(phone, true, '/cotisations', 'cotisations-relance-telephone', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 100, 0] });
+await shot(bureau, true, '/cotisations', 'cotisations-relance-ordinateur', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 8, 18] });
+await shot(phone, true, '/cotisations', 'cotisations-relance-telephone', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 90, 18] });
 await shot(bureau, true, '/espaces', 'espaces-meteo-ordinateur', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
 await shot(phone, true, '/espaces', 'espaces-meteo-telephone', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
 // Last: edit mode stays in the admin's session
