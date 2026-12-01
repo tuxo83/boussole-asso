@@ -14,8 +14,9 @@ return [
         ['POST', '/compte/mot-de-passe', function () {
             $member = require_member();
             compte_demo_refuser($member);
-            // Changer ou retirer un mot de passe existant d'un compte qui gère : deux preuves (le premier mot de passe peut être choisi après un lien e-mail)
-            if ($member['mot_de_passe'] !== null && (member_rights($member['id']) || member_exige_2fa($member)) && count(facteurs()) < 2) {
+            // Deux preuves : toujours avec une clé ou une application, et pour changer ou retirer le mot de passe d'un compte qui gère
+            // (sans clé ni application, le premier mot de passe peut être choisi après un lien e-mail)
+            if ((member_exige_2fa($member) || ($member['mot_de_passe'] !== null && member_rights($member['id']))) && count(facteurs()) < 2) {
                 $_SESSION['apres_connexion'] = '/compte/parametres';
                 redirect('/connexion/double-authentification');
             }
