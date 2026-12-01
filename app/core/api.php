@@ -271,7 +271,7 @@ function api_espace(string $slug): array
     }
     return api_espace_resume($espace) + [
         'description' => $espace['description'],
-        'equipe' => db_all('SELECT m.email, m.prenom, m.nom, em.niveau, em.libelle FROM espace_membre em JOIN membre m ON m.id = em.membre_id WHERE em.espace_id = ?', [$espace['id']]),
+        'equipe' => db_all('SELECT ' . (espace_peut_gerer(current_member(), $espace) ? 'm.email, ' : '') . 'm.prenom, m.nom, em.niveau, em.libelle FROM espace_membre em JOIN membre m ON m.id = em.membre_id WHERE em.espace_id = ?', [$espace['id']]),
         'dates_cles' => db_all('SELECT id, date_jalon AS date, libelle, fait FROM jalon WHERE espace_id = ? ORDER BY date_jalon', [$espace['id']]),
         'fichiers' => db_all('SELECT id, nom, taille, depose_le FROM fichier WHERE espace_id = ?', [$espace['id']]),
     ];

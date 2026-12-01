@@ -29,6 +29,14 @@ check "journal : action marquée via IA" "$(sql "SELECT via FROM journal WHERE a
 as bob; login_link bob bob@example.org
 BOB_READ=$(newkey 'Lecture' lecture); BOB_WRITE=$(newkey 'Écriture' ecriture)
 check "bob : voit son espace" "$(api "$BOB_READ" "$U/api/espaces/projet-bob")" "200"
+# The team's addresses: given only to whoever manages the space (REST and MCP)
+PB="espace_id = (SELECT id FROM espace WHERE slug = 'projet-bob')"
+sql "INSERT INTO espace_membre (espace_id, membre_id, niveau) SELECT s.id, m.id, 'associe' FROM espace s, membre m WHERE s.slug = 'projet-bob' AND m.email = 'admin@example.org'"
+lire() { api "$BOB_READ" "$U/api/espaces/projet-bob" >/dev/null; grep -c 'admin@example.org' "$B"; mcp "$BOB_READ" '{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"lire_espace","arguments":{"slug":"projet-bob"}}}' >/dev/null; grep -c 'admin@example.org' "$B"; grep -c 'associe' "$B"; }
+check "n°1 : l'API donne les adresses de l'équipe" "$(lire | tr '\n' ' ')" "1 1 1 "
+sql "UPDATE espace_membre SET niveau = 'membre' WHERE niveau = 'n1' AND $PB"
+check "simple membre de l'équipe : l'équipe sans les adresses" "$(lire | tr '\n' ' ')" "0 0 1 "
+sql "UPDATE espace_membre SET niveau = 'n1' WHERE niveau = 'membre' AND $PB; DELETE FROM espace_membre WHERE niveau = 'associe' AND $PB"
 check "bob : ne voit pas le comité secret" "$(api "$BOB_READ" "$U/api/espaces/comite-secret")" "404"
 check "bob : liste sans le comité secret" "$(api "$BOB_READ" "$U/api/espaces"; grep -c 'comite-secret' "$B")" "2000"
 check "bob, clé en lecture : écriture refusée" "$(api "$BOB_READ" -H 'Content-Type: application/json' -d '{"meteo":"soleil"}' "$U/api/espaces/projet-bob")" "403"
