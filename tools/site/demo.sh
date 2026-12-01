@@ -168,7 +168,8 @@ for m in "nadia@example.org Nadia Caron" "thomas@example.org Thomas Leroy"; do
 done
 mcp creer_espace '{"type":"commission","titre":"Commission jeunesse","visibilite":"adherents","meteo":"soleil","description":"Prépare les actions avec les écoles."}'
 mcp ajouter_equipe '{"slug":"commission-jeunesse","email":"claire@example.org","niveau":"n1","libelle":"responsable"}'
-mcp creer_espace '{"type":"evenement","titre":"Journée citoyenne des collégiens","visibilite":"public","parent":"commission-jeunesse","description":"Une journée pour découvrir les métiers du secours et l\u2019engagement bénévole : ateliers, rallye en équipes, remise des diplômes."}'
+mcp ajouter_equipe '{"slug":"commission-jeunesse","email":"louis@example.org","niveau":"n2"}'
+mcp creer_espace '{"type":"evenement","titre":"Journée citoyenne des collégiens","visibilite":"public","parent":"commission-jeunesse","description":"Une journée pour découvrir l\u2019engagement bénévole : ateliers, rencontres, jeu en équipes."}'
 mcp regler_evenement "{\"slug\":\"journee-citoyenne-des-collegiens\",\"debut\":\"$(jour '+45 days') 09:00\",\"lieu\":\"Salle des fêtes du Moulin\",\"mode\":\"ouvert\"}"
 mcp ajouter_equipe '{"slug":"journee-citoyenne-des-collegiens","email":"claire@example.org","niveau":"n1","libelle":"organisatrice"}'
 mcp ajouter_equipe '{"slug":"journee-citoyenne-des-collegiens","email":"louis@example.org","niveau":"n2","libelle":"accueil"}'
@@ -178,6 +179,11 @@ mcp ajouter_date_cle "{\"slug\":\"journee-citoyenne-des-collegiens\",\"date\":\"
 for e in claire louis paul jeanne thomas; do
     sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'retenu' FROM espace s, membre m WHERE s.slug = 'journee-citoyenne-des-collegiens' AND m.email = '$e@example.org'"
 done
+# The day is over: date in the past, key dates done, four volunteers present out of five
+JC="s.slug = 'journee-citoyenne-des-collegiens'"
+sql "UPDATE evenement e JOIN espace s ON s.id = e.espace_id SET e.debut = '$(jour '-12 days') 09:00', e.etat = 'attribuee' WHERE $JC"
+sql "UPDATE jalon j JOIN espace s ON s.id = j.espace_id SET j.fait = 1, j.date_jalon = IF(j.libelle LIKE 'Programme%', '$(jour '-33 days')', '$(jour '-19 days')') WHERE $JC"
+sql "UPDATE inscription i JOIN espace s ON s.id = i.evenement_id JOIN membre m ON m.id = i.membre_id SET i.present = IF(m.email = 'jeanne@example.org', 0, 1) WHERE $JC"
 php "$ROOT/app/bin/cli.php" cron >/dev/null
 
 echo "demo: ready on $U (admin cookies in $W/cookies-admin)"
