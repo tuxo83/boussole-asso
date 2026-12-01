@@ -25,7 +25,8 @@
     ['Votre association', [
       ['Un club de randonnée', 'cas-randonnee.html', 'sans course au clic', 1],
       ['Un club de sport', 'cas-anne.html', 'saisons, types de membres', 2],
-      ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant', 3],
+      ['Une association citoyenne', 'cas-citoyenne.html', "de l'idée à l'action", 3],
+      ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant'],
       ['Une amicale', 'cas-amicale.html', 'un site simple, à jour']
     ]],
     ['Le bureau', [

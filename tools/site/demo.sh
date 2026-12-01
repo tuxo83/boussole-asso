@@ -161,6 +161,23 @@ sql "$L j.le = DATE(NOW() - INTERVAL 3 DAY) + INTERVAL 20*60+15 MINUTE, j.via = 
 sql "$L j.le = DATE(NOW() - INTERVAL 3 DAY) + INTERVAL 20*60+17 MINUTE, j.via = 'web' $QW j.action = 'Météo automatique activée'"
 sql "$L j.le = DATE(NOW() - INTERVAL 1 DAY) + INTERVAL 10*60+5 MINUTE $QW j.action LIKE 'Date clé ajoutée%'"
 sql "UPDATE fichier f JOIN espace s ON s.id = f.espace_id SET f.depose_par = (SELECT id FROM membre WHERE email = 'bernard@example.org'), f.depose_le = NOW() - INTERVAL 40 DAY WHERE s.slug = 'restauration-de-la-lanterne'"
+# A citizens' association: a commission that prepares, a day with secondary-school pupils open to all, and other actions
+for m in "nadia@example.org Nadia Caron" "thomas@example.org Thomas Leroy"; do
+    # shellcheck disable=SC2086  # split on purpose
+    set -- $m; mcp ajouter_membre "{\"email\":\"$1\",\"prenom\":\"$2\",\"nom\":\"$3\"}"
+done
+mcp creer_espace '{"type":"commission","titre":"Commission jeunesse","visibilite":"adherents","meteo":"soleil","description":"Prépare les actions avec les écoles."}'
+mcp ajouter_equipe '{"slug":"commission-jeunesse","email":"claire@example.org","niveau":"n1","libelle":"responsable"}'
+mcp creer_espace '{"type":"evenement","titre":"Journée citoyenne des collégiens","visibilite":"public","parent":"commission-jeunesse","description":"Une journée pour découvrir les métiers du secours et l\u2019engagement bénévole : ateliers, rallye en équipes, remise des diplômes."}'
+mcp regler_evenement "{\"slug\":\"journee-citoyenne-des-collegiens\",\"debut\":\"$(jour '+45 days') 09:00\",\"lieu\":\"Salle des fêtes du Moulin\",\"mode\":\"ouvert\"}"
+mcp ajouter_equipe '{"slug":"journee-citoyenne-des-collegiens","email":"claire@example.org","niveau":"n1","libelle":"organisatrice"}'
+mcp ajouter_equipe '{"slug":"journee-citoyenne-des-collegiens","email":"louis@example.org","niveau":"n2","libelle":"accueil"}'
+mcp ajouter_equipe '{"slug":"journee-citoyenne-des-collegiens","email":"nadia@example.org","niveau":"associe","libelle":"professeure, collège partenaire"}'
+mcp ajouter_date_cle "{\"slug\":\"journee-citoyenne-des-collegiens\",\"date\":\"$(jour '+24 days')\",\"libelle\":\"Programme envoyé au collège\"}"
+mcp ajouter_date_cle "{\"slug\":\"journee-citoyenne-des-collegiens\",\"date\":\"$(jour '+31 days')\",\"libelle\":\"Encadrants confirmés\"}"
+for e in claire louis paul jeanne thomas; do
+    sql "INSERT INTO inscription (evenement_id, membre_id, statut) SELECT s.id, m.id, 'retenu' FROM espace s, membre m WHERE s.slug = 'journee-citoyenne-des-collegiens' AND m.email = '$e@example.org'"
+done
 php "$ROOT/app/bin/cli.php" cron >/dev/null
 
 echo "demo: ready on $U (admin cookies in $W/cookies-admin)"
