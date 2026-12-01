@@ -15,7 +15,7 @@
 - Avant cela, l'export de la liste (ex. qui a cotisé) reste possible.
 
 ## Rôles
-- **Dans l'association**, des types de membres réglables par chaque installation (ex. adhérent, membre associé, membre d'honneur) : un libellé libre, et des droits qui en découlent (voter, s'inscrire aux événements réservés…).
+- **Dans l'association**, des types de membres réglables par chaque installation (ex. adhérent, membre associé, membre d'honneur) : un libellé libre, sans droits particuliers sur le site.
 - **Dans un espace** (comité, commission, projet, événement), des niveaux de droits fixes, avec un libellé libre :
   - n°1 (responsable) et n°2 (suppléant) : mêmes droits, gèrent l'espace ;
   - membre : contribue (fichiers, dates, météo) ;
