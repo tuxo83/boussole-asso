@@ -69,3 +69,7 @@ Proposition faite le 8 novembre 2026, à reprendre plus tard (rien n'est codé).
 ## Décisions déjà prises (8 novembre 2026)
 - **Heure de fin** des événements : ajoutée, facultative.
 - **Le jour J, un absent n'est pas remplacé** par le premier de la liste d'attente : il est seulement noté absent (non pointé sur l'émargement).
+
+## Vote pour faire un choix
+- Faire voter les membres pour choisir (une date, un thème, une option) : envisageable, rien n'est fait.
+- **Jamais au sens légal** : ni vote d'assemblée générale, ni procuration.
