@@ -125,6 +125,7 @@ return [
                 journal(null, $gestionnaire, 'Adhésion validée : ' . membre_nom($member));
                 flash('succes', membre_nom($member) . ' est maintenant membre.');
             } elseif (($_POST['decision'] ?? '') === 'refuser') {
+                adhesion_refus_retenir($member);
                 db_query('DELETE FROM membre WHERE id = ?', [$member['id']]);
                 journal(null, $gestionnaire, 'Adhésion refusée (compte supprimé)');
                 flash('info', 'Adhésion refusée : pensez au remboursement éventuel sur HelloAsso.');

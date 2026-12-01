@@ -59,6 +59,23 @@ function cotisation_marquer(array $member, int $periode, string $payeLe, string 
     return true;
 }
 
+// Adhésions refusées : on retient une empreinte du paiement (jamais l'adresse ni le nom), les 300 dernières, pour ne pas
+// recréer le compte quand le même paiement est relu. Un nouveau paiement (autre date) se présente normalement.
+function adhesion_refus_empreinte(string $email, string $date): string
+{
+    return substr(hash_hmac('sha256', 'refus|' . mb_strtolower(trim($email)) . '|' . $date, (string) (config()['secret'] ?? '')), 0, 32);
+}
+
+function adhesion_refus_retenir(array $member): void
+{
+    $refus = array_filter(explode(',', (string) setting('adhesions_refusees', '')));
+    $dates = db_all('SELECT paye_le FROM cotisation WHERE membre_id = ? UNION SELECT paye_le FROM cotisation_doublon WHERE membre_id = ?', [$member['id'], $member['id']]);
+    foreach (array_column($dates, 'paye_le') as $date) {
+        $refus[] = adhesion_refus_empreinte($member['email'], substr((string) $date, 0, 10));
+    }
+    setting_set('adhesions_refusees', implode(',', array_slice(array_unique($refus), -300)));
+}
+
 // Paiement reçu (HelloAsso ou fichier importé) : renouvellement, doublon signalé, ou adhésion d'un inconnu
 // (compte créé « en attente de validation », sans accès au site). Renvoie marque, deja, doublon ou cree.
 function cotisation_paiement_recu(string $email, string $prenom, string $nom, string $date, string $moyen, ?array $par): string
@@ -68,6 +85,9 @@ function cotisation_paiement_recu(string $email, string $prenom, string $nom, st
     $member = db_one('SELECT * FROM membre WHERE email = ?', [$email]);
     $statut = 'marque';
     if ($member === null) {
+        if (in_array(adhesion_refus_empreinte($email, $date), explode(',', (string) setting('adhesions_refusees', '')), true)) {
+            return 'deja';
+        }
         db_query('INSERT INTO membre (email, prenom, nom, actif, en_attente) VALUES (?, ?, ?, 0, 1)', [$email, mb_substr(trim($prenom), 0, 100), mb_substr(trim($nom), 0, 100)]);
         $member = db_one('SELECT * FROM membre WHERE email = ?', [$email]);
         journal(null, $par, 'Adhésion reçue, compte en attente de validation : ' . membre_nom($member), $par === null ? 'web' : null);
