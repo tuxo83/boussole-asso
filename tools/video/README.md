@@ -29,6 +29,8 @@ La vidéo de présentation du site (`docs/video/explainer-fr.mp4`) n'est jamais 
 
 En sortie, dans `docs/video` : `explainer-fr.mp4` (1920x1080, sous-titres français intégrés), `explainer-fr.vtt` (pour la page) et `explainer-fr-poster.png`.
 
+Sur l'accueil du site, l'image d'attente n'est pas `explainer-fr-poster.png` (l'écran-titre, jugé trop vide) mais une image de la diapo « Un seul site, quatre parties » (vers 58 s), choisie par le panel : `docs/video/poster-quatre-parties-1.png`. À refaire si cette diapo change : `ffmpeg -ss 58 -i docs/video/explainer-fr.mp4 -frames:v 1 docs/video/poster-quatre-parties-<n>.png`.
+
 Il faut ffmpeg avec libx264. La voix est Pocket TTS de Kyutai (MIT), voix du lecteur 12080 du corpus CML-TTS (CC BY 4.0), choisie parmi 36 voix natives pour sa mélodie et sa netteté. Pas de ralentissement : il endormait la voix.
 
 ## Mesurer la voix

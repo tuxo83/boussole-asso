@@ -2,6 +2,7 @@
  * Usage: PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROMIUM=/path/to/chrome \
  *        node tools/site/captures.mjs <site address> <admin cookies (Netscape file)> [out dir, default docs/captures]
  * ONLY=<regex> takes only the pictures whose name matches (e.g. ONLY=ordinateur).
+ * MEMBRE=<cookies file of a plain member (hugo@example.org)>: the pictures seen by a member (admin = 'membre').
  * Each picture gets a new name when it changes (demo-<what>-<n>.png): a picture already shown is never rewritten. */
 import { readFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -18,17 +19,20 @@ const pw = await import(pathToFileURL(process.env.PLAYWRIGHT || 'playwright-core
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--lang=fr-FR'],
     env: { ...process.env, LANG: 'fr_FR.UTF-8', LANGUAGE: 'fr' } });
 const host = new URL(SITE).hostname;
-const cookies = readFileSync(COOKIES, 'utf8').split('\n')
+const readCookies = (f) => readFileSync(f, 'utf8').split('\n')
     .map((l) => l.replace(/^#HttpOnly_/, '')).filter((l) => l && !l.startsWith('#'))
     .map((l) => l.split('\t')).filter((f) => f.length >= 7)
     .map(([, , path, secure, , name, value]) => ({ name, value, domain: host, path, secure: secure === 'TRUE' }));
+
+const cookies = readCookies(COOKIES), membre = process.env.MEMBRE ? readCookies(process.env.MEMBRE) : null;
 
 const desk = { viewport: { width: 1280, height: 800 }, locale: 'fr-FR' };
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' };
 async function shot(ctxOpts, admin, path, name, { full = false, orga = false, clip = null, hover = null, click = null, before = null, top = false } = {}) {
     if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
+    if (admin === 'membre' && !membre) { console.error(`${name}: MEMBRE not given, skipped`); return; }
     const ctx = await browser.newContext(ctxOpts);
-    if (admin) await ctx.addCookies(cookies.filter((c) => orga || c.name !== 'vue_orga'));
+    if (admin) await ctx.addCookies((admin === 'membre' ? membre : cookies).filter((c) => orga || c.name !== 'vue_orga'));
     const page = await ctx.newPage();
     await page.goto(SITE + path, { waitUntil: 'networkidle' });
     await page.waitForTimeout(500);
@@ -69,7 +73,7 @@ await shot(phone, true, '/admin/parametres', 'reglages-apparence-telephone', { c
 await shot(phone, false, '/', 'accueil-couleurs-telephone', { top: true, clip: ['Les Amis du Phare', 'Espace membres', 'premier', 20] });
 await shot(phone, true, '/compte/parametres', 'appareils-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils'] });
 // The install tile: its button shows only when the browser offers the install, so it is shown here as the phone would
-await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => document.querySelector('[data-installer]').hidden = false), clip: ['Appareils connectés', 'Installer'] });
+await shot(phone, true, '/compte/parametres', 'installer-telephone', { before: (p) => p.evaluate(() => { document.querySelector('[data-installer]').hidden = false; document.querySelector('[data-application-autre]').hidden = true; }), clip: ['Appareils connectés', 'Installer'] });
 // Login by e-mail: the « type the code » screen, after asking for a link
 await shot(phone, false, '/connexion', 'connexion-code-telephone', { before: async (p) => { await p.fill('input[name=email]', 'lea@example.org'); await p.waitForTimeout(3000); await Promise.all([p.waitForNavigation(), p.locator('form button[type=submit]').first().click()]); }, clip: ['Vérifiez vos e-mails', 'Valider'] });
 // The use-case pages (lot 2)
@@ -80,12 +84,22 @@ await shot(phone, true, '/espace/soiree-theatre-les-gardiens-de-la-nuit', 'place
 await shot(phone, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-telephone', { click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
 await shot(desk, false, '/', 'accueil-couleurs', { full: true });
 await shot(phone, false, '/', 'accueil-agenda-telephone', { clip: ['Prochains événements', 'Visite du phare', 'premier', 80] });
+// The older use-case pages, redone: each its own picture
+await shot(phone, false, '/connexion', 'connexion-lien-telephone', { top: true, clip: ['Votre adresse e-mail', 'Se connecter', 'dernier', 20] });
+await shot(phone, true, '/compte/parametres', 'appareils-appli-telephone', { click: '#appareils summary', clip: ['Appareils connectés', 'Déconnecter les autres appareils', 'premier', 6] });
+await shot(phone, 'membre', '/espace/visite-du-phare-de-kerbrume', 'sortie-agenda-telephone', { top: true, before: async (p) => { const b = p.locator('.bandeau-fermer').first(); if (await b.isVisible()) { await b.click(); await p.waitForLoadState('networkidle'); } }, click: 'summary:has-text("Ajouter à mon agenda")', clip: ['Visite du phare de Kerbrume', 'Google Agenda', 'premier', 0] });
 // Computer views for the officers' pages (feature and use-case pages): narrower window, the app's column fills it
 const bureau = { viewport: { width: 1100, height: 760 }, deviceScaleFactor: 1.5, locale: 'fr-FR' };
 await shot(bureau, true, '/cotisations', 'cotisations-haut-ordinateur', { top: true, clip: ['Cotisations 20', 'Importer', 'dernier', 18] });
 await shot(bureau, true, '/admin/membres', 'membres-attente-ordinateur', { top: true, clip: ['En attente de validation', 'Refuser', 'dernier', 30] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne', 'espace-a-faire-ordinateur', { top: true, orga: true, clip: ['Restauration de la lanterne', 'Dépôt du dossier de subvention'] });
 await shot(bureau, true, '/espace/restauration-de-la-lanterne/gerer', 'journal-ordinateur', { top: true, click: '#onglet-journal', clip: ['Restauration de la lanterne', 'Espace créé', 'premier', 40] });
+// Air around the rows kept in the picture (spacing only: no row is hidden or changed)
+const air = (p) => p.evaluate(() => { for (const n of ['bernard@', 'léa']) { const li = [...document.querySelectorAll('#liste-cotisations li')].find((x) => x.textContent.toLowerCase().includes(n)); li.style.marginTop = '70px'; } });
+await shot(bureau, true, '/cotisations', 'cotisations-relance-ordinateur', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 8, 18] });
+await shot(phone, true, '/cotisations', 'cotisations-relance-telephone', { before: air, clip: ['Bernard Lemoine', 'jeanne@example.org', 'premier', 90, 18] });
+await shot(bureau, true, '/espaces', 'espaces-meteo-ordinateur', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
+await shot(phone, true, '/espaces', 'espaces-meteo-telephone', { top: true, orga: true, clip: ['Vue d\'ensemble', 'Marc Girard', 'premier', 14] });
 // Last: edit mode stays in the admin's session
 await shot(desk, true, '/?edition=1', 'accueil-modifier', { hover: 'année de création', clip: ['Depuis 1987', 'Cale du Moulin'] });
 await shot(phone, true, '/?edition=1', 'accueil-modifier-telephone', { before: (p) => p.addStyleTag({ content: '.crayon-flottant{display:none!important}' }), hover: 'année de création', clip: ['Depuis 1987', 'chantiers par an', 'premier', 40] });
