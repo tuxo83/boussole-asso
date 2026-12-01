@@ -87,7 +87,7 @@
     var narrow = matchMedia('(max-width:820px)');
     var order = function () { m.insertBefore(narrow.matches ? u : f, m.firstChild); m.insertBefore(narrow.matches ? f : u, narrow.matches ? hub : hub.nextSibling); };
     order();
-    narrow.addEventListener('change', order);
+    if (narrow.addEventListener) narrow.addEventListener('change', order);
     return m;
   }
   function band(kind, label, groups) {
@@ -122,7 +122,7 @@
   bands.appendChild(band('u', 'Pour qui', U));
   bands.appendChild(band('f', 'Les fonctions', F));
   dlg.appendChild(bands);
-  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Prix et questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
+  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   document.body.appendChild(dlg);
   var b = el('button', 'menu', '☰ Menu');
