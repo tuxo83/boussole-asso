@@ -6,13 +6,13 @@
   var F = [
     ['Pour le public', [
       ['Site public', 'site-public.html', 'pages, prochaines sorties', 1],
-      ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs'],
-      ['Rappels et contact', 'rappels-et-contact.html', 'par e-mail, avant chaque date']
+      ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs']
     ]],
     ['Pour les membres', [
       ['Agenda', 'agenda.html', "vœux, liste d'attente", 2],
       ['Connexion', 'connexion.html', 'lien, code, empreinte', 6],
-      ['Sur le téléphone', 'telephone.html', 'application installable']
+      ['Sur le téléphone', 'telephone.html', 'application installable'],
+      ['Rappels et contact', 'rappels-et-contact.html', 'e-mails avant une date, formulaire']
     ]],
     ['Pour le bureau', [
       ['Cotisations', 'cotisations.html', 'qui est à jour', 3],
@@ -23,7 +23,7 @@
   ];
   var U = [
     ['Votre association', [
-      ['Un club de randonnée', 'cas-randonnee.html', 'des places pour chacun', 1],
+      ['Un club de randonnée', 'cas-randonnee.html', 'sans course au clic', 1],
       ['Un club de sport', 'cas-anne.html', 'saisons, types de membres', 2],
       ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant', 3],
       ['Une amicale', 'cas-amicale.html', 'un site simple, à jour']
@@ -66,12 +66,13 @@
   function links(cls, label, list) {
     var n = el('nav', cls);
     n.setAttribute('aria-label', label);
-    list.forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; n.appendChild(a); });
+    list.forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; if (l[1] === here) a.setAttribute('aria-current', 'page'); n.appendChild(a); });
     return n;
   }
   function map() {
     var m = el('div', 'map');
-    m.appendChild(col('f', 'Les fonctions', F));
+    var f = col('f', 'Les fonctions', F), u = col('u', 'Pour qui', U);
+    m.appendChild(f);
     var hub = el('div', 'hub'), srv = el('div', 'srv');
     srv.appendChild(el('b', '', 'Votre hébergeur'));
     srv.appendChild(el('span', '', 'vos données y restent'));
@@ -80,8 +81,13 @@
     srv.appendChild(chips);
     hub.appendChild(srv);
     m.appendChild(hub);
-    m.appendChild(col('u', 'Pour qui', U));
+    m.appendChild(u);
     m.appendChild(links('foot', 'Pour commencer', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html']]));
+    // on a phone the cases come first: the reading order follows
+    var narrow = matchMedia('(max-width:820px)');
+    var order = function () { m.insertBefore(narrow.matches ? u : f, m.firstChild); m.insertBefore(narrow.matches ? f : u, narrow.matches ? hub : hub.nextSibling); };
+    order();
+    narrow.addEventListener('change', order);
     return m;
   }
   function band(kind, label, groups) {
@@ -90,7 +96,7 @@
     n.appendChild(el('div', 'lbl', label));
     groups.forEach(function (g) {
       var d = el('div', 'grp');
-      d.appendChild(el('b', '', g[0]));
+      d.appendChild(el('h3', '', g[0]));
       g[1].forEach(function (it) { d.appendChild(link(it)); });
       n.appendChild(d);
     });
@@ -112,10 +118,11 @@
   bar.appendChild(x);
   dlg.appendChild(bar);
   var bands = el('div', 'bands');
+  // same order for the eye and the keyboard: the cases first
   bands.appendChild(band('u', 'Pour qui', U));
   bands.appendChild(band('f', 'Les fonctions', F));
   dlg.appendChild(bands);
-  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
+  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Prix et questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   document.body.appendChild(dlg);
   var b = el('button', 'menu', '☰ Menu');
@@ -127,8 +134,11 @@
   document.querySelectorAll('[data-tout]').forEach(function (a) {
     var rest = document.getElementById('tout');
     if (rest) rest.hidden = true;
-    a.setAttribute('role', 'button');
-    a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+    var open = el('button', '', a.textContent);
+    open.type = 'button';
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.onclick = function () { dlg.showModal(); };
+    a.replaceWith(open);
   });
 })();
 
@@ -177,3 +187,13 @@ document.querySelectorAll('.play').forEach(function (box) {
   v.addEventListener('play', function () { box.classList.add('on'); });
   v.addEventListener('pause', function () { box.classList.remove('on'); });
 });
+
+/* A link to one question (questions.html#cout) opens its answer */
+(function () {
+  var open = function () {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  };
+  open();
+  window.addEventListener('hashchange', open);
+})();
