@@ -65,6 +65,13 @@ check "visiteur : fichier introuvable" "$(c "$U/fichier/$FID")" "404 "
 
 as admin
 check "espace public : visible sans connexion" "$(post "$U/espaces/nouveau" "$U/espaces/nouveau" -d 'type=evenement&titre=Journée portes ouvertes&visibilite=public' >/dev/null; as visiteur; c "$U/espace/journee-portes-ouvertes")" "200 "
+# The team's addresses: in the page's code only for whoever manages the space
+sql "INSERT INTO espace_membre (espace_id, membre_id, niveau) SELECT s.id, m.id, 'membre' FROM espace s, membre m WHERE s.slug = 'journee-portes-ouvertes' AND m.email = 'carole@example.org'"
+as visiteur
+check "espace public : aucune adresse de l'équipe pour un visiteur" "$(c "$U/espace/journee-portes-ouvertes" >/dev/null; echo "$(grep -c 'Carole' "$B") nom, $(grep -c 'carole@example.org' "$B") adresse")" "1 nom, 0 adresse"
+as admin
+check "espace public : l'adresse reste pour qui gère" "$(c "$U/espace/journee-portes-ouvertes" >/dev/null; grep -q 'title="carole@example.org"' "$B" && echo oui)" "oui"
+sql "DELETE em FROM espace_membre em JOIN espace s ON s.id = em.espace_id WHERE s.slug = 'journee-portes-ouvertes'"
 as admin
 N_JOURNAL=$(sql "SELECT COUNT(*) FROM journal j JOIN espace e ON e.id = j.espace_id WHERE e.slug = 'comite-de-direction'")
 check "journal : actions tracées (9 à 11)" "$( [ "$N_JOURNAL" -ge 9 ] && [ "$N_JOURNAL" -le 11 ] && echo "$N_JOURNAL")" "$N_JOURNAL"
