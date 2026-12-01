@@ -105,8 +105,8 @@ legend { font-weight: 600; padding: 0 .35rem; }
 .champ > label, .champ .libelle { font-weight: 600; font-size: .95rem; }
 .champ input, .champ textarea, .champ select, .en-ligne select, .en-ligne input[type="text"], .en-ligne input[type="email"] { font: inherit; min-height: var(--cible); padding: .5rem .75rem; border: 1px solid var(--bordure-forte); border-radius: var(--rayon-petit); background: #fff; color: var(--texte); transition: border-color .15s, box-shadow .15s; }
 .champ input:focus, .champ textarea:focus, .champ select:focus, .en-ligne select:focus, .en-ligne input:focus { border-color: var(--couleur-principale); box-shadow: 0 0 0 3px var(--principale-moyen); outline: none; }
-.champ input[type="file"], input[type="file"] { font: inherit; font-size: .92rem; border: 1.5px dashed var(--bordure-forte); border-radius: var(--rayon-petit); padding: .5rem; max-width: 100%; }
-input[type="file"]::file-selector-button { font: inherit; font-weight: 600; min-height: 36px; margin-right: .75rem; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--couleur-principale); background: var(--fond); color: var(--couleur-principale); cursor: pointer; }
+.champ input[type="file"], input[type="file"] { font: inherit; font-size: .875rem; white-space: normal; border: 1.5px dashed var(--bordure-forte); border-radius: var(--rayon-petit); padding: .5rem; width: 100%; max-width: 100%; box-sizing: border-box; }
+input[type="file"]::file-selector-button { font: inherit; font-weight: 600; min-height: 36px; margin: 0 .5rem .35rem 0; padding: 0 .8rem; border-radius: 999px; border: 1.5px solid var(--couleur-principale); background: var(--fond); color: var(--couleur-principale); cursor: pointer; }
 .champ small { color: var(--texte-doux); }
 .champ .erreur { color: #a3192b; }
 .case { display: flex; align-items: center; gap: .65rem; min-height: var(--cible); margin: .1rem 0; padding: 0 .6rem; border-radius: var(--rayon-petit); cursor: pointer; }
@@ -802,7 +802,7 @@ details.crayon-flottant > .crayon-bouton { padding: 0; }
 .ajout-agenda > summary::-webkit-details-marker, .ajout-agenda > summary::before { display: none; content: none; }
 .ajout-agenda > summary svg { width: 1.1rem; height: 1.1rem; }
 .ajout-agenda-choix { display: flex; flex-direction: column; margin-top: .4rem; max-width: 26rem; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--fond); box-shadow: var(--ombre-haute); overflow: hidden; }
-.ajout-agenda-choix a { display: flex; align-items: center; min-height: var(--cible); padding: 0 1rem; text-decoration: none; color: var(--texte); }
+.ajout-agenda-choix a { display: flex; align-items: center; min-height: var(--cible); padding: .5rem 1rem; text-decoration: none; color: var(--texte); }
 .ajout-agenda-choix a + a { border-top: 1px solid var(--bordure); }
 .ajout-agenda-choix a:hover { background: var(--principale-doux); }
 
@@ -860,7 +860,7 @@ details.crayon-flottant > .crayon-bouton { padding: 0; }
 .chapeau { max-width: 40rem; margin-top: -.25rem; }
 .surtitre { margin: 1.25rem 0 .5rem; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--texte-doux); }
 .ensemble-meteo { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 9rem)); gap: .5rem; }
-.meteo-compteur { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 4.6rem; padding: .5rem; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--fond); text-decoration: none; font-size: .82rem; font-weight: 700; }
+.meteo-compteur { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; box-sizing: border-box; gap: .15rem; min-height: 4.6rem; padding: .5rem; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--fond); text-decoration: none; font-size: .82rem; font-weight: 700; }
 .meteo-compteur strong { font-size: 1.3rem; line-height: 1; }
 .meteo-compteur svg { width: 1.1rem; height: 1.1rem; }
 .meteo-compteur.meteo-orage { color: #8a1d2c; } .meteo-compteur.meteo-pluie { color: #7a4b00; } .meteo-compteur.meteo-eclaircie { color: var(--couleur-principale); } .meteo-compteur.meteo-soleil { color: #6b5300; }

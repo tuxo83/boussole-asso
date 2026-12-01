@@ -23,18 +23,33 @@
     <div class="page-hero">
       <span class="kind u">Cas d'usage</span>
       <h1>Savoir qui est à jour, et relancer les autres</h1>
-      <p class="lead">Le trésorier voit d'un coup d'œil qui a cotisé. Un bouton relance les autres.</p>
+      <p class="lead">Le trésorier voit d'un coup d'œil qui a cotisé. Les retardataires sont relancés tout seuls, ou d'un bouton.</p>
     </div>
-    <div class="flow"><b class="me">Le trésorier</b><i>→</i><b>« Payé »</b><i>→</i><b>la liste à jour</b><i>→</i><b>« Relancer par e-mail »</b></div>
-    <div class="two wide">
-      <div>
-        <h2>Comment</h2>
-        <ol><li>Il coche « Payé » à la réception d'un chèque, avec le moyen et la date.</li><li>Les paiements HelloAsso arrivent tout seuls, ou par un fichier CSV.</li><li>Les retardataires sont relancés : automatiquement, ou d'un clic.</li></ol>
-        <section><h2>Limites</h2><ul><li>Boussole n'encaisse rien : il note qui a payé.</li><li>Aucune donnée bancaire n'est gardée.</li></ul></section>
-        <section><h2>Questions</h2><details><summary>Et les anciens membres ?</summary><p>Sans cotisation depuis 2 ans, ils sont effacés. Il valide, après un export s'il veut.</p></details><details><summary>HelloAsso est-il obligatoire ?</summary><p>Non, c'est facultatif.</p></details><details><summary>Qui peut voir les cotisations ?</summary><p>Ceux à qui l'administrateur a donné ce droit, avec une double vérification.</p></details></section>
-      </div>
-      <figure class="shot pc"><img src="captures/demo-cotisations-4.png" alt="Les cotisations de l'année" loading="lazy"><figcaption>Les cotisations de l'année</figcaption></figure>
+    <p class="etapes">«&nbsp;Payé&nbsp;» → HelloAsso → la liste à jour → «&nbsp;Relancer par e‑mail&nbsp;» → export</p>
+    <div class="two wide grille ordi">
+      <div class="ga"><ul class="grid">
+        <li><b>Un chèque arrive</b><small>«&nbsp;Payé&nbsp;», avec le moyen et la date</small></li>
+        <li><b>HelloAsso</b><small>coché seul, ou par un fichier CSV</small></li>
+        <li><b>En haut de la page</b><small>combien sont à jour, sur combien</small></li>
+        <li><b>Relance automatique</b><small>30&nbsp;jours après le début de la période (réglable)</small></li>
+        <li><b>«&nbsp;Relancer par e‑mail&nbsp;»</b><small>tous les retardataires, d'un geste</small></li>
+        <li><b>Un paiement en double</b><small>signalé, rien n'est écrasé</small></li>
+      </ul></div>
+      <div class="gb"><ul class="does">
+        <li>Boussole lit l'e‑mail, le nom et la date du paiement, jamais le montant.</li>
+        <li>L'administrateur peut confier les cotisations à un membre, avec ce seul droit.</li>
+      </ul>
+      <div class="lim"><h2>Limites</h2><ul class="limits">
+      <li>Boussole n'encaisse rien&nbsp;: le trésorier note qui a payé, pas combien.</li>
+    </ul>
+    <p class="demande">Une fonction vous manque&nbsp;? <a href="https://github.com/tuxo83/boussole-asso/issues">Demandez‑la sur GitHub</a>, ou proposez‑la.</p></div></div>
+      <figure class="shot ordi libre gf"><picture><source media="(max-width:820px)" srcset="captures/demo-cotisations-relance-telephone-5.png"><img src="captures/demo-cotisations-relance-ordinateur-5.png" alt="La liste des membres : trois pas encore à jour, « relancé le 30/11 », avec le moyen, la date et le bouton « Payé », puis deux à jour, « Payé le 21/10/2026 »" loading="lazy"></picture><figcaption>«&nbsp;relancé le 30/11&nbsp;»&nbsp;: la date de la dernière relance, membre par membre.</figcaption></figure>
     </div>
+    <div class="btns"><a class="btn" href="cotisations.html">Cotisations</a><a class="btn" href="membres.html">Membres</a><a class="btn" href="rappels-et-contact.html">Rappels</a></div>
+    <section><h2>Questions</h2>
+      <details><summary>HelloAsso est-il obligatoire&nbsp;?</summary><p>Non&nbsp;: sans connexion HelloAsso, un fichier CSV, ou le bouton «&nbsp;Payé&nbsp;».</p></details>
+      <details><summary>Et les anciens membres&nbsp;?</summary><p>Sans cotisation depuis plus de 2&nbsp;ans (réglable), ils sont proposés à l'effacement. Il valide, après un export s'il veut.</p></details>
+    </section>
     <div class="next"><a class="btn p" href="installer.html">Installer</a><a class="btn" href="cas-president.html">Le président →</a></div>
   </main>
   <footer>
