@@ -87,7 +87,7 @@ mcp creer_page '{"titre":"L\u2019association","publiee":true,"dans_menu":true,"o
 # then wishes on the lighthouse visit, ranked by the site (fewest outings first). Past dates are set in the base:
 # the API only takes outings to come.
 mcp ajouter_equipe '{"slug":"visite-du-phare-de-kerbrume","email":"amina@example.org","niveau":"n1","libelle":"organisatrice"}'
-mcp ajouter_equipe '{"slug":"visite-du-phare-de-kerbrume","email":"hugo@example.org","niveau":"n2","libelle":"accueil"}'
+mcp ajouter_equipe '{"slug":"visite-du-phare-de-kerbrume","email":"jeanne@example.org","niveau":"n2","libelle":"accueil"}'
 for t in "Sortie en mer vers les Roches Noires|sortie-en-mer-vers-les-roches-noires|-70 days" "Visite des archives du port|visite-des-archives-du-port|-35 days"; do
     titre=${t%%|*}; slug=${t#*|}; slug=${slug%%|*}
     mcp creer_espace "{\"type\":\"evenement\",\"titre\":\"$titre\",\"visibilite\":\"adherents\",\"parent\":\"commission-patrimoine\"}"
