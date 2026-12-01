@@ -1,31 +1,44 @@
-/* THE SITE MAP, shared (as on Clavarium's site): the home's main visual ([data-map]) and the menu of every page
-   (the « Menu » button opens it in a dialog). Blue = what Boussole does, terracotta = for whom.
-   A feature without its own page yet points to the page that shows it best. */
+/* THE SITE MAP, shared: the home's main visual ([data-map], 6 + 6 tiles) and the menu of every page (the « Menu »
+   button opens it in a dialog: every page, by group). Blue = what Boussole does, terracotta = for whom.
+   One list for both: a number after the subtitle = its place among the 6 tiles of the home.
+   After a change here: python3 tools/site/carte.py (the plain HTML copy in index.html). */
 (function () {
   var F = [
-    ['Site public', 'site-public.html', 'pages, prochaines sorties'],
-    ['Agenda', 'agenda.html', "vœux, liste d'attente"],
-    ['Cotisations', 'cotisations.html', 'qui est à jour'],
-    ['Membres', 'membres.html', 'arrivées, validations'],
-    ['Espaces', 'espaces.html', 'comités, projets, comptes rendus'],
-    ['Connexion', 'connexion.html', 'lien, code, empreinte'],
-    ['Rappels et contact', 'rappels-et-contact.html', 'par e-mail, avant chaque date'],
-    ['Votre IA', 'ia-mcp.html', 'avec vos droits'],
-    ['Sur le téléphone', 'telephone.html', 'application installable'],
-    ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs']
+    ['Pour le public', [
+      ['Site public', 'site-public.html', 'pages, prochaines sorties', 1],
+      ['À vos couleurs', 'a-vos-couleurs.html', 'nom, logo, couleurs'],
+      ['Rappels et contact', 'rappels-et-contact.html', 'par e-mail, avant chaque date']
+    ]],
+    ['Pour les membres', [
+      ['Agenda', 'agenda.html', "vœux, liste d'attente", 2],
+      ['Connexion', 'connexion.html', 'lien, code, empreinte', 6],
+      ['Sur le téléphone', 'telephone.html', 'application installable']
+    ]],
+    ['Pour le bureau', [
+      ['Cotisations', 'cotisations.html', 'qui est à jour', 3],
+      ['Membres', 'membres.html', 'arrivées, validations', 4],
+      ['Espaces', 'espaces.html', 'comités, projets', 5],
+      ['Votre IA', 'ia-mcp.html', 'avec vos droits']
+    ]]
   ];
   var U = [
-    ['Monique, 74 ans', 'cas-monique.html', 'un simple lien'],
-    ['Léa, 26 ans', 'cas-lea.html', 'tout au téléphone'],
-    ['Le trésorier', 'cas-tresorier.html', 'relance en un geste'],
-    ['Le président', 'cas-president.html', 'la météo des sujets'],
-    ['Hugo, 31 ans', 'cas-hugo.html', "l'agenda en deux gestes"],
-    ['Anne, un club de sport', 'cas-anne.html', 'saisons, types de membres'],
-    ['La secrétaire', 'cas-secretaire.html', "l'AG, les comptes rendus"],
-    ['Un club de randonnée', 'cas-randonnee.html', 'des places pour chacun'],
-    ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant'],
-    ['Une amicale', 'cas-amicale.html', 'un site simple, à jour'],
-    ['Un nouveau bénévole', 'cas-nouveau-benevole.html', 'reprend un projet']
+    ['Votre association', [
+      ['Un club de randonnée', 'cas-randonnee.html', 'des places pour chacun', 1],
+      ['Un club de sport', 'cas-anne.html', 'saisons, types de membres', 2],
+      ['Une troupe de théâtre', 'cas-theatre.html', 'un spectacle payant', 3],
+      ['Une amicale', 'cas-amicale.html', 'un site simple, à jour']
+    ]],
+    ['Le bureau', [
+      ['Le président', 'cas-president.html', 'la météo des sujets', 4],
+      ['Le trésorier', 'cas-tresorier.html', 'relance en un geste', 5],
+      ['La secrétaire', 'cas-secretaire.html', "l'AG, les comptes rendus", 6]
+    ]],
+    ['Les membres', [
+      ['Monique, 74 ans', 'cas-monique.html', 'un simple lien'],
+      ['Léa, 26 ans', 'cas-lea.html', 'tout au téléphone'],
+      ['Hugo, 31 ans', 'cas-hugo.html', "l'agenda en deux gestes"],
+      ['Un nouveau bénévole', 'cas-nouveau-benevole.html', 'reprend un projet']
+    ]]
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   function el(tag, cls, text) {
@@ -34,57 +47,75 @@
     if (text) e.textContent = text;
     return e;
   }
-  function col(kind, label, items) {
+  function link(it) {
+    var a = el('a', '', it[0]);
+    a.href = it[1];
+    if (it[1] === here) a.setAttribute('aria-current', 'page');
+    a.appendChild(el('small', '', it[2]));
+    return a;
+  }
+  function col(kind, label, groups) {
     var c = el('nav', 'col ' + kind);
     c.setAttribute('aria-label', label);
     c.appendChild(el('div', 'lbl', label));
-    items.forEach(function (it) {
-      var a = it[1] ? el('a') : el('div', 'it');
-      if (it[1]) {
-        a.href = it[1];
-        if (it[1] === here) a.setAttribute('aria-current', 'page');
-      }
-      a.appendChild(document.createTextNode(it[0]));
-      a.appendChild(el('small', '', it[2]));
-      c.appendChild(a);
-    });
+    var tiles = [];
+    groups.forEach(function (g) { g[1].forEach(function (it) { if (it[3]) tiles[it[3]] = it; }); });
+    tiles.forEach(function (it) { c.appendChild(link(it)); });
     return c;
+  }
+  function links(cls, label, list) {
+    var n = el('nav', cls);
+    n.setAttribute('aria-label', label);
+    list.forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; n.appendChild(a); });
+    return n;
   }
   function map() {
     var m = el('div', 'map');
-    m.setAttribute('aria-label', 'Plan du site');
-    m.appendChild(col('f', "Ce qu'il fait", F));
-    var srv = el('div', 'srv');
+    m.appendChild(col('f', 'Les fonctions', F));
+    var hub = el('div', 'hub'), srv = el('div', 'srv');
     srv.appendChild(el('b', '', 'Votre hébergeur'));
-    srv.appendChild(el('span', '', 'PHP · MySQL'));
+    srv.appendChild(el('span', '', 'vos données y restent'));
     var chips = el('div', 'chips');
     ['Mutualisé', 'ou votre serveur'].forEach(function (n) { chips.appendChild(el('i', '', n)); });
     srv.appendChild(chips);
-    m.appendChild(srv);
+    hub.appendChild(srv);
+    m.appendChild(hub);
     m.appendChild(col('u', 'Pour qui', U));
+    m.appendChild(links('foot', 'Pour commencer', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html']]));
     return m;
+  }
+  function band(kind, label, groups) {
+    var n = el('nav', 'band ' + kind);
+    n.setAttribute('aria-label', label);
+    n.appendChild(el('div', 'lbl', label));
+    groups.forEach(function (g) {
+      var d = el('div', 'grp');
+      d.appendChild(el('b', '', g[0]));
+      g[1].forEach(function (it) { d.appendChild(link(it)); });
+      n.appendChild(d);
+    });
+    return n;
   }
   document.querySelectorAll('[data-map]').forEach(function (h) { h.textContent = ''; h.appendChild(map()); });
 
-  /* the menu: the same map, plus the other pages */
+  /* the menu: every page, by group */
   var top = document.querySelector('.top');
   if (!top || !window.HTMLDialogElement) return;
   var dlg = el('dialog', 'mapdlg');
-  dlg.setAttribute('aria-label', 'Plan du site');
+  dlg.setAttribute('aria-label', 'Tout le site');
   var bar = el('div', 'bar');
-  bar.appendChild(el('b', '', 'Plan du site'));
+  bar.appendChild(el('b', '', 'Tout le site'));
   var x = el('button', 'x', '×');
   x.type = 'button';
   x.setAttribute('aria-label', 'Fermer');
   x.onclick = function () { dlg.close(); };
   bar.appendChild(x);
   dlg.appendChild(bar);
-  dlg.appendChild(map());
-  var row = el('nav', 'maprow');
-  row.setAttribute('aria-label', 'Autres pages');
-  [['Accueil', 'index.html'], ['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]
-    .forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; row.appendChild(a); });
-  dlg.appendChild(row);
+  var bands = el('div', 'bands');
+  bands.appendChild(band('u', 'Pour qui', U));
+  bands.appendChild(band('f', 'Les fonctions', F));
+  dlg.appendChild(bands);
+  dlg.appendChild(links('maprow', 'Autres pages', [['Installer', 'installer.html'], ['Questions', 'questions.html'], ['Sécurité', 'securite.html'], ['Accueil', 'index.html'], ['GitHub', 'https://github.com/tuxo83/boussole-asso']]));
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   document.body.appendChild(dlg);
   var b = el('button', 'menu', '☰ Menu');
@@ -92,6 +123,13 @@
   b.setAttribute('aria-haspopup', 'dialog');
   b.onclick = function () { dlg.showModal(); };
   top.insertBefore(b, top.querySelector('nav'));
+  /* « Tout le site » under the home map: without script it leads to the remaining pages, written below it */
+  document.querySelectorAll('[data-tout]').forEach(function (a) {
+    var rest = document.getElementById('tout');
+    if (rest) rest.hidden = true;
+    a.setAttribute('role', 'button');
+    a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+  });
 })();
 
 /* THE CHANGING WORDS OF THE HOME PAGE ([data-rotate], same as Clavarium's site): one example at a time, every 2.2 s,
