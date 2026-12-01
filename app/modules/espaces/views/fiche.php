@@ -212,7 +212,7 @@ $rubriques = array_filter([
   <?php if ($plusieurs): ?><h3 class="groupe-equipe"><?= e($groupe) ?></h3><?php endif ?>
   <ul class="equipe-liste">
     <?php foreach ($liste as ['personne' => $personne, 'role' => $role]): $niv = ['n1' => 'N°1', 'n2' => 'N°2', 'associe' => 'Associé'][$personne['niveau']] ?? ''; ?>
-    <li><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($nom_court($personne), 0, 1))) ?></span><span class="qui"><strong title="<?= e($personne['email']) ?>"><?= e($nom_court($personne)) ?></strong>
+    <li><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($nom_court($personne), 0, 1))) ?></span><span class="qui"><strong<?php if ($peut_gerer): ?> title="<?= e($personne['email']) ?>"<?php endif ?>><?= e($nom_court($personne)) ?></strong>
       <span class="discret"><?= e(implode(' · ', array_filter([$niv, $role !== '' ? $role : ($niv === '' ? 'Membre' : '')]))) ?></span></span>
       <?php if ($peut_gerer): ?><button type="button" class="equipe-modifier" data-dialogue-equipe data-id="<?= (int) $personne['id'] ?>" data-email="<?= e($personne['email']) ?>" data-nom="<?= e($nom_court($personne)) ?>" data-niveau="<?= e($personne['niveau']) ?>" data-groupe="<?= e(str_contains($personne['libelle'], ':') && !str_contains($personne['libelle'], ';') ? trim(explode(':', $personne['libelle'], 2)[0]) : '') ?>" data-role="<?= e(str_contains($personne['libelle'], ':') && !str_contains($personne['libelle'], ';') ? trim(explode(':', $personne['libelle'], 2)[1]) : $personne['libelle']) ?>" aria-label="Modifier <?= e($nom_court($personne)) ?>" title="Modifier"><?= c_icone('crayon') ?></button><?php endif ?></li>
     <?php endforeach ?>
