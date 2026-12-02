@@ -6,7 +6,8 @@ require BOUSSOLE_ROOT . '/core/view.php';
 require BOUSSOLE_ROOT . '/core/components.php';
 require BOUSSOLE_ROOT . '/core/blocs.php';
 function url(string $p = '/'): string { return '/' . ltrim($p, '/'); }
-function setting(string $k, ?string $d = null): ?string { return $d; }
+function setting(string $k, ?string $d = null): ?string { return $GLOBALS['reglages'][$k] ?? $d; }
+function current_member(): ?array { return $GLOBALS['membre'] ?? null; }
 
 $ok = $ko = 0;
 function check(string $label, bool $test): void { global $ok, $ko; $test ? $ok++ : $ko++; echo ($test ? 'OK  ' : 'KO  ') . $label . "\n"; }
@@ -66,6 +67,15 @@ $frise = rendu([['type' => 'frise', 'data' => ['items' => [['date' => '1976<scri
 check('frise : date échappée, texte nettoyé, étapes incomplètes ignorées', !$dangereux($frise) && substr_count($frise, '<li>') === 1 && str_contains($frise, '<strong>gras</strong>'));
 check('bouton : lien dangereux refusé', rendu([['type' => 'bouton', 'data' => ['texte' => 'Go', 'lien' => 'javascript:alert(1)']]]) === '');
 check('bouton : « adhesion » sans lien réglé : rien affiché', rendu([['type' => 'bouton', 'data' => ['texte' => 'Adhérer', 'lien' => 'adhesion']]]) === '');
+$adhesion = [['type' => 'bouton', 'data' => ['texte' => 'Adhérer', 'lien' => 'adhesion']], ['type' => 'boussole', 'data' => ['bloc' => 'adhesion']],
+    $p('Ou ici : <a href="https://www.helloasso.com/x?p=1">payer en ligne</a>.')];
+$GLOBALS['reglages'] = ['lien_adhesion' => 'https://www.helloasso.com/x'];
+check('lien d\'adhésion public : visible des visiteurs', substr_count(rendu($adhesion), 'href="https://www.helloasso.com/x') === 3);
+$GLOBALS['reglages']['lien_adhesion_membres'] = '1';
+check('lien réservé aux membres : rien pour un visiteur, texte gardé', !str_contains(rendu($adhesion), 'helloasso') && str_contains(rendu($adhesion), 'payer en ligne'));
+$GLOBALS['membre'] = ['id' => 1];
+check('lien réservé aux membres : visible une fois connecté', substr_count(rendu($adhesion), 'href="https://www.helloasso.com/x') === 3);
+$GLOBALS['reglages'] = []; $GLOBALS['membre'] = null;
 check('bouton : lien externe avec rel', str_contains(rendu([['type' => 'bouton', 'data' => ['texte' => 'Voir', 'lien' => 'https://exemple.org/"x', 'style' => 'secondaire']]]), 'href="https://exemple.org/&quot;x" target="_blank" rel="noopener noreferrer"'));
 
 echo "Bilan : $ok OK, $ko KO\n";

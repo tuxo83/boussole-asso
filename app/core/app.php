@@ -10,8 +10,9 @@ function pluriel(int $n, string $un, ?string $plusieurs = null): string
 {
     return $n . ' ' . ($n > 1 ? ($plusieurs ?? $un . 's') : $un);
 }
-// Code source (lien du pied de page)
+// Source code (update checks) and project site (footer link)
 const BOUSSOLE_DEPOT = 'https://github.com/tuxo83/boussole-asso';
+const BOUSSOLE_SITE = 'https://boussole-asso.org/';
 
 require __DIR__ . '/db.php';
 require __DIR__ . '/migrate.php';

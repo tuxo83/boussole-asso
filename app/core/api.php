@@ -143,7 +143,12 @@ function api_reglages(array $args): array
         setting_set('construction_active', $actif ? '1' : '');
         journal(null, $member, 'Site en construction : ' . ($actif ? 'activé' : 'désactivé'));
     }
+    if (array_key_exists('lien_adhesion_membres', $args)) {
+        setting_set('lien_adhesion_membres', (bool) $args['lien_adhesion_membres'] ? '1' : '');
+        journal(null, $member, 'Réglage modifié : lien_adhesion_membres');
+    }
     return array_combine(array_keys(REGLAGES_API), array_map(fn($c) => (string) setting($c, ''), array_keys(REGLAGES_API)))
+        + ['lien_adhesion_membres' => setting('lien_adhesion_membres', '') === '1']
         + ['site_en_construction' => setting('construction_active', '') === '1', 'code_acces' => setting('construction_active', '') === '1' ? (string) setting('construction_code', '') : ''];
 }
 

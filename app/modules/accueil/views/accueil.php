@@ -1,4 +1,4 @@
-<?php $image = (string) setting('bandeau_image', ''); $adhesion = (string) setting('lien_adhesion', ''); ?>
+<?php $image = (string) setting('bandeau_image', ''); $adhesion = lien_adhesion_visible(); ?>
 <?php $legende = trim((string) setting('bandeau_legende', '')); ?>
 <section class="bandeau<?= $image !== '' ? ' bandeau-photo' : '' ?>">
   <?php if ($image !== ''): // Vraie image (et non un fond CSS) : la légende sert de texte de remplacement ?>
