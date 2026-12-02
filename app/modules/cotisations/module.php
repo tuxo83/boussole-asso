@@ -156,6 +156,7 @@ return [
                 setting_set('inscription_cotisants', ($_POST['inscription_cotisants'] ?? '') === '1' ? '1' : '0');
                 $lien = trim((string) ($_POST['lien_adhesion'] ?? ''));
                 setting_set('lien_adhesion', preg_match('#^https://[^\s"<>]+$#', $lien) ? mb_substr($lien, 0, 300) : '');
+                setting_set('lien_adhesion_membres', ($_POST['lien_adhesion_membres'] ?? '') === '1' ? '1' : '');
                 journal(null, $par, 'Réglages des cotisations modifiés');
                 flash('succes', 'Réglages enregistrés.');
             }
