@@ -127,6 +127,7 @@ $actuelle = cotisation_periode();
   <?= c_champ('cotisation_relance_jours', 'Relance automatique, en jours après le début de la période (0 = jamais)', ['type' => 'number', 'valeur' => (string) setting('cotisation_relance_jours', '30')]) ?>
   <label class="case"><input type="checkbox" name="inscription_cotisants" value="1"<?= setting('inscription_cotisants', '1') === '1' ? ' checked' : '' ?>> S'inscrire à un événement réservé aux membres demande d'être à jour de cotisation</label>
   <?= c_champ('lien_adhesion', "Lien d'adhésion HelloAsso (formulaire public)", ['type' => 'url', 'valeur' => (string) setting('lien_adhesion', ''), 'aide' => 'Affiché par le bloc « Adhérer » des pages et dans Mon compte. Les paiements lus créent un compte en attente pour les nouveaux.']) ?>
+  <label class="case"><input type="checkbox" name="lien_adhesion_membres" value="1"<?= setting('lien_adhesion_membres', '') === '1' ? ' checked' : '' ?>> Lien d'adhésion réservé aux membres connectés : les visiteurs ne le voient nulle part</label>
   <?= c_champ('cotisation_conservation_ans', 'Effacer les données après combien d\'années sans cotisation', ['type' => 'number', 'valeur' => (string) setting('cotisation_conservation_ans', '2')]) ?>
   <button type="submit" class="bouton bouton-secondaire">Enregistrer</button>
 </form>
