@@ -192,9 +192,15 @@ function bloc_bouton(array $d): ?array
     return $texte !== '' && $lien !== '' ? ['type' => 'bouton', 'data' => ['texte' => $texte, 'lien' => $lien, 'style' => ($d['style'] ?? '') === 'secondaire' ? 'secondaire' : 'principal']] : null;
 }
 
+// Membership link (HelloAsso), unless the setting keeps it for signed-in members and nobody is signed in
+function lien_adhesion_visible(): string
+{
+    return setting('lien_adhesion_membres', '') === '1' && current_member() === null ? '' : (string) setting('lien_adhesion', '');
+}
+
 function bloc_lien_resolu(string $lien): string
 {
-    return $lien === 'adhesion' ? (string) setting('lien_adhesion', '') : $lien;
+    return $lien === 'adhesion' ? lien_adhesion_visible() : $lien;
 }
 
 // Listes : éléments texte ou objets { content, items } (listes imbriquées), 3 niveaux au plus
@@ -244,6 +250,11 @@ function blocs_rendre(?string $json, ?string $edition = null): string
         $html .= $edition !== null && $morceau !== ''
             ? '<div class="bloc-editable" data-bloc="' . $n . '"><a class="bloc-crayon" href="' . e($edition . '#bloc-' . $n) . '">' . c_icone('crayon') . 'Modifier</a>' . $morceau . '</div>'
             : $morceau;
+    }
+    // Safety net: a members-only membership link typed by hand in a page becomes plain text for visitors
+    $lien = (string) setting('lien_adhesion', '');
+    if ($lien !== '' && lien_adhesion_visible() === '') {
+        $html = (string) preg_replace('#<a\b[^>]*\bhref="' . preg_quote(e($lien), '#') . '[^"]*"[^>]*>(.*?)</a>#s', '$1', $html);
     }
     return $html;
 }
@@ -340,7 +351,7 @@ function bloc_dynamique(string $bloc): string
             }
             return $html . '</div>';
         case 'adhesion':
-            $lien = (string) setting('lien_adhesion', '');
+            $lien = lien_adhesion_visible();
             return $lien !== '' ? '<p><a class="bouton bouton-principal" href="' . e($lien) . '" target="_blank" rel="noopener noreferrer">Adhérer ou renouveler sur HelloAsso</a></p>' : '';
         case 'espace-membres':
             return '<p>' . c_bouton(current_member() !== null ? 'Mon espace' : 'Espace membres', current_member() !== null ? '/compte' : '/connexion') . '</p>';

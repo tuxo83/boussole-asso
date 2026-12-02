@@ -118,7 +118,7 @@ if ($moi !== null && application_active() && setting('application_proposer', '0'
       <ul class="pied-liens"><?php foreach ($liens_pied as $lien): ?><li><a href="<?= e(url('/page/' . $lien['slug'])) ?>"><?= e($lien['titre']) ?></a></li><?php endforeach ?></ul>
       <?php endif ?>
     </div>
-    <p class="discret"><a href="<?= e(BOUSSOLE_DEPOT) ?>" rel="noopener"><?= e(t('pied.propulse')) ?></a></p>
+    <p class="discret"><a href="<?= e(BOUSSOLE_SITE) ?>" rel="noopener"><?= e(t('pied.propulse')) ?></a></p>
   </div>
 </footer>
 <script src="<?= e(asset('/assets/js/boussole.js')) ?>" defer></script>
