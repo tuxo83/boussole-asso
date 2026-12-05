@@ -138,8 +138,21 @@ return [
         }],
         ['POST', '/cotisations/doublon', function () {
             $par = require_right('cotisations');
-            db_query('UPDATE cotisation_doublon SET traite = 1 WHERE membre_id = ? AND periode = ? AND paye_le = ?', [(int) ($_POST['membre_id'] ?? 0), (int) ($_POST['periode'] ?? 0), (string) ($_POST['paye_le'] ?? '')]);
-            journal(null, $par, 'Paiement en double marqué traité');
+            $cle = [(int) ($_POST['membre_id'] ?? 0), (int) ($_POST['periode'] ?? 0), (string) ($_POST['paye_le'] ?? '')];
+            $doublon = db_one('SELECT * FROM cotisation_doublon WHERE membre_id = ? AND periode = ? AND paye_le = ? AND traite = 0', $cle);
+            $member = $doublon ? db_one('SELECT * FROM membre WHERE id = ?', [$doublon['membre_id']]) : null;
+            if ($member !== null) {
+                // Keep the new payment: it replaces the recorded one, which is kept as handled so a re-import does not raise it again
+                if (($_POST['garder'] ?? '') === 'nouveau') {
+                    $ancien = db_one('SELECT paye_le, moyen FROM cotisation WHERE membre_id = ? AND periode = ?', [$member['id'], $doublon['periode']]);
+                    cotisation_marquer($member, (int) $doublon['periode'], substr((string) $doublon['paye_le'], 0, 10), $doublon['moyen'], $par);
+                    if ($ancien !== null) {
+                        db_query('INSERT INTO cotisation_doublon (membre_id, periode, paye_le, moyen, traite) VALUES (?, ?, ?, ?, 1) ON DUPLICATE KEY UPDATE traite = 1', [$member['id'], $doublon['periode'], $ancien['paye_le'], $ancien['moyen']]);
+                    }
+                }
+                db_query('UPDATE cotisation_doublon SET traite = 1 WHERE membre_id = ? AND periode = ? AND paye_le = ?', $cle);
+                journal(null, $par, 'Paiement en double réglé : ' . membre_nom($member) . ', date gardée ' . date('d/m/Y', strtotime((string) (db_value('SELECT paye_le FROM cotisation WHERE membre_id = ? AND periode = ?', [$member['id'], $doublon['periode']]) ?? $doublon['paye_le']))));
+            }
             redirect('/cotisations');
         }],
         ['POST', '/cotisations/reglages', function () {

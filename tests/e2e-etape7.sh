@@ -36,7 +36,9 @@ check "import : alice déjà à jour, chèque conservé" "$(sql "SELECT moyen FR
 check "import : bilan (1 enregistrée, 1 nouvelle adhésion, 1 doublon)" "$(c "$U/cotisations" >/dev/null; grep -o '1 cotisation enregistrée, 0 déjà à jour, 1 nouvelle adhésion en attente de validation, 1 paiement en double à vérifier' "$B" | head -1)" "1 cotisation enregistrée, 0 déjà à jour, 1 nouvelle adhésion en attente de validation, 1 paiement en double à vérifier"
 check "import : inconnu → compte en attente, sans accès, cotisation notée" "$(sql "SELECT CONCAT(actif, ' ', en_attente) FROM membre WHERE email = 'inconnu@example.org'") $(sql "SELECT COUNT(*) FROM cotisation c JOIN membre m ON m.id = c.membre_id WHERE m.email = 'inconnu@example.org'")" "0 1 1"
 check "doublon alice signalé, rien d'écrasé" "$(grep -c 'Paiements en double à vérifier' "$B") $(sql "SELECT moyen FROM cotisation WHERE membre_id = $(id alice)")" "1 cheque"
-post "$U/cotisations" "$U/cotisations/doublon" -d "membre_id=$(id alice)&periode=$P&paye_le=$P-10-07" >/dev/null
+check "doublon : un bouton par date à garder" "$(grep -o 'name="garder"' "$B" | wc -l)" "2"
+post "$U/cotisations" "$U/cotisations/doublon" -d "membre_id=$(id alice)&periode=$P&paye_le=$P-10-07&garder=nouveau" >/dev/null
+check "doublon : date HelloAsso gardée, chèque écarté comme traité" "$(sql "SELECT CONCAT(moyen, ' ', paye_le) FROM cotisation WHERE membre_id = $(id alice)") $(sql "SELECT COUNT(*) FROM cotisation_doublon WHERE membre_id = $(id alice) AND traite = 1")" "helloasso $P-10-07 2"
 check "doublon marqué traité" "$(c "$U/cotisations" >/dev/null; grep -c 'Paiements en double à vérifier' "$B")" "0"
 check "gestionnaires prévenus de l'adhésion à valider" "$(grep -c 'Subject: Adhésion à valider' "$MAIL")" "1"
 check "compte en attente : connexion refusée, message clair" "$(as inconnu; hpost "$U/connexion" "$U/connexion" -d 'email=inconnu@example.org' >/dev/null; grep -c 'connexion/lien' "$MAIL")" "0"
