@@ -140,6 +140,7 @@ as admin
 CAROLE=$(sql "SELECT id FROM membre WHERE email = 'carole@example.org'")
 check "historique du compte : mot de passe choisi, 2 connexions (avant et après le changement d’e-mail), échec de connexion" "$(c "$U/admin/membres/$ALICE/historique" >/dev/null; grep -c 'Mot de passe choisi' "$B") $(grep -c 'Connexion (e-mail)' "$B") $(c "$U/admin/membres/$CAROLE/historique" >/dev/null; grep -c 'Échec de connexion' "$B")" "1 2 1"
 check "historique : action d'un administrateur signée" "$(c "$U/admin/membres/$BOB/historique" >/dev/null; grep -c 'Mot de passe provisoire donné par un administrateur' "$B")" "1"
+check "menu : Connexion et sécurité, et Administration sous « Gestion de l'association »" "$(as admin; c "$U/compte" >/dev/null; grep -c '>Connexion et sécurité</a>' "$B") $(grep -c "compte-groupe\">Gestion de l'association" "$B") $(c "$U/administration" >/dev/null; grep -c '<h1>Administration</h1>' "$B")" "1 1 1"
 check "mon historique dans Mon compte" "$(as bobmdp; c "$U/compte/parametres" >/dev/null; grep -c 'Mot de passe provisoire remplacé' "$B")" "1"
 as admin
 check "compte de démonstration : l'administrateur fixe son mot de passe" "$(post "$U/admin/membres" "$U/admin/membres/$BOB" -d 'email=bob@example.org&prenom=Bob&actif=1&compte_demo=1&mot_de_passe_demo=demo-fixe-123' >/dev/null; sql "SELECT CONCAT(compte_demo, mot_de_passe_provisoire) FROM membre WHERE id = $BOB")" "10"

@@ -66,7 +66,7 @@ $titre_complet = isset($titre) ? $titre . ' · ' . $nom : ($slogan !== '' && mb_
       </nav>
     </details>
     <?php endif ?>
-    <?php if ($moi_menu !== null): // Menu de compte : initiales ; Mon compte, Administration (si droits), Se déconnecter
+    <?php if ($moi_menu !== null): // Menu de compte : initiales ; Mon compte, Connexion et sécurité, Administration (si droits), Se déconnecter
         $initiales = mb_strtoupper(mb_substr($moi_menu['prenom'] ?: $moi_menu['email'], 0, 1) . mb_substr((string) $moi_menu['nom'], 0, 1));
         $attente = member_rights($moi_menu['id']) ? administration_en_attente($moi_menu) : 0; ?>
     <details class="compte-menu">
@@ -74,7 +74,11 @@ $titre_complet = isset($titre) ? $titre . ' · ' . $nom : ($slogan !== '' && mb_
       <div class="compte-panneau">
         <p class="compte-qui"><strong><?= e(membre_nom($moi_menu)) ?></strong><span><?= cotisation_a_jour($moi_menu) !== null ? 'Cotisation ' . e(cotisation_periode_libelle(cotisation_periode())) . ' à jour' : 'Cotisation ' . e(cotisation_periode_libelle(cotisation_periode())) . ' à régler' ?></span></p>
         <a href="<?= e(url('/compte')) ?>"><?= c_icone('personne') ?>Mon compte</a>
-        <a href="<?= e(url('/compte/parametres')) ?>"><?= c_icone('reglages') ?>Paramètres<?php if ($attente): ?><span class="compte-compteur"><?= $attente ?></span><?php endif ?></a>
+        <a href="<?= e(url('/compte/parametres')) ?>"><?= c_icone('cadenas') ?>Connexion et sécurité</a>
+        <?php if (member_rights($moi_menu['id'])): ?>
+        <p class="compte-groupe">Gestion de l'association</p>
+        <a href="<?= e(url('/administration')) ?>" class="compte-admin"><?= c_icone('reglages') ?>Administration<?php if ($attente): ?><span class="compte-compteur"><?= $attente ?></span><?php endif ?></a>
+        <?php endif ?>
         <form method="post" action="<?= e(url('/deconnexion')) ?>"><?= csrf_field() ?><button type="submit" class="compte-sortie-menu"><?= c_icone('sortie') ?>Se déconnecter</button></form>
       </div>
     </details>

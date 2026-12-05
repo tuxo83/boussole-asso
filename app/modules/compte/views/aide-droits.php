@@ -1,4 +1,4 @@
-<p class="ariane"><a href="<?= e(url('/compte/parametres#administration')) ?>">Paramètres</a> › Administration</p>
+<p class="ariane"><a href="<?= e(url('/administration')) ?>">Administration</a> › Qui peut faire quoi</p>
 <h1>Qui peut faire quoi</h1>
 <p class="chapeau discret">Les droits sur le site, en un seul endroit. Trois choses indépendantes : les <strong>droits de gestion</strong> du site, la <strong>place dans l'équipe d'un espace</strong>, et ce que permet une <strong>clé d'API</strong>.</p>
 
@@ -80,7 +80,7 @@
 <section id="securite" class="aide-section">
   <h2>Sécurité des comptes</h2>
   <ul>
-    <li>Chacun gère son mot de passe, sa double authentification et ses clés dans <em>Paramètres</em>.</li>
+    <li>Chacun gère son mot de passe, sa double authentification et ses clés dans <em>Connexion et sécurité</em>.</li>
     <li><strong>Rester connecté sur cet appareil</strong> (case à la connexion, cochée d'office dans l'application) : seule la connexion simple reste ouverte ; la gestion redemande la double authentification, valable <?= (int) mfa_validite_heures() ?> heures. Changer de mot de passe déconnecte les autres appareils ; la liste est dans <em>Paramètres › Appareils connectés</em>.</li>
     <li>Un administrateur peut donner un <strong>mot de passe provisoire</strong> (à changer à la connexion suivante) ou effacer un membre.</li>
     <li>Un <strong>compte de démonstration</strong> a un mot de passe fixé par l'administrateur ; ses utilisateurs ne peuvent changer ni ce mot de passe ni la sécurité.</li>
