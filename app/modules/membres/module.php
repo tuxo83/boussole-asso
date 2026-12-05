@@ -13,36 +13,15 @@ function adhesion_valider(array $member, array $gestionnaire): void
     journal(null, $gestionnaire, 'Adhésion validée : ' . membre_nom($member));
 }
 
-// Lowercase letters only, without accents: "Dumas-Roche" -> "dumasroche"
-function nom_simplifie(?string $text): string
-{
-    $text = mb_strtolower(trim((string) $text));
-    $plain = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
-    return preg_replace('/[^a-z]/', '', $plain === false ? $text : $plain);
-}
-
-// Adds 'homonyme' to each pending membership: an existing member with the same first name and a close last name
-// (equal, or one containing the other), often the same person who paid with another e-mail
+// Adds 'homonyme' to each pending membership: the closest known member (app/core/rapprochement.php), or null
 function adhesions_homonymes(array $pending): array
 {
     if (!$pending) {
         return $pending;
     }
-    $members = db_all('SELECT prenom, nom FROM membre WHERE en_attente = 0 AND prenom <> \'\' AND nom <> \'\'');
+    $members = db_all('SELECT prenom, nom, email FROM membre WHERE en_attente = 0');
     foreach ($pending as &$p) {
-        $p['homonyme'] = null;
-        $prenom = nom_simplifie($p['prenom']);
-        $nom = nom_simplifie($p['nom']);
-        if ($prenom === '' || $nom === '') {
-            continue;
-        }
-        foreach ($members as $m) {
-            $autre = nom_simplifie($m['nom']);
-            if (nom_simplifie($m['prenom']) === $prenom && $autre !== '' && (str_contains($autre, $nom) || str_contains($nom, $autre))) {
-                $p['homonyme'] = membre_nom($m);
-                break;
-            }
-        }
+        $p['homonyme'] = rappr_chercher($p, $members);
     }
     return $pending;
 }

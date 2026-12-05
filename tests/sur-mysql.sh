@@ -9,6 +9,7 @@ CONF="$D/../app/config/config.php"
 [ -f "$CONF" ] && cp "$CONF" "$5.config-sauvegarde.php"
 statut=0
 php "$D/unit-blocs.php" | tail -1 || statut=1
+php "$D/unit-rapprochement.php" | tail -1 || statut=1
 php "$D/unit-webauthn.php" | tail -1 || statut=1
 php "$D/unit-migrations.php" | tail -1 || statut=1
 php "$D/unit-mises-a-jour.php" | tail -1 || statut=1
