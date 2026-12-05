@@ -63,7 +63,8 @@
     <?= c_champ('mot_de_passe_demo', 'Mot de passe de démonstration', ['type' => 'text', 'aide' => 'Seulement si la case ci-dessus est cochée. Laisser vide pour garder l\'actuel ; 8 caractères au moins.']) ?>
     <?php endif ?>
     <?php if (is_admin($gestionnaire)): ?>
-    <fieldset><legend>Droits de plateforme (double authentification obligatoire)</legend>
+    <fieldset><legend>Droits de gestion du site (double authentification obligatoire)</legend>
+      <p class="petit">Laisser vide pour un membre simple. Ces cases donnent accès à la gestion, pas au statut de membre.</p>
       <?php foreach (DROITS as $cle => $libelle): ?>
       <label class="case"><input type="checkbox" name="droits[]" value="<?= e($cle) ?>"<?= in_array($cle, $droits, true) ? ' checked' : '' ?>> <?= e($libelle) ?></label>
       <?php endforeach ?>
