@@ -29,6 +29,7 @@ check "relance manuelle : 6 e-mails de plus" "$(grep -c 'Subject: Cotisation' "$
 # Import HelloAsso : seuls l'e-mail et la date comptent
 printf '\xef\xbb\xbfR\xc3\xa9f\xc3\xa9rence commande;Date;Montant;Email payeur;Nom\n1;05/10/%s 14:32;30,00;bruno@example.org;Bruno\n2;06/10/%s 09:00;30,00;inconnu@example.org;X\n3;07/10/%s 10:00;30,00;alice@example.org;Alice\n' "$P" "$P" "$P" > "$W/helloasso.csv"
 c "$U/cotisations" >/dev/null; T=$(tok)
+check "import : message d'attente pendant l'envoi" "$(grep -c 'data-attente="Import en cours' "$B")" "1"
 c -F "_csrf=$T" -F "periode=$P" -F "fichier=@$W/helloasso.csv;type=text/csv" "$U/cotisations/import" >/dev/null
 check "import : bruno payé par HelloAsso le 05/10" "$(sql "SELECT CONCAT(moyen, ' ', paye_le) FROM cotisation WHERE membre_id = $(id bruno)")" "helloasso $P-10-05"
 check "import : alice déjà à jour, chèque conservé" "$(sql "SELECT moyen FROM cotisation WHERE membre_id = $(id alice)")" "cheque"
