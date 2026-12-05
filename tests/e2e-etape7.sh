@@ -47,13 +47,16 @@ check "membres : section « à valider »" "$(c "$U/admin/membres" >/dev/null; g
 post "$U/admin/membres" "$U/admin/membres/$(id inconnu)/validation" -d 'decision=valider' >/dev/null
 check "validé : actif, e-mail de bienvenue" "$(sql "SELECT CONCAT(actif, ' ', en_attente) FROM membre WHERE email = 'inconnu@example.org'") $(grep -c 'Subject: Bienvenue' "$MAIL")" "1 0 1"
 sql "UPDATE membre SET nom = 'Martin' WHERE email = 'alice@example.org'"
-sql "INSERT INTO membre (email, prenom, nom, actif, en_attente) VALUES ('alice.mr@example.org', 'Alice', 'Martin-Roux', 0, 1), ('gil@example.org', 'Gil', 'Durand', 0, 1)"
+sql "UPDATE membre SET nom = 'Lefebvre' WHERE email = 'bruno@example.org'"
+sql "INSERT INTO membre (email, prenom, nom, actif, en_attente) VALUES ('alice.mr@example.org', 'Alice', 'Martin-Roux', 0, 1), ('gil@example.org', 'Gil', 'Durand', 0, 1), ('b.lefevre@example.net', 'Bruno', 'Lefèvre', 0, 1)"
 c "$U/admin/membres" >/dev/null
-check "à valider : 2, homonyme signalé une fois" "$(grep -c '2 adhésions à valider' "$B") $(grep -o 'Homonyme déjà membre : Alice Martin<' "$B" | wc -l)" "1 1"
-check "à valider : une case par ligne, rattachée au formulaire groupé" "$(grep -o 'form="validation-groupee"' "$B" | wc -l)" "2"
+check "à valider : 2, « Déjà membre ? » signalé une fois" "$(grep -c '3 adhésions à valider' "$B") $(grep -o 'Déjà membre ? Alice Martin (alice@example.org)<' "$B" | wc -l)" "1 1"
+check "à valider : faute de frappe signalée « à vérifier »" "$(grep -o 'homonyme-proche">Nom proche, à vérifier : Bruno Lefebvre (bruno@example.org)<' "$B" | wc -l)" "1"
+check "à valider : une case par ligne, rattachée au formulaire groupé" "$(grep -o 'form="validation-groupee"' "$B" | wc -l)" "3"
 post "$U/admin/membres" "$U/admin/adhesions/validation-groupee" -d "ids[]=$(id alice.mr)&ids[]=$(id gil)&ids[]=$(id bruno)" >/dev/null
 check "validation groupée : 2 actifs, 2 e-mails de bienvenue de plus" "$(sql "SELECT COUNT(*) FROM membre WHERE email IN ('alice.mr@example.org', 'gil@example.org') AND actif = 1 AND en_attente = 0") $(grep -c 'Subject: Bienvenue' "$MAIL")" "2 3"
-check "validation groupée : bilan" "$(c "$U/admin/membres" >/dev/null; grep -c '2 adhésions validées' "$B") $(grep -c 'adhésions à valider' "$B")" "1 0"
+check "validation groupée : bilan, la 3e reste à valider" "$(c "$U/admin/membres" >/dev/null; grep -c '2 adhésions validées' "$B") $(grep -c '1 adhésion à valider' "$B")" "1 1"
+post "$U/admin/membres" "$U/admin/membres/$(sql "SELECT id FROM membre WHERE email = 'b.lefevre@example.net'")/validation" -d 'decision=refuser' >/dev/null
 
 post "$U/cotisations" "$U/cotisations/marquer" -d "periode=$P&membre_id=$(id chloe)&moyen=especes&paye_le=$AUJ" >/dev/null
 c "$U/cotisations/export?periode=$P" >/dev/null
