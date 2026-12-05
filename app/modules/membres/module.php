@@ -2,7 +2,7 @@
 // Gestion des membres (délégation « membres ») ; les droits de plateforme, eux, sont réservés à l'administrateur
 declare(strict_types=1);
 
-const DROITS = ['admin' => 'Administrateur', 'cotisations' => 'Cotisations', 'membres' => 'Membres', 'publications' => 'Publications'];
+const DROITS = ['admin' => 'Administrateur (gère tout)', 'cotisations' => 'Gestion des cotisations', 'membres' => 'Gestion des membres', 'publications' => 'Gestion des publications'];
 
 return [
     'ordre' => 92,
