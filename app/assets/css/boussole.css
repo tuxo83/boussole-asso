@@ -262,6 +262,14 @@ main > .ariane, main > .sous-pages > h2 { max-width: 46rem; }
 .frise li.passee { background: var(--fond-doux); opacity: .75; }
 .frise li.passee strong::after { content: " ✓"; color: #1f6a34; }
 .frise li.courante { border: 2px solid var(--couleur-principale); background: var(--principale-doux); color: var(--texte); }
+.doublons { list-style: none; margin: .75rem 0 0; padding: 0; border: 1px solid #f0dca0; border-radius: var(--rayon-petit); background: var(--fond); }
+.doublons > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; padding: .6rem .9rem; }
+.doublons > li + li { border-top: 1px solid var(--bordure); }
+.doublons .qui { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.doublon-choix { display: flex; gap: .5rem; }
+.doublon-choix .bouton { flex-direction: column; justify-content: center; gap: 0; min-width: 8.5rem; line-height: 1.2; padding-top: .35rem; padding-bottom: .35rem; border-radius: var(--rayon-petit); }
+.doublon-choix small { font-weight: 400; font-size: .78rem; color: var(--texte-doux); }
+@media (max-width: 40rem) { .doublons > li { grid-template-columns: minmax(0, 1fr); } .doublon-choix .bouton { flex: 1; min-width: 0; } }
 .statut-a-regler { background: #fff8e6; border-color: #f0dca0; }
 .badge-alerte { background: #fdf0f1; border-color: #f2c3c8; color: #8a1d2c; }
 .evenement .aide-contenu ol { padding-left: 1.2rem; }
