@@ -269,6 +269,29 @@ main > .ariane, main > .sous-pages > h2 { max-width: 46rem; }
 .doublon-choix { display: flex; gap: .5rem; }
 .doublon-choix .bouton { flex-direction: column; justify-content: center; gap: 0; min-width: 8.5rem; line-height: 1.2; padding-top: .35rem; padding-bottom: .35rem; border-radius: var(--rayon-petit); }
 .doublon-choix small { font-weight: 400; font-size: .78rem; color: var(--texte-doux); }
+/* Adhésions à valider : grille alignée (case, nom et e-mail, date, actions), validation groupée */
+.bloc-attente .membres-tete { margin-top: 0; }
+.bloc-attente .filtre { max-width: 18rem; background: #fff; }
+.attente-outils { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .75rem 0; }
+.attente-outils .case { margin: 0; }
+.liste-attente { list-style: none; margin: 0; padding: 0; background: var(--fond); border: 1px solid var(--bordure); border-radius: var(--rayon); overflow: hidden; }
+.liste-attente > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto auto; align-items: center; gap: .25rem 1rem; padding: .5rem 1rem; min-height: 3.6rem; }
+.liste-attente > li + li { border-top: 1px solid var(--bordure); }
+.liste-attente > li > input { width: 1.3rem; height: 1.3rem; margin: 0; }
+.att-ident { display: flex; flex-direction: column; min-width: 0; }
+.att-ident > span { color: var(--texte-doux); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.att-ident > .homonyme { width: fit-content; max-width: 100%; white-space: normal; margin-top: .2rem; padding: .1rem .5rem; border-radius: .4rem; font-size: .8rem; font-weight: 600; color: #7a4200; background: #fff4e0; border: 1px solid #f0c98a; }
+.att-date { white-space: nowrap; color: var(--texte-doux); font-size: .93rem; font-variant-numeric: tabular-nums; }
+.att-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
+.att-actions form { margin: 0; }
+.lien-refus { color: var(--texte-doux); }
+.voir-plus { margin: .6rem 0 0; }
+@media (max-width: 40rem) {
+  .bloc-attente .filtre { max-width: none; }
+  .liste-attente > li { grid-template-columns: 2rem minmax(0, 1fr); grid-template-areas: "c i" ". d" ". a"; }
+  .liste-attente > li > input { grid-area: c; }
+  .att-ident { grid-area: i; } .att-date { grid-area: d; } .att-actions { grid-area: a; justify-content: flex-start; }
+}
 @media (max-width: 40rem) { .doublons > li { grid-template-columns: minmax(0, 1fr); } .doublon-choix .bouton { flex: 1; min-width: 0; } }
 .statut-a-regler { background: #fff8e6; border-color: #f0dca0; }
 .badge-alerte { background: #fdf0f1; border-color: #f2c3c8; color: #8a1d2c; }
