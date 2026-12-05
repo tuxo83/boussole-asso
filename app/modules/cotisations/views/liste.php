@@ -26,7 +26,7 @@ $actuelle = cotisation_periode();
   <article class="carte">
     <h3>Importer HelloAsso</h3>
     <p class="petit">Fichier CSV exporté depuis HelloAsso : l'e-mail, le nom et la date sont lus, jamais le montant.</p>
-    <form method="post" action="<?= e(url('/cotisations/import')) ?>" enctype="multipart/form-data">
+    <form method="post" action="<?= e(url('/cotisations/import')) ?>" enctype="multipart/form-data" data-attente="Import en cours, cela peut prendre une minute : ne fermez pas la page.">
       <?= csrf_field() ?><input type="hidden" name="periode" value="<?= $periode ?>">
       <input type="file" name="fichier" accept=".csv,text/csv" required aria-label="Fichier CSV HelloAsso">
       <p><button type="submit" class="bouton bouton-secondaire">Importer</button></p>
