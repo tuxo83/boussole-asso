@@ -126,5 +126,6 @@ if ($moi !== null && application_active() && setting('application_proposer', '0'
   </div>
 </footer>
 <script src="<?= e(asset('/assets/js/boussole.js')) ?>" defer></script>
+<?php if (annotepage_actif($moi)): ?><?= annotepage_balise() ?><?php endif ?>
 </body>
 </html>
