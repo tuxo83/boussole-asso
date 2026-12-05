@@ -52,16 +52,16 @@ $actuelle = cotisation_periode();
 <section class="statut-inscription statut-a-regler">
   <h2>Paiements en double à vérifier (<?= count($doublons) ?>)</h2>
   <p class="petit">Deux paiements pour la même période, par exemple une cotisation notée à la main puis retrouvée dans HelloAsso. Choisissez la date à garder : l'autre est écartée, rien n'est remboursé automatiquement.</p>
-  <ul class="liste">
+  <ul class="doublons">
     <?php foreach ($doublons as $d):
         $choix = [['nouveau', $d['paye_le'], $d['moyen']]];
         if ($d['premier_le']) {
             $choix[] = ['enregistre', $d['premier_le'], $d['premier_moyen']];
         }
         usort($choix, fn($a, $b) => strcmp((string) $a[1], (string) $b[1])); ?>
-    <li class="candidat"><span class="qui"><strong><?= e(membre_nom($d)) ?></strong><span class="discret"><?= e(cotisation_periode_libelle((int) $d['periode'])) ?> : <?= implode(' et ', array_map(fn($c) => 'payé le ' . e(date('d/m/Y', strtotime((string) $c[1]))) . ' (' . e(COTISATION_MOYENS[$c[2]] ?? '?') . ')', $choix)) ?></span></span>
-      <form method="post" action="<?= e(url('/cotisations/doublon')) ?>" class="en-ligne"><?= csrf_field() ?><input type="hidden" name="membre_id" value="<?= (int) $d['membre_id'] ?>"><input type="hidden" name="periode" value="<?= (int) $d['periode'] ?>"><input type="hidden" name="paye_le" value="<?= e($d['paye_le']) ?>">
-        <?php foreach ($choix as $c): ?><button type="submit" name="garder" value="<?= $c[0] ?>" class="bouton bouton-secondaire">Garder le <?= e(date('d/m/Y', strtotime((string) $c[1]))) ?></button><?php endforeach ?></form></li>
+    <li><span class="qui"><strong><?= e(membre_nom($d)) ?></strong><span class="discret">Cotisation <?= e(cotisation_periode_libelle((int) $d['periode'])) ?> : quelle date garder ?</span></span>
+      <form method="post" action="<?= e(url('/cotisations/doublon')) ?>" class="doublon-choix"><?= csrf_field() ?><input type="hidden" name="membre_id" value="<?= (int) $d['membre_id'] ?>"><input type="hidden" name="periode" value="<?= (int) $d['periode'] ?>"><input type="hidden" name="paye_le" value="<?= e($d['paye_le']) ?>">
+        <?php foreach ($choix as $c): ?><button type="submit" name="garder" value="<?= $c[0] ?>" class="bouton bouton-secondaire" aria-label="Garder le paiement du <?= e(date('d/m/Y', strtotime((string) $c[1]))) ?>"><strong><?= e(date('d/m/Y', strtotime((string) $c[1]))) ?></strong><small><?= e(COTISATION_MOYENS[$c[2]] ?? '?') ?></small></button><?php endforeach ?></form></li>
     <?php endforeach ?>
   </ul>
 </section>
