@@ -24,6 +24,7 @@ cat > "$HA/paiements-Membership-adhesion-$P.json" <<JSON
  {"date":"$P-02-05T10:12:00+01:00","state":"Authorized","payer":{"email":"inconnu@example.org"}}]
 JSON
 post "$U/cotisations" "$U/cotisations/helloasso" -d "helloasso_organisation=https://www.helloasso.com/associations/les-amis-du-phare&helloasso_adhesion=https://www.helloasso.com/associations/les-amis-du-phare/adhesions/adhesion-$P&helloasso_client_id=id-test&helloasso_secret=secret-test&helloasso_intervalle=10" >/dev/null
+check "HelloAsso : aide « créez une clé API », pas de remplissage automatique" "$(c "$U/cotisations" >/dev/null; grep -c 'créez une clé API' "$B") $(grep -o 'name="helloasso_client_id" autocomplete="off"' "$B" | wc -l) $(grep -o 'name="helloasso_secret" autocomplete="new-password"' "$B" | wc -l)" "1 1 1"
 check "adresses HelloAsso collées : noms extraits" "$(sql "SELECT GROUP_CONCAT(valeur ORDER BY cle) FROM parametre WHERE cle IN ('helloasso_organisation', 'helloasso_adhesion')")" "adhesion-$P,les-amis-du-phare"
 check "secret chiffré en base" "$(sql "SELECT COUNT(*) FROM parametre WHERE cle = 'helloasso_secret' AND valeur LIKE '%secret-test%'")" "0"
 post "$U/cotisations" "$U/cotisations/helloasso/synchroniser" >/dev/null
