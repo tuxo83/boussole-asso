@@ -4,6 +4,49 @@ declare(strict_types=1);
 
 const DROITS = ['admin' => 'Administrateur (gère tout)', 'cotisations' => 'Gestion des cotisations', 'membres' => 'Gestion des membres', 'publications' => 'Gestion des publications'];
 
+// Validates a pending membership: access opened, welcome e-mail, journal
+function adhesion_valider(array $member, array $gestionnaire): void
+{
+    db_query('UPDATE membre SET actif = 1, en_attente = 0 WHERE id = ?', [$member['id']]);
+    $site = (string) setting('nom_association', 'Boussole');
+    mail_send($member['email'], "Bienvenue : $site", "Bonjour,\n\nVotre adhésion est validée. Pour accéder à l'espace membres, saisissez votre adresse e-mail sur la page de connexion : vous recevrez un lien.\n\n" . absolute_url('/connexion'));
+    journal(null, $gestionnaire, 'Adhésion validée : ' . membre_nom($member));
+}
+
+// Lowercase letters only, without accents: "Dumas-Roche" -> "dumasroche"
+function nom_simplifie(?string $text): string
+{
+    $text = mb_strtolower(trim((string) $text));
+    $plain = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+    return preg_replace('/[^a-z]/', '', $plain === false ? $text : $plain);
+}
+
+// Adds 'homonyme' to each pending membership: an existing member with the same first name and a close last name
+// (equal, or one containing the other), often the same person who paid with another e-mail
+function adhesions_homonymes(array $pending): array
+{
+    if (!$pending) {
+        return $pending;
+    }
+    $members = db_all('SELECT prenom, nom FROM membre WHERE en_attente = 0 AND prenom <> \'\' AND nom <> \'\'');
+    foreach ($pending as &$p) {
+        $p['homonyme'] = null;
+        $prenom = nom_simplifie($p['prenom']);
+        $nom = nom_simplifie($p['nom']);
+        if ($prenom === '' || $nom === '') {
+            continue;
+        }
+        foreach ($members as $m) {
+            $autre = nom_simplifie($m['nom']);
+            if (nom_simplifie($m['prenom']) === $prenom && $autre !== '' && (str_contains($autre, $nom) || str_contains($nom, $autre))) {
+                $p['homonyme'] = membre_nom($m);
+                break;
+            }
+        }
+    }
+    return $pending;
+}
+
 return [
     'ordre' => 92,
     'routes' => [
@@ -14,7 +57,7 @@ return [
                 'gestionnaire' => $gestionnaire,
                 'membres' => db_all('SELECT m.*, t.libelle AS type_libelle FROM membre m LEFT JOIN type_membre t ON t.id = m.type_membre_id WHERE m.en_attente = 0 ORDER BY m.actif DESC, m.nom, m.prenom, m.email'),
                 'jamais' => (int) db_value('SELECT COUNT(*) FROM membre WHERE actif = 1 AND derniere_connexion IS NULL AND en_attente = 0'),
-                'en_attente' => db_all('SELECT m.*, c.paye_le, c.periode FROM membre m LEFT JOIN cotisation c ON c.membre_id = m.id WHERE m.en_attente = 1 ORDER BY m.cree_le'),
+                'en_attente' => adhesions_homonymes(db_all('SELECT m.*, c.paye_le, c.periode FROM membre m LEFT JOIN cotisation c ON c.membre_id = m.id WHERE m.en_attente = 1 ORDER BY m.cree_le')),
                 'types' => db_all('SELECT * FROM type_membre ORDER BY ordre, libelle'),
             ]);
         }],
@@ -124,10 +167,7 @@ return [
                 redirect('/admin/membres');
             }
             if (($_POST['decision'] ?? '') === 'valider') {
-                db_query('UPDATE membre SET actif = 1, en_attente = 0 WHERE id = ?', [$member['id']]);
-                $site = (string) setting('nom_association', 'Boussole');
-                mail_send($member['email'], "Bienvenue : $site", "Bonjour,\n\nVotre adhésion est validée. Pour accéder à l'espace membres, saisissez votre adresse e-mail sur la page de connexion : vous recevrez un lien.\n\n" . absolute_url('/connexion'));
-                journal(null, $gestionnaire, 'Adhésion validée : ' . membre_nom($member));
+                adhesion_valider($member, $gestionnaire);
                 flash('succes', membre_nom($member) . ' est maintenant membre.');
             } elseif (($_POST['decision'] ?? '') === 'refuser') {
                 adhesion_refus_retenir($member);
@@ -135,6 +175,21 @@ return [
                 journal(null, $gestionnaire, 'Adhésion refusée (compte supprimé)');
                 flash('info', 'Adhésion refusée : pensez au remboursement éventuel sur HelloAsso.');
             }
+            redirect('/admin/membres');
+        }],
+        // Validation groupée : les adhésions cochées, chacune reçoit son e-mail de bienvenue
+        ['POST', '/admin/adhesions/validation-groupee', function () {
+            $gestionnaire = require_right('membres');
+            $ids = array_values(array_unique(array_map('intval', (array) ($_POST['ids'] ?? []))));
+            $n = 0;
+            foreach ($ids as $id) {
+                $member = db_one('SELECT * FROM membre WHERE id = ? AND en_attente = 1', [$id]);
+                if ($member !== null) {
+                    adhesion_valider($member, $gestionnaire);
+                    $n++;
+                }
+            }
+            flash($n ? 'succes' : 'info', $n ? pluriel($n, 'adhésion validée', 'adhésions validées') . ' : un e-mail de bienvenue est parti à chacun.' : 'Aucune adhésion cochée.');
             redirect('/admin/membres');
         }],
         // Invitation de bienvenue : un membre, ou tous ceux qui ne se sont jamais connectés
