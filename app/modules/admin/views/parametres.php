@@ -85,3 +85,10 @@
   </fieldset>
   <button type="submit" class="bouton bouton-principal">Enregistrer</button>
 </form>
+
+<section class="separe" id="annotepage">
+  <h2>Relecture avec annotepage</h2>
+  <p class="petit">Les membres cochés « Peut annoter le site » sur leur fiche (page Membres) posent des notes sur les pages, une fois connectés. Les notes sont chiffrées avec la clé ci-dessous : donnez-la seulement à qui doit les lire. Elle reste la même tant qu'elle n'est pas effacée.</p>
+  <p><code class="cle" id="cle-annotepage"><?= e(annotepage_cle()) ?></code></p>
+  <p><button type="button" class="bouton bouton-secondaire" data-copier="cle-annotepage">Copier la clé</button></p>
+</section>

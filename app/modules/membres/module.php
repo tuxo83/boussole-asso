@@ -92,6 +92,11 @@ return [
             }
             // Seul l'administrateur attribue des droits ; il ne peut pas retirer le dernier administrateur
             if (is_admin($gestionnaire)) {
+                $annote = !empty($_POST['annotepage']) && !empty($_POST['actif']);
+                if ($annote !== annotepage_actif($cible)) {
+                    annotepage_regler((int) $cible['id'], $annote);
+                    journal_compte((int) $cible['id'], $gestionnaire, $annote ? 'Peut annoter le site (annotepage)' : 'N\'annote plus le site');
+                }
                 $droits = array_values(array_intersect(array_keys(DROITS), (array) ($_POST['droits'] ?? [])));
                 $admins = (int) db_one("SELECT COUNT(*) AS n FROM droit_plateforme WHERE droit = 'admin'")['n'];
                 if (!in_array('admin', $droits, true) && in_array('admin', member_rights($cible['id']), true) && $admins <= 1) {
