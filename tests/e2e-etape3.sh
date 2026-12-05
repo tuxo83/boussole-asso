@@ -119,6 +119,14 @@ check "admin change l'e-mail d'un membre" "$(post "$U/admin/membres" "$U/admin/m
 check "e-mail déjà pris : refusé" "$(post "$U/admin/membres" "$U/admin/membres/$ALICE" -d 'email=bob@example.org&prenom=Alice&actif=1&droits[]=membres' >/dev/null; sql "SELECT email FROM membre WHERE id = $ALICE")" "alice.nouvelle@example.org"
 as alice; check "e-mail changé par l'administrateur : ses sessions ouvertes sont coupées" "$(c "$U/compte")" "303 $U/connexion"
 login_link alice alice.nouvelle@example.org; as admin
+post "$U/admin/membres" "$U/admin/membres/$ALICE" -d 'email=alice.nouvelle@example.org&prenom=Alice&actif=1&droits[]=membres&annotepage=1' >/dev/null
+c "$U/admin/parametres" >/dev/null; CLE=$(sql "SELECT valeur FROM parametre WHERE cle = 'annotepage_cle'")
+check "annotepage : clé de 43 caractères, créée une fois et montrée dans les réglages" "${#CLE} $(grep -cF -- "$CLE" "$B")" "43 1"
+check "annotepage : chargé pour alice, avec la clé du site" "$(as alice; c "$U/compte" >/dev/null; grep -cF -- "data-key=\"$CLE\"" "$B")" "1"
+check "annotepage : pas chargé pour l'administrateur non coché" "$(as admin; c "$U/compte" >/dev/null; grep -c 'annotepage-client' "$B")" "0"
+post "$U/admin/membres" "$U/admin/membres/$ALICE" -d 'email=alice.nouvelle@example.org&prenom=Alice&actif=1&droits[]=membres' >/dev/null
+check "annotepage : décoché, plus chargé ; la clé ne change pas" "$(as alice; c "$U/compte" >/dev/null; grep -c 'annotepage-client' "$B") $(sql "SELECT valeur FROM parametre WHERE cle = 'annotepage_cle'" | grep -cxF -- "$CLE")" "0 1"
+as admin
 BOB=$(sql "SELECT id FROM membre WHERE email = 'bob@example.org'")
 post "$U/admin/membres" "$U/admin/membres/$BOB/mot-de-passe-provisoire" >/dev/null; c "$U/admin/membres" >/dev/null
 PROV=$(grep -o 'bob@example.org) : [A-Za-z0-9]\{4\}-[A-Za-z0-9]\{4\}-[A-Za-z0-9]\{4\}' "$B" | sed 's/.* : //')

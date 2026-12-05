@@ -44,6 +44,7 @@
     <span class="ident"><strong><?= e(membre_nom($m)) ?></strong><span class="discret"><?= e($m['email']) ?></span></span>
     <span class="etiquettes">
       <?php foreach ($droits as $d): ?><span class="badge badge-droit"><?= e(DROITS[$d]) ?></span><?php endforeach ?>
+      <?php if (annotepage_actif($m)): ?><span class="badge">Relecture</span><?php endif ?>
       <?php if ($m['type_libelle']): ?><span class="badge"><?= e($m['type_libelle']) ?></span><?php endif ?>
       <?php if (!$m['actif']): ?><span class="badge badge-alerte">Compte inactif</span>
       <?php elseif ($m['derniere_connexion']): ?><span class="badge badge-echeance">Vu le <?= e(date('d/m/Y', strtotime($m['derniere_connexion']))) ?></span>
@@ -69,6 +70,7 @@
       <label class="case"><input type="checkbox" name="droits[]" value="<?= e($cle) ?>"<?= in_array($cle, $droits, true) ? ' checked' : '' ?>> <?= e($libelle) ?></label>
       <?php endforeach ?>
     </fieldset>
+    <label class="case"><input type="checkbox" name="annotepage" value="1"<?= annotepage_actif($m) ? ' checked' : '' ?>> Peut annoter le site (relecture avec annotepage)</label>
     <?php endif ?>
     <button type="submit" class="bouton bouton-secondaire">Enregistrer</button>
   </form>
