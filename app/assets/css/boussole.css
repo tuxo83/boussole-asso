@@ -281,6 +281,7 @@ main > .ariane, main > .sous-pages > h2 { max-width: 46rem; }
 .att-ident { display: flex; flex-direction: column; min-width: 0; }
 .att-ident > span { color: var(--texte-doux); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .att-ident > .homonyme { width: fit-content; max-width: 100%; white-space: normal; margin-top: .2rem; padding: .1rem .5rem; border-radius: .4rem; font-size: .8rem; font-weight: 600; color: #7a4200; background: #fff4e0; border: 1px solid #f0c98a; }
+.att-ident > .homonyme-proche { color: var(--texte-doux); background: var(--fond-doux); border-color: var(--bordure-forte); font-weight: 500; }
 .att-date { white-space: nowrap; color: var(--texte-doux); font-size: .93rem; font-variant-numeric: tabular-nums; }
 .att-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
 .att-actions form { margin: 0; }
