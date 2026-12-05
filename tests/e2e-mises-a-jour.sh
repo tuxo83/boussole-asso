@@ -38,7 +38,7 @@ as admin
 check "sans jeton CSRF : refusé" "$(c -d action=installer "$U/admin/mises-a-jour")" "400 "
 page
 check "page : version installée, nouvelle version, bouton" "$(grep -c 'v9.9.8' "$B") $(grep -c 'v9.9.9' "$B") $(grep -c '>Mettre à jour<' "$B")" "[1-9] [1-9] 1"
-c "$U/compte/parametres" >/dev/null
+c "$U/administration" >/dev/null
 check "tuile de l'administration : version disponible" "$(grep -c 'v9.9.9 disponible' "$B")" "1"
 
 cp "$PUB/releases/download/v9.9.9/boussole-v9.9.9.zip.sha256" "$T/sha"

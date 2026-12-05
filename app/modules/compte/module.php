@@ -34,7 +34,7 @@ return [
             }
             if (mb_strlen($password) < MOT_DE_PASSE_MIN || $password !== (string) ($_POST['confirmation'] ?? '')) {
                 http_response_code(422);
-                render('compte/parametres', ['titre' => 'Paramètres', 'membre' => $member, 'historique' => historique_compte((int) $member['id'], 15), 'tuiles' => administration_tuiles($member),
+                render('compte/parametres', ['titre' => 'Connexion et sécurité', 'membre' => $member, 'historique' => historique_compte((int) $member['id'], 15),
                     'erreur' => 'Le mot de passe doit faire au moins ' . MOT_DE_PASSE_MIN . ' caractères, et la confirmation être identique.']);
                 return;
             }
@@ -74,24 +74,28 @@ return [
             flash('succes', 'Les autres appareils et sessions sont déconnectés.');
             redirect('/compte/parametres#appareils');
         }],
-        // Administration : les raccourcis de gestion selon les droits (depuis le menu de compte)
-        // Paramètres : la sécurité de mon compte, et l'administration du site pour qui a des droits
+        // Connexion et sécurité de mon compte (adresse historique : /compte/parametres)
         ['GET', '/compte/parametres', function () {
             $member = require_member();
-            render('compte/parametres', ['titre' => 'Paramètres', 'membre' => $member, 'erreur' => null,
-                'historique' => historique_compte((int) $member['id'], 15), 'tuiles' => administration_tuiles($member)]);
+            render('compte/parametres', ['titre' => 'Connexion et sécurité', 'membre' => $member, 'erreur' => null,
+                'historique' => historique_compte((int) $member['id'], 15)]);
         }],
         // Aide « Qui peut faire quoi » : pour qui a un droit de gestion (lien depuis Administration du site)
         ['GET', '/compte/aide-droits', function () {
             $member = require_member();
             if (!member_rights($member['id'])) {
-                redirect('/compte/parametres');
+                redirect('/compte');
             }
             render('compte/aide-droits', ['titre' => 'Qui peut faire quoi']);
         }],
+        // Administration : les raccourcis de gestion selon les droits (menu de compte, « Gestion de l'association »)
         ['GET', '/administration', function () {
-            require_member();
-            redirect('/compte/parametres#administration');
+            $member = require_member();
+            $tuiles = administration_tuiles($member);
+            if (!$tuiles) {
+                redirect('/compte');
+            }
+            render('compte/administration', ['titre' => 'Administration', 'membre' => $member, 'tuiles' => $tuiles]);
         }],
         // Rappel de cotisation masqué jusqu'à la prochaine connexion
         ['POST', '/compte/rappel-cotisation/masquer', function () {
