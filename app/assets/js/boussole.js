@@ -86,6 +86,43 @@ document.querySelectorAll('[data-filtre]').forEach(function (input) {
   });
 });
 
+// Long lists (data-replier="N"): only the first N rows, then a "Voir les M autres" button; a search shows every match
+document.querySelectorAll('[data-replier]').forEach(function (list) {
+  const max = parseInt(list.dataset.replier, 10);
+  const rows = Array.prototype.slice.call(list.children).slice(max);
+  if (!rows.length) { return; }
+  rows.forEach(function (li) { li.hidden = true; });
+  const more = document.createElement('p');
+  more.className = 'voir-plus';
+  more.innerHTML = '<button type="button" class="lien-bouton"></button>';
+  more.firstChild.textContent = 'Voir les ' + rows.length + ' autres';
+  more.firstChild.addEventListener('click', function () { rows.forEach(function (li) { li.hidden = false; }); more.remove(); });
+  list.after(more);
+  document.querySelectorAll('[data-filtre="#' + list.id + '"]').forEach(function (input) {
+    input.addEventListener('input', function () { if (input.value.trim() === '' && more.isConnected) { rows.forEach(function (li) { li.hidden = true; }); } else { more.remove(); } });
+  });
+});
+
+// Grouped selection: "Tout cocher" ticks the visible rows; the submit button counts the ticked ones
+document.querySelectorAll('[data-cochees]').forEach(function (button) {
+  const list = document.querySelector(button.dataset.cochees);
+  const all = document.querySelector('[data-tout-cocher="' + button.dataset.cochees + '"]');
+  const boxes = function () { return list.querySelectorAll('input[type="checkbox"]'); };
+  const count = function () {
+    const n = list.querySelectorAll('input[type="checkbox"]:checked').length;
+    button.textContent = n === 0 ? 'Valider les adhésions cochées' : (n === 1 ? 'Valider l\'adhésion cochée' : 'Valider les ' + n + ' adhésions cochées');
+    button.disabled = n === 0;
+  };
+  list.addEventListener('change', count);
+  if (all) {
+    all.addEventListener('change', function () {
+      boxes().forEach(function (box) { if (!box.closest('li').hidden) { box.checked = all.checked; } });
+      count();
+    });
+  }
+  count();
+});
+
 // Bouton « Copier » : copie le texte d'un bloc (configuration, clé)
 document.querySelectorAll('[data-copier]').forEach(function (button) {
   button.addEventListener('click', function () {
