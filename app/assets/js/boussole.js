@@ -44,6 +44,19 @@ document.querySelectorAll('.couleur input[type="color"]').forEach(function (inpu
   input.addEventListener('input', function () { input.nextElementSibling.textContent = input.value; });
 });
 
+// Long submissions (data-attente): disable the button and show a waiting message until the next page loads
+document.querySelectorAll('form[data-attente]').forEach(function (form) {
+  form.addEventListener('submit', function () {
+    const button = form.querySelector('[type="submit"]');
+    if (button) { button.disabled = true; }
+    const message = document.createElement('p');
+    message.className = 'attente';
+    message.setAttribute('role', 'status');
+    message.textContent = form.getAttribute('data-attente');
+    form.appendChild(message);
+  });
+});
+
 // Actions irréversibles : confirmation (data-confirmer) ; sans JavaScript, l'action passe directement
 document.querySelectorAll('[data-confirmer]').forEach(function (button) {
   button.addEventListener('click', function (event) {

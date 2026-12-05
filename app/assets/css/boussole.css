@@ -186,6 +186,9 @@ main > .ariane, main > .sous-pages > h2 { max-width: 46rem; }
 .statut-inscription { border-radius: var(--rayon); padding: 1.1rem 1.25rem; margin: .75rem 0 1rem; background: var(--principale-doux); border: 1px solid var(--principale-moyen); }
 .statut-inscription p { margin: .3rem 0; }
 .statut-inscription .en-ligne { margin-top: .5rem; }
+.attente { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0; padding: .6rem .8rem; border-radius: var(--rayon); background: var(--principale-doux); border: 1px solid var(--principale-moyen); }
+.attente::before { content: ""; flex: none; width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--principale-moyen); border-top-color: transparent; animation: tourne 1s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
 .statut-retenu { background: #effaf1; border-color: #bfe3c6; }
 .groupe { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: .82rem; font-weight: 700; background: var(--fond-doux); border: 1px solid var(--bordure); }
 .groupe-0 { background: #f3ecfb; border-color: #dccbf2; color: #5a2d91; }
@@ -206,7 +209,7 @@ main > .ariane, main > .sous-pages > h2 { max-width: 46rem; }
 /* Champ piège du captcha invisible : hors écran, ignoré par les lecteurs d'écran */
 .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .attente::before { animation: none; } }
 
 /* Cotisations */
 .jauge { margin: 1.25rem 0 1.5rem; }
