@@ -1,15 +1,27 @@
 <h1>Membres</h1>
-<?php if ($en_attente): ?>
-<section class="statut-inscription statut-a-regler" aria-labelledby="titre-attente">
-  <h2 id="titre-attente">En attente de validation (<?= count($en_attente) ?>)</h2>
-  <p class="petit">Adhésions payées par des personnes sans compte. Elles n'ont pas accès au site tant que vous n'avez pas validé.</p>
-  <ul class="liste">
-    <?php foreach ($en_attente as $m): ?>
-    <li class="candidat"><span class="qui"><strong><?= e(membre_nom($m)) ?></strong><span class="discret"><?= e($m['email']) ?><?= $m['paye_le'] ? ' · cotisation payée le ' . e(date('d/m/Y', strtotime($m['paye_le']))) : '' ?></span></span>
-      <span class="en-ligne">
+<?php if ($en_attente): $nb = count($en_attente); ?>
+<section class="statut-inscription statut-a-regler bloc-attente" aria-labelledby="titre-attente">
+  <div class="membres-tete">
+    <h2 id="titre-attente"><?= e(pluriel($nb, 'adhésion à valider', 'adhésions à valider')) ?></h2>
+    <?php if ($nb > 5): ?><input type="search" class="filtre" data-filtre="#liste-attente" placeholder="Chercher un nom ou un e-mail" aria-label="Chercher une adhésion par nom ou e-mail"><?php endif ?>
+  </div>
+  <p class="petit">Payées par des personnes sans compte : elles n'ont pas accès au site. Valider leur ouvre l'accès et leur envoie un e-mail de bienvenue.</p>
+  <form method="post" action="<?= e(url('/admin/adhesions/validation-groupee')) ?>" id="validation-groupee" class="attente-outils" data-attente="Validation en cours, un e-mail par personne : ne fermez pas la page."><?= csrf_field() ?>
+    <label class="case"><input type="checkbox" data-tout-cocher="#liste-attente"> Tout cocher</label>
+    <button type="submit" class="bouton bouton-principal" data-cochees="#liste-attente">Valider les adhésions cochées</button>
+  </form>
+  <ul class="liste-attente" id="liste-attente" data-replier="10">
+    <?php foreach ($en_attente as $m): $nom = membre_nom($m); ?>
+    <li data-texte="<?= e(mb_strtolower($nom . ' ' . $m['email'])) ?>">
+      <input type="checkbox" name="ids[]" value="<?= (int) $m['id'] ?>" form="validation-groupee" aria-label="Cocher <?= e($nom) ?>">
+      <span class="att-ident"><strong><?= e($nom) ?></strong><span><?= e($m['email']) ?></span>
+        <?php if (!empty($m['homonyme'])): ?><span class="homonyme">Homonyme déjà membre : <?= e($m['homonyme']) ?></span><?php endif ?></span>
+      <span class="att-date"><?= $m['paye_le'] ? 'payé le ' . e(date('d/m/Y', strtotime($m['paye_le']))) : '' ?></span>
+      <span class="att-actions">
         <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'] . '/validation')) ?>"><?= csrf_field() ?><input type="hidden" name="decision" value="valider"><button type="submit" class="bouton bouton-principal">Valider</button></form>
-        <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'] . '/validation')) ?>"><?= csrf_field() ?><input type="hidden" name="decision" value="refuser"><button type="submit" class="bouton bouton-secondaire" data-confirmer="Refuser l'adhésion de <?= e(membre_nom($m)) ?> ? Le compte sera supprimé.">Refuser</button></form>
-      </span></li>
+        <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'] . '/validation')) ?>"><?= csrf_field() ?><input type="hidden" name="decision" value="refuser"><button type="submit" class="lien-bouton lien-refus" data-confirmer="Refuser l'adhésion de <?= e($nom) ?> ? Le compte sera supprimé.">Refuser</button></form>
+      </span>
+    </li>
     <?php endforeach ?>
   </ul>
 </section>
