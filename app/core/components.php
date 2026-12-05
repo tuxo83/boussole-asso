@@ -86,6 +86,9 @@ function c_champ(string $nom, string $libelle, array $options = []): string
     if (isset($options['max'])) {
         $attributs .= ' maxlength="' . (int) $options['max'] . '"';
     }
+    if (isset($options['autocomplete'])) {
+        $attributs .= ' autocomplete="' . e($options['autocomplete']) . '"';
+    }
     $html = '<div class="champ"><label for="' . e($id) . '">' . e($libelle) . '</label>';
     if ($type === 'select') {
         $html .= '<select' . $attributs . '>';
