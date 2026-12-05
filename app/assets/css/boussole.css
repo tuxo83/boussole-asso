@@ -597,6 +597,8 @@ details.crayon-flottant > .crayon-bouton { padding: 0; }
 .compte-panneau svg { width: 1.15rem; height: 1.15rem; color: var(--texte-doux); flex: none; }
 .compte-panneau form { margin: .3rem 0 0; padding-top: .3rem; border-top: 1px solid var(--bordure); }
 .compte-sortie-menu, .compte-sortie-menu svg { color: #8a1d2c; }
+.compte-groupe { margin: .3rem 0 0; padding: .6rem .75rem .15rem; border-top: 1px solid var(--bordure); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texte-doux); }
+.compte-panneau a.compte-admin { font-weight: 600; }
 .compte-compteur { margin-left: auto; min-width: 1.4rem; padding: 0 .4rem; border-radius: 999px; background: var(--couleur-principale); color: #fff; font-size: .75rem; font-weight: 700; text-align: center; }
 .activite { flex-basis: 100%; padding-top: .5rem; }
 /* En-tête au téléphone : nom et initiales sur la première ligne, menu en dessous */
