@@ -88,5 +88,6 @@ check "membre à jour : inscription possible" "$(post "$U/espace/diner-cotisants
 sql "INSERT INTO page (slug, titre, contenu, blocs, publiee) VALUES ('agenda-complet', 'Agenda complet', '', '{\"blocks\":[{\"type\":\"boussole\",\"data\":{\"bloc\":\"agenda\"}}]}', 1)"
 check "agenda : mes inscriptions en premier, avec leur statut, et aussi dans la liste complète" "$(c "$U/page/agenda-complet" >/dev/null; grep -o 'Mes inscriptions' "$B" | wc -l) $(grep -o 'Dîner des cotisants' "$B" | wc -l) $(grep -o 'badge badge-ok\">Inscrit' "$B" | wc -l) $(grep -c 'data-vue-contenu=\"frise\"' "$B")" "2 4 4 1"
 as lea
-check "membre sans droit : ni Administration ni aide sur les droits dans Paramètres" "$(c "$U/compte/parametres" >/dev/null; grep -c 'Administration du site\|Qui peut faire quoi' "$B")" "0"
+check "membre sans droit : ni Administration dans le menu, ni aide sur les droits" "$(c "$U/compte/parametres" >/dev/null; grep -c "Gestion de l'association\|Qui peut faire quoi\|href=\"/administration\"" "$B")" "0"
+check "membre sans droit : la page Administration renvoie vers Mon compte" "$(c "$U/administration")" "303 $U/compte"
 bilan
