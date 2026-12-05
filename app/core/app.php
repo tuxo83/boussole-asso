@@ -42,6 +42,7 @@ require __DIR__ . '/construction.php';
 require __DIR__ . '/referencement.php';
 require __DIR__ . '/api.php';
 require __DIR__ . '/mises_a_jour.php';
+require __DIR__ . '/annotepage.php';
 
 // Configuration écrite par install.sh ou par l'assistant d'installation ; null tant qu'elle n'existe pas
 function config(): ?array
