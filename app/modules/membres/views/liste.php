@@ -14,7 +14,7 @@
   </ul>
 </section>
 <?php endif ?>
-<details open><summary>Ajouter un membre</summary>
+<details><summary>Ajouter un membre</summary>
 <form method="post" action="<?= e(url('/admin/membres')) ?>" class="formulaire">
   <?= csrf_field() ?>
   <?= c_champ('email', 'E-mail', ['type' => 'email', 'requis' => true]) ?>
@@ -25,17 +25,31 @@
 </form>
 </details>
 
-<h2><?= count($membres) ?> membre<?= count($membres) > 1 ? 's' : '' ?></h2>
+<div class="membres-tete">
+  <h2><?= count($membres) ?> membre<?= count($membres) > 1 ? 's' : '' ?></h2>
+  <input type="search" class="filtre" data-filtre="#liste-membres" placeholder="Rechercher un nom ou un e-mail" aria-label="Rechercher un membre">
+</div>
 <?php if ($jamais > 0): ?>
-<form method="post" action="<?= e(url('/admin/membres/inviter')) ?>" class="en-ligne">
+<form method="post" action="<?= e(url('/admin/membres/inviter')) ?>" class="bandeau-invitation">
   <?= csrf_field() ?>
-  <span><?= pluriel((int) $jamais, 'membre') ?> <?= $jamais > 1 ? 'ne se sont' : 'ne s\'est' ?> encore jamais <?= $jamais > 1 ? 'connectés' : 'connecté' ?>.</span>
-  <button type="submit" class="bouton bouton-principal" data-confirmer="Envoyer l'invitation de bienvenue <?= $jamais > 1 ? 'aux ' . pluriel((int) $jamais, 'membre') . ' qui ne se sont jamais connectés' : 'au membre qui ne s\'est jamais connecté' ?> ?">Envoyer l'invitation de bienvenue</button>
+  <p><strong><?= pluriel((int) $jamais, 'membre') ?></strong> <?= $jamais > 1 ? 'ne se sont' : 'ne s\'est' ?> encore jamais <?= $jamais > 1 ? 'connectés' : 'connecté' ?>.</p>
+  <button type="submit" class="bouton bouton-secondaire" data-confirmer="Envoyer l'invitation de bienvenue <?= $jamais > 1 ? 'aux ' . pluriel((int) $jamais, 'membre') . ' qui ne se sont jamais connectés' : 'au membre qui ne s\'est jamais connecté' ?> ?">Envoyer l'invitation de bienvenue</button>
 </form>
 <?php endif ?>
-<?php foreach ($membres as $m): $droits = member_rights($m['id']); ?>
-<details class="fiche-membre<?= $m['actif'] ? '' : ' inactif' ?>">
-  <summary><?= e(membre_nom($m)) ?> <span class="discret">· <?= e($m['type_libelle'] ?? 'sans type') ?><?= $droits ? ' · ' . e(implode(', ', array_map(fn($d) => DROITS[$d], $droits))) : '' ?><?= $m['actif'] ? '' : ' · inactif' ?></span></summary>
+<ul class="liste-membres" id="liste-membres">
+<?php foreach ($membres as $m): $droits = member_rights($m['id']);
+    $initiales = mb_strtoupper(mb_substr(trim((string) $m['prenom']), 0, 1) . mb_substr(trim((string) $m['nom']), 0, 1)) ?: mb_strtoupper(mb_substr($m['email'], 0, 1)); ?>
+<li data-texte="<?= e(mb_strtolower(membre_nom($m) . ' ' . $m['email'])) ?>"><details class="fiche-membre<?= $m['actif'] ? '' : ' inactif' ?>">
+  <summary><span class="initiales" aria-hidden="true"><?= e($initiales) ?></span>
+    <span class="ident"><strong><?= e(membre_nom($m)) ?></strong><span class="discret"><?= e($m['email']) ?></span></span>
+    <span class="etiquettes">
+      <?php foreach ($droits as $d): ?><span class="badge badge-droit"><?= e(DROITS[$d]) ?></span><?php endforeach ?>
+      <?php if ($m['type_libelle']): ?><span class="badge"><?= e($m['type_libelle']) ?></span><?php endif ?>
+      <?php if (!$m['actif']): ?><span class="badge badge-alerte">Compte inactif</span>
+      <?php elseif ($m['derniere_connexion']): ?><span class="badge badge-echeance">Vu le <?= e(date('d/m/Y', strtotime($m['derniere_connexion']))) ?></span>
+      <?php else: ?><span class="badge badge-attention">Aucune connexion</span><?php endif ?>
+    </span></summary>
+  <div class="fiche-contenu">
   <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'])) ?>" class="formulaire">
     <?= csrf_field() ?>
     <p class="discret"><?= e($m['email']) ?> · dernière connexion : <?= e($m['derniere_connexion'] ? date('d/m/Y', strtotime($m['derniere_connexion'])) : 'jamais') ?><?= $m['invite_le'] ? ' · invité le ' . e(date('d/m/Y', strtotime($m['invite_le']))) : '' ?></p>
@@ -68,8 +82,10 @@
   <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'] . '/effacer')) ?>"><?= csrf_field() ?>
     <button type="submit" class="lien-bouton lien-danger" data-confirmer="Effacer définitivement <?= e(membre_nom($m)) ?> ? Son compte, ses cotisations, ses inscriptions et ses clés disparaissent, et son nom est retiré du journal. Pour suspendre seulement l'accès, décochez « Compte actif ».">Effacer définitivement ce membre</button></form>
   <?php endif ?>
-</details>
+  </div>
+</details></li>
 <?php endforeach ?>
+</ul>
 
 <?php if (is_admin($gestionnaire)): ?>
 <section class="separe">
