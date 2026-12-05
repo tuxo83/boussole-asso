@@ -8,7 +8,7 @@ Le panel s'appuie sur une association de référence, avec des membres de tous �
 |---|---|---|---|
 | Membres | [membres/](membres/) | [Léa](membres/lea.md), [Hugo](membres/hugo.md), [Nadia](membres/nadia.md), [Bernard](membres/bernard.md), [Monique](membres/monique.md), [Claire](membres/claire.md) | les pages membres, sur téléphone et ordinateur |
 | Bureau | [bureau/](bureau/) | [Le président](bureau/president.md), [La secrétaire](bureau/secretaire.md), [Le trésorier](bureau/tresorier.md) | la gestion : cotisations, espaces, dates clés |
-| Spécialistes | [specialistes/](specialistes/) | [Inès](specialistes/ines.md), [Élise](specialistes/elise.md), [Marc](specialistes/marc.md), [Thomas](specialistes/thomas.md), [Sophie](specialistes/sophie.md), [Karim](specialistes/karim.md), [Paul](specialistes/paul.md), [Anne](specialistes/anne.md), [Julien](specialistes/julien.md), [Hélène](specialistes/helene.md), [Yann](specialistes/yann.md), [Rose](specialistes/rose.md), [Victor](specialistes/victor.md) | chacun son domaine, sur les pages et le code |
+| Spécialistes | [specialistes/](specialistes/) | [Inès](specialistes/ines.md), [Élise](specialistes/elise.md), [Marc](specialistes/marc.md), [Thomas](specialistes/thomas.md), [Sophie](specialistes/sophie.md), [Karim](specialistes/karim.md), [Paul](specialistes/paul.md), [Anne](specialistes/anne.md), [Julien](specialistes/julien.md), [Hélène](specialistes/helene.md), [Yann](specialistes/yann.md), [Rose](specialistes/rose.md), [Victor](specialistes/victor.md), [Lucie](specialistes/lucie.md), [Gaspard](specialistes/gaspard.md) | chacun son domaine, sur les pages et le code |
 | Public du site | [site/](site/) | [Martine](site/martine.md), [Pierre](site/pierre.md), [Odile](site/odile.md), [Le bureau qui vote](site/bureau-qui-vote.md) | le site du projet et sa vidéo ([les trois questions](site/README.md)) |
 | Vidéo | [video/](video/) | [Mathilde](video/mathilde.md) | la voix, le débit, les pauses et la musique de chaque film |
 
@@ -21,6 +21,7 @@ Le panel s'appuie sur une association de référence, avec des membres de tous �
 - Thomas et Sophie relisent toute modification qui touche à la connexion ou aux données personnelles.
 - Hélène relit les pages juridiques (mentions légales, confidentialité) et tout changement des données collectées.
 - Yann relit tout ajout ou changement d'outil MCP ou de point d'API.
+- Lucie et Gaspard relisent tout rapprochement de personnes : homonymes, doublons, imports.
 - Julien relit toute nouvelle page publique ou tout changement de ce qui est visible sans connexion.
 - Le public du site relit le site du projet et sa vidéo ; Mathilde relit chaque film.
 - Rose relit la forme de toute page du site (texte et captures) ; Élise, Inès, Marc et Victor en relisent l'allure, la mise en page, l'accessibilité et le message, indépendamment du sujet associatif.
