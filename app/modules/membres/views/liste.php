@@ -15,7 +15,7 @@
     <li data-texte="<?= e(mb_strtolower($nom . ' ' . $m['email'])) ?>">
       <input type="checkbox" name="ids[]" value="<?= (int) $m['id'] ?>" form="validation-groupee" aria-label="Cocher <?= e($nom) ?>">
       <span class="att-ident"><strong><?= e($nom) ?></strong><span><?= e($m['email']) ?></span>
-        <?php if (!empty($m['homonyme'])): ?><span class="homonyme">Homonyme déjà membre : <?= e($m['homonyme']) ?></span><?php endif ?></span>
+        <?php if (!empty($m['homonyme'])): $h = $m['homonyme']; ?><span class="homonyme<?= $h['niveau'] === 'proche' ? ' homonyme-proche' : '' ?>"><?= $h['niveau'] === 'sur' ? 'Déjà membre ?' : 'Nom proche, à vérifier :' ?> <?= e(membre_nom($h['membre'])) ?><?= $h['membre']['email'] !== $m['email'] ? ' (' . e($h['membre']['email']) . ')' : '' ?></span><?php endif ?></span>
       <span class="att-date"><?= $m['paye_le'] ? 'payé le ' . e(date('d/m/Y', strtotime($m['paye_le']))) : '' ?></span>
       <span class="att-actions">
         <form method="post" action="<?= e(url('/admin/membres/' . (int) $m['id'] . '/validation')) ?>"><?= csrf_field() ?><input type="hidden" name="decision" value="valider"><button type="submit" class="bouton bouton-principal">Valider</button></form>

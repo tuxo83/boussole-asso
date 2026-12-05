@@ -90,6 +90,7 @@ jobs:
           MYSQL_TCP_PORT: "3306"
         run: |
           php tests/unit-blocs.php
+          php tests/unit-rapprochement.php
           php tests/unit-webauthn.php
           php tests/unit-migrations.php
           php tests/unit-mises-a-jour.php
